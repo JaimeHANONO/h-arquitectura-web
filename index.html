@@ -114,7 +114,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <div class="htx">
 <div>
 <h1 data-t="hero.tag">Arquitectura, desarrollo y construcción</h1>
-<p class="hcap"><a id="hlink" href="#la-cabra">La Cabra · Lomas</a><span class="tg" data-t="tag.render">Render ilustrativo</span></p>
+<p class="hcap"><a id="hlink" href="#casita-prado">Casita Prado · Lomas</a><span class="tg" data-t="tag.render">Render ilustrativo</span></p>
 </div>
 <div class="hctl">
 <div class="hbtns"><a class="btn fill" href="#proyectos" data-t="hero.ver">Ver proyectos</a><a class="btn" href="#contacto" data-t="cta.cita">Agendar cita</a></div>
@@ -414,7 +414,7 @@ const P=[
  gl:[g('chr-f1n','La torre de noche','The tower at night'),g('chr-f1','La torre desde Reforma','The tower from Reforma'),g('chr-f2','El basamento','The base'),g('chr-f2n','El basamento de noche','The base at night'),g('chr-l1','El lobby','The lobby'),g('chr-l4','La escalera helicoidal','The spiral stair'),g('chr-c1','La cafetería','The café'),g('chr-p1','La alberca','The pool'),g('chr-d1','Los departamentos','The apartments'),g('chr-r8','El roof','The rooftop'),g('chr-r8n','El roof de noche','The rooftop at night')],
  pr:[['chr-f2','chr-f2n',{es:'El basamento',en:'The base'}],['chr-r8','chr-r8n',{es:'El roof',en:'The rooftop'}],['chr-f1','chr-f1n',{es:'La torre',en:'The tower'}]],
  pl:[['chr-depto04','jpg',{es:'Departamento 04',en:'Apartment 04'}],['chr-rest4','jpg',{es:'Restaurante del nivel 4',en:'Level 4 restaurant'}]]},
-{id:'la-cabra',n:'La Cabra',z:'Lomas · CDMX',city:'cdmx',ty:'com',st:'dis',
+{id:'casita-prado',n:'Casita Prado',z:'Lomas · CDMX',city:'cdmx',ty:'com',st:'dis',
  tl:{es:'Comercial · cafetería',en:'Retail · café'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'lcb-n1',alt:'lcb-d1',
  ln:{es:'Una casita conservada, restaurada con cal y cantera, se vuelve cafetería con terraza, pasillo y un patio de locales.',en:'A preserved house, restored in lime and quarry stone, becomes a café with a terrace, a walkway and a courtyard of shops.'},
@@ -547,7 +547,7 @@ const P=[
  ds:{es:['Estancia y comedor continuos','Lambrín de madera en celosía','Muro de piedra verde'],en:['Continuous living and dining','Timber lattice paneling','A green stone wall']},
  gl:[g('atr-s','Estancia y comedor','Living and dining')],pr:[],pl:[]}
 ];
-const ORD=['chateau-reforma','plaza-hermosillo','la-cabra','fuentes-360','alta-park','corporativo-argos','armada-18','navio-17','new-hq','prado-norte','fuente-del-rey','guanajuato-198','navio-19','midrash','tulum','sawe-park','obrero-mundial','atrium'];
+const ORD=['chateau-reforma','plaza-hermosillo','casita-prado','fuentes-360','alta-park','corporativo-argos','armada-18','navio-17','new-hq','prado-norte','fuente-del-rey','guanajuato-198','navio-19','midrash','tulum','sawe-park','obrero-mundial','atrium'];
 P.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const CITY={
  cdmx:{n:{es:'Valle de México',en:'Mexico City area'},x:178.3,y:135.7,lx:-8,ly:-2,a:'end'},
@@ -557,7 +557,7 @@ const CITY={
  tul:{n:{es:'Tulum',en:'Tulum'},x:285.6,y:127.9,lx:-7,ly:11,a:'end'}
 };
 const OTH=[['Argos II · Monterrey',167.4,73.1]];
-const HS=[['chr-f2n','chateau-reforma'],['hmo-r1','plaza-hermosillo'],['lcb-n1','la-cabra'],['fue-f','fuentes-360'],['apc-r1','alta-park'],['tul-i','tulum']];
+const HS=[['chr-f2n','chateau-reforma'],['hmo-r1','plaza-hermosillo'],['lcb-n1','casita-prado'],['fue-f','fuentes-360'],['apc-r1','alta-park'],['tul-i','tulum']];
 
 let lang='es';try{lang=localStorage.getItem('h-lang')||'es'}catch(e){}
 const t=k=>(T[lang][k]??T.es[k]??k);
