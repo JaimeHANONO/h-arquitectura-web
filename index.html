@@ -188,7 +188,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <style>
 .seq{position:relative;height:calc(var(--n,7) * 42vh + 100vh);background:#14110E}
 .seq-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.seq-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.seq-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .seq-f img.on0{opacity:1}
 .seq-sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,17,14,.62) 0%,rgba(20,17,14,0) 42%),linear-gradient(to bottom,rgba(20,17,14,.35),rgba(20,17,14,0) 22%);pointer-events:none}
 .seq-cap{text-shadow:0 1px 14px rgba(20,17,14,.35);position:absolute;left:var(--g);right:var(--g);bottom:clamp(28px,6vh,64px);color:#F3EFE8;display:grid;gap:10px;justify-items:start}
@@ -201,6 +201,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 .seq-bar li.on{opacity:1}
 .seq-bar li.on::after{width:42px}
 @media(max-width:760px){.seq-bar li span{display:none}.seq-bar{gap:12px}}
+@media(max-aspect-ratio:4/5){
+.seq{background:var(--bg)}
+.seq-in{display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(72px + 13svh);box-sizing:border-box}
+.seq-f{position:relative;flex:none;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--stone)}
+.seq-sh{display:none}
+.seq-cap{position:static;color:var(--ink);text-shadow:none;padding:26px var(--g) 0;gap:8px}
+.seq-k{color:var(--mute);font-size:11px;letter-spacing:.2em;opacity:1}
+.seq-t{font-size:44px}
+.seq-a{color:var(--ink);border-bottom-color:var(--line)}
+.seq-bar{position:static;transform:none;display:flex;gap:10px;padding:24px var(--g) 0;color:var(--ink);text-shadow:none}
+.seq-bar li{justify-content:flex-start}
+.seq-bar li::after{width:14px}.seq-bar li.on::after{width:34px}
+}
 </style>
 <section class="seq" id="recorrido" aria-label="Chateau Reforma">
 <div class="seq-in">
@@ -761,14 +774,15 @@ let fs='all',ft='all',last='proyectos';
 
 /* hero */
 const slides=$('#slides'),dots=$('#dots'),hl=$('#hlink');
-slides.innerHTML=HS.map(([k],i)=>`<div class="slide${i?'':' on'}"><img ${i?'data-':''}src="${src(k)}" ${i?'data-':''}srcset="${ss(k)}" sizes="(max-width:760px) 115vh, 92vw" alt="" ${i?'':'fetchpriority="high"'}></div>`).join('');
+slides.innerHTML=HS.map(([k],i)=>`<div class="slide${i?'':' on'}"><img ${i?'data-':''}src="${src(k)}" ${i?'data-':''}srcset="${ss(k)}" sizes="(max-width:760px) ${i?'115vh':'60vh'}, 92vw" alt="" ${i?'':'fetchpriority="high"'}></div>`).join('');
+addEventListener('load',()=>setTimeout(()=>{const im=$$('.slide img')[0];if(im)im.sizes='(max-width:760px) 115vh, 92vw'},300));
 const hLoad=j=>{const im=$$('.slide img')[(j+HS.length)%HS.length];if(im&&im.dataset.src){im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}};
 addEventListener('load',()=>setTimeout(()=>hLoad(1),1200));
 let hi=0,paused=RM.matches,timer=null;
 function drawDots(){dots.innerHTML=HS.map((_,i)=>`<button type="button" aria-label="${t('slide')} ${i+1}" aria-current="${i===hi}"></button>`).join('')+`<button type="button" class="pp" aria-label="${paused?t('play'):t('pause')}">${paused?I.pl:I.pa}</button>`}
 function heroCap(){const p=P.find(x=>x.id===HS[hi][1]);hl.textContent=`${p.n} · ${p.z}`;hl.href='#'+p.id;const hg=$('#hgo');if(hg){hg.href='#'+p.id;hg.setAttribute('aria-label',`${t('hero.ver')}: ${p.n}`)}}
 function show(i){hi=(i+HS.length)%HS.length;hLoad(hi);hLoad(hi+1);$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===hi));heroCap();drawDots()}
-function run(){clearInterval(timer);if(!paused)timer=setInterval(()=>show(hi+1),6500)}
+function run(){clearInterval(timer);if(document.readyState!=='complete'){addEventListener('load',run,{once:true});return}if(!paused)timer=setInterval(()=>show(hi+1),6500)}
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('pp')){paused=!paused;drawDots();run();return}show([...dots.children].indexOf(b));run()});
 hl.addEventListener('click',()=>{last=''});
 RM.addEventListener?.('change',()=>{paused=RM.matches;drawDots();run()});
@@ -926,20 +940,20 @@ const SEQ=[['rc-1',{es:'Roof',en:'Roof'}],['rc-2',{es:'Alberca',en:'Pool'}],['rc
 (()=>{
  const sec=$('#recorrido'),fr=$('#seqf'),tt=$('#seqt'),bar=$('#seqb');if(!sec)return;
  sec.style.setProperty('--n',SEQ.length);
- fr.innerHTML=SEQ.map(([k],i)=>`<picture><source media="(max-aspect-ratio: 4/5)" data-srcset="img/${k}-v.jpg"><img data-src="img/${k}.jpg" alt="" class="${i?'':'on0'}"></picture>`).join('');
+ fr.innerHTML=SEQ.map(([k],i)=>`<picture><source media="(max-aspect-ratio: 4/5)" data-srcset="img/${k}-m.jpg"><img data-src="img/${k}.jpg" alt="" class="${i?'':'on0'}"></picture>`).join('');
  const ims=[...fr.querySelectorAll('img')],sources=[...fr.querySelectorAll('source')];let loaded=false,cur=-1,raf=0;
- const lf=i=>{const im=ims[i];if(!im||!im.dataset.src)return;const sc=sources[i];if(sc)sc.srcset=sc.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src};
+ const lf=i=>{const im=ims[i];if(!im||!im.dataset.src||document.readyState!=='complete')return;const sc=sources[i];if(sc)sc.srcset=sc.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src};
  const load=()=>{if(loaded)return;loaded=true;ims.forEach((_,i)=>lf(i))};
- new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lf(0);lf(1)}},{rootMargin:'120% 0px'}).observe(sec);
+ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))lf(0)},{rootMargin:'40% 0px'}).observe(sec);addEventListener('load',()=>{if(sec.getBoundingClientRect().top<innerHeight*1.4){lf(0);lf(1)}draw()});
  const bars=()=>{bar.innerHTML=SEQ.map(([,n],i)=>`<li class="${i===cur?'on':''}"><span>${L(n)}</span></li>`).join('')};
- const sm=x=>x<0?0:x>1?1:x*x*(3-2*x);
+ const sm=x=>x<0?0:x>1?1:x*x*(3-2*x);const PT=matchMedia('(max-aspect-ratio: 4/5)');
  function draw(){raf=0;
   const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot))),f=p*(SEQ.length-1);
   const k=Math.floor(f),u=f-k,mix=sm((u-.3)/.4);if(r.top<innerHeight){lf(k);lf(k+1);lf(k+2)}
   ims.forEach((im,i)=>{let o=i===k?1-mix:i===k+1?mix:0;if(k>=SEQ.length-1)o=i===SEQ.length-1?1:0;
-   im.style.opacity=o;
-   if(!RM.matches){const lp=Math.min(1,Math.max(0,f-i+.5));im.style.transform=`translate3d(0,${(.5-lp)*3}%,0) scale(${1.07-.05*lp})`}});
+   im.style.opacity=o;const near=i===k||i===k+1;im.style.visibility=near||o>0?'visible':'hidden';im.style.willChange=near?'opacity,transform':'auto';
+   if(PT.matches)im.style.transform='';else if(!RM.matches){const lp=Math.min(1,Math.max(0,f-i+.5));im.style.transform=`translate3d(0,${(.5-lp)*3}%,0) scale(${1.07-.05*lp})`}});
   const a=Math.round(f);if(a!==cur){cur=a;tt.style.opacity=0;setTimeout(()=>{tt.textContent=L(SEQ[cur][1]);tt.style.opacity=1},180);bars()}
  }
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
