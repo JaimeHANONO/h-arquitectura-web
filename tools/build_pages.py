@@ -50,6 +50,9 @@ for pid in ORD:
     d=os.path.join(ROOT,pid); os.makedirs(d,exist_ok=True)
     open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(t)
     og_image(p)
+# 404: una direccion que no existe muestra la pagina principal (Google no la indexa)
+t=sub1(r'<meta charset="utf-8">','<meta charset="utf-8">\n<base href="/">\n<meta name="robots" content="noindex">',s)
+open(os.path.join(ROOT,'404.html'),'w',encoding='utf-8').write(t)
 # borra paginas de proyectos que ya no existen
 for f in os.listdir(ROOT):
     fp=os.path.join(ROOT,f,'index.html')
