@@ -399,12 +399,17 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 
 <style>
 .ft{border-top:1px solid var(--line);padding:48px var(--g) 40px}
-.ftg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:start}
+.ft .wrap{text-align:center}
+.ftg{display:grid;grid-template-columns:1fr;justify-items:center;gap:28px}
 .ft svg{height:76px;width:auto;color:var(--taupe)}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 22px}
 .fnav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.ft p{margin:24px 0 0;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.ftg{grid-template-columns:1fr}}
+.ft p{margin:20px auto 0;font-size:12px;color:var(--mute);max-width:60ch}
+.ft .fnav{justify-content:center;gap:4px 36px}
+.ft .fnav a{font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--txt)}
+.ft .lang{margin:0;justify-content:center}
+.ft .mus{margin:28px auto 0;max-width:60ch}
+@media(max-width:760px){.ft .fnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:100%;max-width:360px}.ft .fnav a{grid-column:span 2;justify-content:center}.ft .fnav a:nth-child(4){grid-column:2/span 2}form .btn{justify-self:stretch;justify-content:center}}
 </style>
 <footer class="ft">
 <div class="wrap">
@@ -819,7 +824,7 @@ if(sndPref!=='off'){const EV=['touchend','click','keydown'];const rm=()=>EV.forE
 /* aparición suave de secciones y tarjetas */
 const RVIO=('IntersectionObserver' in window)&&!RM.matches?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');RVIO.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
 function rv(els){if(!RVIO)return;const vh=innerHeight;els.forEach((el,i)=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){el.classList.add('in');return}el.classList.add('rv');if(el.classList.contains('card'))el.style.setProperty('--d',i%3);RVIO.observe(el)})}
-addEventListener('load',()=>rv($$('.phd, .est .wrap > *, .mapb .wrap > *:not(.phd), #contacto .wrap > *, .seq .wrap > *, .ft .wrap > *')));
+addEventListener('load',()=>rv($$('.phd, .est .wrap > *, .mapb .wrap > *:not(.phd), #contacto .wrap > *, .seq .wrap > *, .ft .wrap > *:not(:last-child)')));
 /* header */
 const hdr=$('#hdr');
 hdr.classList.add('solid');
