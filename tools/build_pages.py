@@ -9,6 +9,11 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE='https://h-arquitectura.com'
 MARK='<meta name="h-page" content="proyecto">'
 s=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
+# Lanzada el 20 dic 2026 con permiso de Jaime: la web ya se deja indexar. Quita el aviso noindex si alguna subida lo vuelve a poner.
+NOINDEX='<meta name="robots" content="noindex, nofollow">\n'
+if NOINDEX in s or NOINDEX.strip() in s:
+    s=s.replace(NOINDEX,'').replace(NOINDEX.strip(),'')
+    open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(s)
 a=s.index('const g=('); b=s.index('const ORD=')
 e=s.index(';',b)
 js=s[a:e+1]+"\nconsole.log(JSON.stringify({P:P.map(p=>({id:p.id,n:p.n,z:p.z,cv:p.cv,fp:p.fp||'50% 50%',tl:p.tl,sh:p.sh})),ORD}))"
