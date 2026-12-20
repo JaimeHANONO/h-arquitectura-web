@@ -42,6 +42,26 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 .st-obra{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .st-ter{background:currentColor}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* índices de sección */
+.idx{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.idx span:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.idx i{display:block;width:44px;height:1px;background:currentColor;opacity:.45}
+.idx h2{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;margin:0}
+/* créditos de música */
+.ft .mus{font-size:11px;line-height:1.6;color:var(--mute);max-width:90ch;margin:0 0 8px;opacity:.85}
+.ft .mus a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* transiciones */
+@media (prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
+ .rv.in{opacity:1;transform:none}
+ .card.rv{transition-delay:calc(var(--d,0) * 70ms)}
+ .ficha.op{animation:fop .55s cubic-bezier(.2,.6,.2,1) both}
+ @keyframes fop{from{opacity:0}to{opacity:1}}
+ .ficha.op .fb,.ficha.op .gcap{animation:fup .9s cubic-bezier(.2,.6,.2,1) .15s both}
+ @keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ #gc.sw{animation:cfd .5s ease both}
+ @keyframes cfd{from{opacity:0}to{opacity:1}}
+}
 </style>
 </head>
 <body>
@@ -99,7 +119,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <div class="hr"><button class="snd" id="snd" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span data-t="snd">Música</span></button>
 <nav class="nav" aria-label="Principal">
 <a class="ni" href="#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg><span data-t="nav.proyectos">Proyectos</span></a>
-<a class="ni" href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-t="nav.mapa">Dónde</span></a>
+<a class="ni" href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-t="nav.mapa">Mapa</span></a>
 
 <a class="ni" href="#estudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M7.5 13h9"/></svg><span data-t="nav.estudio">Estudio</span></a>
 <a class="ni" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="m4 6 8 7 8-7"/></svg><span data-t="nav.contacto">Contacto</span></a>
@@ -110,7 +130,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 </header>
 <div class="sheet" id="sheet" hidden>
 <a href="#proyectos" data-t="nav.proyectos">Proyectos</a>
-<a href="#mapa" data-t="nav.mapa">Dónde</a>
+<a href="#mapa" data-t="nav.mapa">Mapa</a>
 
 <a href="#estudio" data-t="nav.estudio">Estudio</a>
 <a href="#contacto" data-t="nav.contacto">Contacto</a>
@@ -150,7 +170,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <div class="hmeta">
 <p class="hcap"><a id="hlink" href="#casita-prado">Casita Prado · Lomas</a></p>
 <div class="dots" id="dots"></div>
-<a class="hgo" href="#proyectos" data-t="hero.ver">Ver proyectos</a>
+<a class="hgo" href="#proyectos" data-t="hero.ver">Ver la obra</a>
 </div>
 </div>
 </section>
@@ -176,7 +196,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <div class="seq-in">
 <div class="seq-f" id="seqf"></div>
 <div class="seq-sh"></div>
-<div class="seq-cap"><span class="seq-k" data-t="seq.k">Chateau Reforma · del roof a la calle</span><h2 class="seq-t" id="seqt">Roof</h2><a class="seq-a" href="#chateau-reforma" data-t="seq.a">Ver proyecto</a></div>
+<div class="seq-cap"><span class="seq-k" data-t="seq.k">Chateau Reforma · Del roof a la calle</span><h2 class="seq-t" id="seqt">Roof</h2><a class="seq-a" href="#chateau-reforma" data-t="seq.a">Ver proyecto</a></div>
 <ol class="seq-bar" id="seqb" aria-hidden="true"></ol>
 </div>
 </section>
@@ -217,7 +237,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <section class="band" id="proyectos" aria-labelledby="pr-h">
 <div class="wrap">
 <div class="phd">
-<div><h2 id="pr-h" data-t="pr.title">Proyectos</h2></div>
+<div><p class="idx"><span>01</span><i></i><span data-t="idx.pr">Obra</span></p><h2 id="pr-h" data-t="pr.title">Proyectos</h2></div>
 <div class="flt">
 <div class="chips" id="fst" role="group" aria-label="Estatus" hidden></div>
 <div class="chips" id="fty" role="group" aria-label="Tipología"></div>
@@ -254,7 +274,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 </style>
 <section class="band mapb" id="mapa" aria-labelledby="map-h">
 <div class="wrap">
-<div class="phd"><div><h2 id="map-h" data-t="map.title">Dónde construimos</h2><p data-t="map.intro">Proyectos en seis estados de México.</p></div></div>
+<div class="phd"><div><p class="idx"><span>02</span><i></i><span data-t="idx.map">Presencia</span></p><h2 id="map-h" data-t="map.title">Dónde construimos</h2><p data-t="map.intro">Obra en seis estados de la República.</p></div></div>
 <div class="mapg">
 <div>
 <svg class="mapsvg" viewBox="0 -8 306 204" role="group" aria-label="Mapa de México">
@@ -296,13 +316,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 <section class="band est" id="estudio" aria-labelledby="est-h">
 <div class="wrap estg">
 <div>
-<h2 class="lbl" id="est-h" data-t="est.title">El estudio</h2>
+<div class="idx"><span>03</span><i></i><h2 id="est-h" data-t="idx.est">Estudio</h2></div>
 <p class="lead" data-t="est.lead">Arquitectura a la medida, del primer trazo a la entrega.</p>
-<p data-t="est.p1">H-Arquitectura es un estudio de arquitectura, desarrollo y construcción con sede en la Ciudad de México. Cada proyecto se diseña para su lugar, su programa y su cliente, y se acompaña hasta la entrega.</p>
+<p data-t="est.p1">Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.</p>
 </div>
 <dl class="figs">
 <div><dt data-t="fig.estados">Estados</dt><dd>6</dd></div>
-<div><dt data-t="fig.proy">Proyectos diseñados</dt><dd>40+</dd></div>
+<div><dt data-t="fig.proy">Proyectos</dt><dd>40+</dd></div>
 </dl>
 </div>
 </section>
@@ -326,7 +346,7 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 <section class="band" id="contacto" aria-labelledby="con-h">
 <div class="wrap cg">
 <div>
-<h2 class="sec-h" id="con-h" data-t="con.title">Hablemos de su proyecto</h2>
+<p class="idx"><span>04</span><i></i><span data-t="idx.con">Contacto</span></p><h2 class="sec-h" id="con-h" data-t="con.title">Hablemos de su proyecto</h2>
 <ul class="cl">
 <li><span data-t="con.mail">Correo</span><b><a href="mailto:direccion@h-arquitectura.com">direccion@h-arquitectura.com</a></b></li>
 <li><span data-t="con.tel">Teléfono</span><b><a href="tel:+525530437867">+52 55 3043 78 67</a></b></li>
@@ -339,8 +359,8 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 <label class="fl"><span data-t="f.correo">Correo</span><input id="fe" name="correo" type="email" autocomplete="email" required></label>
 <label class="fl"><span data-t="f.tel">Teléfono</span><input id="fp" name="telefono" type="tel" autocomplete="tel"></label>
 <label class="fl"><span data-t="f.tipo">Tipo de proyecto</span><select id="fk" name="tipo"><option value="nueva" data-t="f.o1">Obra nueva</option><option value="interior" data-t="f.o2">Remodelación e interiores</option><option value="desarrollo" data-t="f.o3">Desarrollo inmobiliario</option><option value="otro" data-t="f.o4">Otro</option></select></label>
-<label class="fl w"><span data-t="f.msg">Mensaje</span><textarea id="fm" name="mensaje"></textarea></label>
-<button class="btn" type="submit" data-t="f.send">Enviar</button>
+<label class="fl w"><span data-t="f.msg">Cuéntenos de su proyecto</span><textarea id="fm" name="mensaje"></textarea></label>
+<button class="btn" type="submit" data-t="f.send">Enviar mensaje</button>
 <p id="fmsg" role="status"></p>
 </form>
 </div>
@@ -360,10 +380,11 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 <div class="wrap">
 <div class="ftg">
 <svg viewBox="0 0 492.54 615.14" role="img" aria-label="H-Arquitectura"><path fill="currentColor" fill-rule="evenodd" d="M187.53 539.51L210.91 515.82L210.91 279.86L234.41 278.43L234.41 237.34L210.92 235.88L210.91 23.78L187.65 0.14L142.04 0.01L140.91 0.71L163.87 24.15L163.87 515.52L140.87 538.8ZM351.18 539.51L328.41 515.89L328.41 23.65L351.41 0.31L305.39 0L281.4 23.38L281.4 235.88L257.91 237.34L257.91 278.74L281.41 279.86L281.41 515.71L304.82 539.51ZM46.89 469.18L70.43 445.88L70.93 279.26L139.62 279.26L140.41 237.34L139.5 236.51L70.41 235.95L70.41 70.99L46.83 47.01L0.89 47.01L23.41 71.53L23.1 446.14L0.39 468.88ZM491.18 469.49L491.91 468.86L468.91 445.88L468.91 70.63L491.66 47.01L445.31 47.01L421.66 70.64L421.65 235.88L352.45 236.5L351.66 278.74L421.66 279.93L421.78 445.76L445.56 469.52ZM113.04 613.69C115.38 612.52 115.91 611.72 115 610.72C114.45 610.12 113.6 610.14 113.04 610.76C112.52 611.33 111.19 611.76 109.91 611.76C108.84 611.76 106.47 610.6 106.27 609.97C106.09 609.41 106.32 609.01 106.81 609.01C107.6 609.01 109.72 607.69 111.11 606.32C113.77 603.71 114.91 600.17 114.4 596.1C113.86 591.75 110.9 588.22 106.54 586.73C104.09 585.9 100.22 585.9 98.04 586.73C92.86 588.7 89.91 592.7 89.91 597.75C89.91 603.69 93.93 608.47 99.87 609.59C101.46 609.9 101.77 610.06 103.13 611.32C106.26 614.21 110.13 615.14 113.04 613.69ZM3.12 609.16C3.32 608.95 3.91 607.79 4.43 606.58C5.05 605.12 5.56 604.28 5.95 604.08C6.71 603.67 16.86 603.63 17.73 604.03C18.14 604.22 18.61 604.96 19.26 606.47C20.57 609.52 20.65 609.6 22.19 609.57C24.03 609.52 24.14 609.3 23.23 607.45C22.28 605.53 21.22 603.24 19.88 600.2C18.33 596.66 17.93 595.78 17.04 593.88C16.59 592.92 15.69 590.93 15.04 589.45C14.39 587.98 13.71 586.65 13.53 586.5C13.35 586.36 12.56 586.27 11.77 586.31L10.35 586.38L9.69 587.66C9.33 588.36 8.84 589.38 8.61 589.91C8.23 590.76 6.82 593.89 5.8 596.14C5.61 596.55 5 597.88 4.43 599.09C3.87 600.3 3.41 601.33 3.41 601.39C3.41 601.45 2.81 602.76 2.07 604.32C0.2 608.26 0 608.89 0.39 609.36C0.78 609.83 2.57 609.7 3.12 609.16ZM50.27 609.52C50.91 609.27 50.91 609.27 50.91 606.17C50.91 603.94 51 603 51.23 602.8C51.6 602.5 57.28 602.37 57.98 602.64C58.22 602.74 59.43 604.26 60.67 606.03C61.91 607.8 63.03 609.3 63.15 609.38C63.48 609.59 65.43 609.74 65.82 609.59C66.63 609.28 66.27 608.64 62.29 603.28C61.49 602.2 61.49 601.56 62.28 601.26C63.29 600.88 65.01 599.14 65.66 597.84C66.17 596.82 66.27 596.28 66.26 594.36C66.25 592.5 66.15 591.88 65.68 590.98C64.53 588.75 62.98 587.6 59.92 586.73C58.57 586.34 57.42 586.26 53.37 586.26C50.66 586.26 48.27 586.33 48.06 586.41C47.7 586.55 47.66 587.79 47.66 597.92L47.66 609.28L48.22 609.5C48.98 609.8 49.5 609.81 50.27 609.52ZM153.01 609.25C156.23 608.25 158.67 605.4 159.05 602.16C159.15 601.32 159.22 597.5 159.21 593.66C159.19 588.22 159.11 586.63 158.86 586.47C158.68 586.35 158.03 586.28 157.41 586.32L156.28 586.38L156.14 594.01C156.06 598.31 155.89 601.97 155.74 602.4C154.68 605.46 152.79 606.81 149.53 606.85C146.35 606.89 144.34 605.45 143.31 602.42C142.98 601.45 142.91 599.98 142.91 594.03C142.91 588.1 142.85 586.77 142.55 586.53C142.36 586.36 141.67 586.26 140.99 586.31L139.78 586.38L139.79 594.76L139.8 603.14L140.64 604.82C141.85 607.28 143.86 608.88 146.54 609.53C148.11 609.91 151.32 609.77 153.01 609.25ZM189.02 609.37C189.36 609.02 189.41 607.64 189.41 597.92C189.41 589.65 189.33 586.78 189.11 586.56C188.72 586.17 186.85 586.17 186.46 586.56C186.24 586.78 186.16 589.68 186.16 598.05C186.16 608.44 186.19 609.25 186.6 609.49C187.26 609.88 188.58 609.81 189.02 609.37ZM223.94 609.35C224.19 609.05 224.26 606.84 224.27 599.4C224.28 592 224.36 589.75 224.61 589.45C224.88 589.13 225.42 589.08 228.03 589.2C231.61 589.35 232.41 589.09 232.41 587.77C232.41 586.24 232.53 586.26 222.51 586.26L213.4 586.26L213.17 586.86C212.93 587.49 213.07 588.42 213.47 588.94C213.64 589.16 214.65 589.23 217.05 589.19C219.28 589.15 220.48 589.23 220.67 589.42C220.88 589.63 220.95 592.44 220.95 599.36C220.94 608.6 220.96 609.02 221.42 609.34C222.1 609.82 223.55 609.82 223.94 609.35ZM272.7 609.2C272.98 608.76 272.96 607.81 272.65 607.24C272.41 606.78 272.06 606.76 266.04 606.76C260.01 606.76 259.66 606.74 259.42 606.28C259.14 605.76 259.06 600.32 259.31 599.66C259.44 599.31 260.16 599.26 264.79 599.26C267.72 599.26 270.3 599.19 270.51 599.11C270.99 598.92 271.07 597.02 270.61 596.56C270.4 596.35 268.77 596.26 264.86 596.26C261.86 596.26 259.4 596.23 259.39 596.2C259.38 596.16 259.32 594.78 259.26 593.13C259.17 590.83 259.23 590.01 259.49 589.65C259.81 589.21 260.21 589.19 265.61 589.24C269.42 589.27 271.56 589.2 271.9 589.02C272.48 588.7 272.62 587.07 272.11 586.56C271.68 586.13 256.64 586.13 256.21 586.56C255.75 587.02 255.78 608.85 256.24 609.3C256.7 609.77 272.41 609.67 272.7 609.2ZM312.36 609.26C314.6 608.56 317.16 606.96 317.16 606.27C317.16 605.81 315.85 604.51 315.39 604.51C315.12 604.51 314.45 604.84 313.89 605.25C312.44 606.3 310.59 606.84 308.54 606.83C302.72 606.77 298.57 601.5 299.91 595.85C300.59 592.98 302.16 591.07 304.9 589.79C306.07 589.24 306.63 589.14 308.54 589.14C311.07 589.14 312.54 589.57 314.05 590.77C314.56 591.18 315.08 591.51 315.2 591.51C315.32 591.51 315.84 591.12 316.35 590.65C317.46 589.62 317.37 589.31 315.58 588.09C309.97 584.28 301.53 586.04 297.98 591.76C296.74 593.76 296.32 595.37 296.35 598C296.4 601.66 297.43 604.11 299.93 606.51C302.94 609.39 308.22 610.56 312.36 609.26ZM349.36 609.31C349.78 608.89 349.82 608.16 349.85 599.27C349.88 593.32 349.99 589.58 350.14 589.43C350.28 589.29 351.94 589.17 353.84 589.15C355.73 589.13 357.43 589.03 357.6 588.92C358 588.68 358.01 586.96 357.61 586.56C357.39 586.34 354.96 586.26 348.25 586.26L339.19 586.26L338.8 586.82C338.28 587.56 338.31 588.16 338.9 588.75C339.35 589.2 339.69 589.24 342.58 589.18C345.38 589.12 345.82 589.17 346.22 589.57C346.65 590 346.67 590.65 346.65 599.57C346.63 608.41 346.66 609.14 347.07 609.44C347.7 609.9 348.84 609.83 349.36 609.31ZM395.54 608.82C397.75 607.69 399.14 606.09 400.03 603.64C400.43 602.56 400.51 601.33 400.6 594.69C400.68 588.87 400.63 586.91 400.4 586.63C400.03 586.17 398.08 586.13 397.71 586.57C397.55 586.77 397.42 589.77 397.36 594.51C397.26 602.91 397.24 603.05 395.63 604.88C394.43 606.24 392.94 606.84 390.77 606.83C387.61 606.81 385.52 605.4 384.6 602.68C384.44 602.22 384.26 598.63 384.18 594.14L384.04 586.38L382.54 586.38L381.04 586.38L380.97 593.76C380.9 601.82 381.01 602.88 382.2 605.25C383.14 607.13 384.66 608.42 386.88 609.2C388.32 609.71 388.89 609.77 391.28 609.68C393.75 609.59 394.19 609.5 395.54 608.82ZM430.02 609.52C430.66 609.27 430.66 609.26 430.66 606.37C430.66 604.78 430.78 603.26 430.92 602.99C431.15 602.55 431.47 602.51 434.52 602.51L437.87 602.51L438.45 603.24C438.77 603.64 439.71 604.95 440.54 606.14C442.97 609.66 442.88 609.58 444.43 609.61C446.41 609.65 446.33 609.22 443.66 605.51C442.43 603.79 441.42 602.19 441.41 601.96C441.41 601.72 441.78 601.36 442.24 601.14C444.62 600.01 446.36 596.7 446.1 593.81C445.8 590.5 443.83 588 440.7 586.97C439.24 586.49 438.36 586.41 433.44 586.32C430.36 586.27 427.75 586.32 427.63 586.44C427.52 586.55 427.41 591.71 427.4 597.89C427.39 608.26 427.42 609.15 427.82 609.44C428.34 609.82 429.14 609.85 430.02 609.52ZM470.86 609.6C471.45 609.44 472.07 608.44 473.07 606.05C474.07 603.64 473.72 603.76 480.01 603.76C483.9 603.77 485.71 603.86 486.13 604.08C486.53 604.28 487.04 605.1 487.65 606.48C488.89 609.31 489.33 609.78 490.63 609.65C492.52 609.46 492.54 609.35 491.06 606.22C489.86 603.65 488.92 601.61 487.98 599.51C487.13 597.62 486.28 595.76 485.13 593.31C484.6 592.17 484.16 591.18 484.16 591.12C484.16 591.05 483.64 589.94 483.01 588.63L481.87 586.26L480.43 586.26C479.37 586.26 478.88 586.38 478.6 586.7C478.25 587.09 475.74 592.44 473.53 597.51C473.08 598.54 471.79 601.41 470.66 603.88C469.53 606.36 468.59 608.61 468.57 608.88C468.54 609.34 468.68 609.42 470.16 609.73C470.23 609.74 470.54 609.68 470.86 609.6ZM100.66 606.73C97.95 606.34 95.18 604.2 93.97 601.57C93.42 600.36 93.32 599.81 93.33 597.87C93.34 595.73 93.4 595.48 94.28 593.81C96.43 589.72 101.08 588 105.59 589.62C107.88 590.45 110.11 592.71 110.81 594.91C111.85 598.19 111.04 601.91 108.81 604.14C108.11 604.83 106.97 605.67 106.28 605.99C104.9 606.65 102.38 606.98 100.66 606.73ZM7.47 601.09C7.02 600.91 7.08 600.5 7.81 598.85C8.17 598.05 8.67 596.93 8.91 596.38C9.15 595.84 9.66 594.72 10.04 593.9C10.41 593.09 10.86 592.02 11.03 591.53C11.67 589.68 12.16 590.24 14.42 595.38C15.58 598.02 15.99 598.95 16.34 599.7C17.04 601.21 16.91 601.26 12.11 601.24C9.73 601.23 7.64 601.16 7.47 601.09ZM475.67 600.9C475.43 600.61 475.58 600.08 476.41 598.21C476.99 596.93 477.63 595.49 477.84 595.01C478.05 594.53 478.43 593.68 478.68 593.14C478.93 592.59 479.25 591.82 479.4 591.43C479.59 590.91 479.8 590.75 480.2 590.81C480.84 590.9 480.73 590.7 482.81 595.51C483.73 597.64 484.65 599.64 484.85 599.95C485.15 600.4 485.16 600.59 484.91 600.89C484.46 601.43 476.12 601.44 475.67 600.9ZM51.17 599.27C50.85 598.68 50.83 590.03 51.14 589.53C51.45 589.04 57.77 589.14 59.58 589.66C61.61 590.25 63.16 592.31 63.16 594.44C63.16 595.88 62 597.94 60.8 598.63C59.56 599.34 58.68 599.48 54.6 599.63C51.66 599.74 51.4 599.71 51.17 599.27ZM431.06 599.28C430.49 598.66 430.47 590.14 431.03 589.52C431.34 589.17 431.9 589.12 434.72 589.19C438.84 589.29 440.21 589.65 441.51 590.98C442.4 591.9 442.48 592.1 442.6 593.74C442.77 596.05 442.26 597.45 440.94 598.36C439.55 599.33 438.66 599.51 434.87 599.62C431.85 599.71 431.41 599.67 431.06 599.28Z"/></svg>
-<nav class="fnav" aria-label="Secciones"><a href="#proyectos" data-t="nav.proyectos">Proyectos</a><a href="#mapa" data-t="nav.mapa">Dónde</a><a href="#estudio" data-t="nav.estudio">Estudio</a><a href="#contacto" data-t="nav.contacto">Contacto</a><a href="https://www.instagram.com/h.arquitectura__/">Instagram</a></nav>
+<nav class="fnav" aria-label="Secciones"><a href="#proyectos" data-t="nav.proyectos">Proyectos</a><a href="#mapa" data-t="nav.mapa">Mapa</a><a href="#estudio" data-t="nav.estudio">Estudio</a><a href="#contacto" data-t="nav.contacto">Contacto</a><a href="https://www.instagram.com/h.arquitectura__/">Instagram</a></nav>
 <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </div>
-<p><span data-t="ft.legal">Renders y fotos ilustrativos: el proyecto final puede cambiar.</span> © 2026 H-Arquitectura · <span data-t="ft.draft">Borrador para revisión</span></p>
+<p class="mus"><span data-t="mus.credit">Música: Erik Satie, Gymnopédie n.º 1, por Robin Alciatore (Musopen), dominio público. Claude Debussy, Clair de lune, por Laurens Goedhart, vía Wikimedia Commons, licencia</span> <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener license">CC BY 3.0</a>.</p>
+<p><span data-t="ft.legal">Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.</span> © 2026 H-Arquitectura · <span data-t="ft.draft">Borrador para revisión</span></p>
 </div>
 </footer>
 
@@ -457,8 +478,8 @@ const I={
  pl:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 };
 const T={
-es:{'g.mas':'Ver todos los proyectos','nav.proyectos':'Proyectos','nav.mapa':'Dónde','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar cita','hero.tag':'Bespoke Architecture','hero.ver':'Ver proyectos','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial, hecha a la medida de cada lugar y de cada cliente.','f.all':'Todos','f.allt':'Todas','st.dis':'En diseño','st.obra':'En obra','st.ter':'Terminado','map.title':'Dónde construimos','map.intro':'Proyectos en seis estados de México.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'H-Arquitectura HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'H-Arquitectura es un estudio de arquitectura, desarrollo y construcción con sede en la Ciudad de México. Cada proyecto se diseña para su lugar, su programa y su cliente, y se acompaña hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, con una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos diseñados','con.title':'Hablemos de su proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Mensaje','f.send':'Enviar','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Se abrió su correo con el mensaje listo. Solo falta enviarlo.','ft.legal':'Renders y fotos ilustrativos: el proyecto final puede cambiar.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Zona','fx.tipo':'Tipología','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos con este filtro.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música'},
-en:{'g.mas':'See all projects','nav.proyectos':'Projects','nav.mapa':'Where','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a meeting','hero.tag':'Bespoke Architecture','hero.ver':'See projects','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · from the roof to the street','seq.a':'See project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work, made to measure for each site and each client.','f.all':'All','f.allt':'All types','st.dis':'In design','st.obra':'Under construction','st.ter':'Completed','map.title':'Where we build','map.intro':'Projects across six Mexican states.','map.otras':'Other work','map.ver':'See project','proc.title':'How we work','proc.fig':'H-Arquitectura HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'H-Arquitectura is an architecture, development and construction studio based in Mexico City. Every project is designed for its site, its brief and its client, and carried through to handover.','est.p2':'A core team leads design, procurement and construction, supported by a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Projects designed','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Message','f.send':'Send','f.err':'Please add your name and a valid email.','f.ok':'Your email app opened with the message ready. Just press send.','ft.legal':'Illustrative renders and photos; final projects may change.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Area','fx.tipo':'Type','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Fact sheet','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects match this filter.','pause':'Pause','play':'Play','slide':'Image','snd':'Music'}
+es:{'g.mas':'Ver la obra completa','nav.proyectos':'Proyectos','nav.mapa':'Mapa','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar cita','hero.tag':'Bespoke Architecture','hero.ver':'Ver la obra','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · Del roof a la calle','seq.a':'Ver el proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial. Cada una, a la medida de su lugar y de quien la habita.','f.all':'Todos','f.allt':'Todas','st.dis':'En diseño','st.obra':'En obra','st.ter':'Terminado','map.title':'Dónde construimos','map.intro':'Obra en seis estados de la República.','map.otras':'Otras obras','map.ver':'Ver el proyecto','proc.title':'Cómo trabajamos','proc.fig':'H-Arquitectura HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, junto a una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos','con.title':'Hablemos de su proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Cuéntenos de su proyecto','f.send':'Enviar mensaje','f.err':'Indique su nombre y un correo válido.','f.ok':'Su correo se abrió con el mensaje listo. Solo falta enviarlo.','ft.legal':'Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Ubicación','fx.tipo':'Programa','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha técnica','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos en esta categoría.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música','idx.pr':'Obra','idx.map':'Presencia','idx.est':'Estudio','idx.con':'Contacto','mus.credit':'Música: Erik Satie, Gymnopédie n.º 1, por Robin Alciatore (Musopen), dominio público. Claude Debussy, Clair de lune, por Laurens Goedhart, vía Wikimedia Commons, licencia','snd.on':'Pausar música','snd.off':'Escuchar música'},
+en:{'g.mas':'View all work','nav.proyectos':'Projects','nav.mapa':'Map','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a meeting','hero.tag':'Bespoke Architecture','hero.ver':'View the work','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · From the roof to the street','seq.a':'View the project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work. Each one made to measure for its site and for those who live it.','f.all':'All','f.allt':'All types','st.dis':'In design','st.obra':'Under construction','st.ter':'Completed','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'View the project','proc.title':'How we work','proc.fig':'H-Arquitectura HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'An architecture, development and construction studio in Mexico City. Every project begins with its site, its program and its client, and we see it through to handover.','est.p2':'A core team leads design, procurement and construction, alongside a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Projects','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Tell us about your project','f.send':'Send message','f.err':'Please add your name and a valid email.','f.ok':'Your email opened with the message ready. Just press send.','ft.legal':'Illustrative images. Each project may vary in execution.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Location','fx.tipo':'Program','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Project data','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects in this category.','pause':'Pause','play':'Play','slide':'Image','snd':'Music','idx.pr':'Work','idx.map':'Presence','idx.est':'Studio','idx.con':'Contact','mus.credit':'Music: Erik Satie, Gymnopédie No. 1, performed by Robin Alciatore (Musopen), public domain. Claude Debussy, Clair de lune, performed by Laurens Goedhart, via Wikimedia Commons, licensed','snd.on':'Pause music','snd.off':'Play music'}
 };
 const STEPS=[
  [{es:'Imagen',en:'Image'},{es:'Maqueta 3D y renders desde el primer día, para decidir viendo.',en:'A 3D model and renders from day one, so every decision is made by seeing.'}],
@@ -478,57 +499,57 @@ const P=[
  sh:{es:'Torre residencial y de usos mixtos en piedra y travertino.',en:'A residential and mixed-use tower in stone and travertine.'},
  fx:[[{es:'Niveles',en:'Levels'},'40']],
  ds:{es:['Basamento de piedra con acceso a doble altura','Lobby de travertino con escalera helicoidal','Alberca, spa, gimnasio y business center','Roof ajardinado con vista a la ciudad'],en:['A stone base with a double-height entrance','A travertine lobby with a helical stair','Pool, spa, gym and business center','A landscaped roof overlooking the city']},
- gl:[g('chr-l1','El lobby','The lobby'),g('chr-l4','La escalera helicoidal','The spiral stair'),g('chr-r2','El roof desde arriba','The rooftop from above'),g('chr-p3','La alberca','The pool'),g('chr-r8','El roof','The rooftop'),g('chr-f1','La torre desde Reforma','The tower from Reforma'),g('chr-d1','Los departamentos','The apartments'),g('chr-e2','El acceso al local comercial','The retail entrance')],
+ gl:[g('chr-l1','Lobby a doble altura','Double-height lobby'),g('chr-l4','Escalera helicoidal','Helical stair'),g('chr-r2','Roof, vista aérea','Roof, aerial view'),g('chr-p3','Alberca techada','Indoor pool'),g('chr-r8','Roof ajardinado','Roof garden'),g('chr-f1','La torre sobre Reforma','The tower on Reforma'),g('chr-d1','Fachada de departamentos','Residential façade'),g('chr-e2','Acceso al local comercial','Retail entrance')],
  pr:[],
- pl:[['chr-depto04','jpg',{es:'Departamento 04',en:'Apartment 04'}],['chr-rest4','jpg',{es:'Restaurante del nivel 4',en:'Level 4 restaurant'}]]},
+ pl:[['chr-depto04','jpg',{es:'Departamento tipo 04',en:'Typical apartment 04'}],['chr-rest4','jpg',{es:'Restaurante, nivel 4',en:'Restaurant, level 4'}]]},
 {id:'business-center',n:'Business Center',z:'CDMX',city:'cdmx',ty:'cor',st:'dis',
- tl:{es:'Business center · oficinas',en:'Business center · offices'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ tl:{es:'Business center',en:'Business center'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
  cv:'cb-b5',alt:'cb-b4',
  ln:{es:'Oficinas privadas en torno a un salón de trabajo compartido. Plafón de madera, piso de travertino y cancelería de vidrio que deja pasar la luz de fachada a fachada.',en:'Private offices around a shared workroom. A timber ceiling, travertine floors and glass partitions that carry daylight from one façade to the other.'},
  sh:{es:'Oficinas privadas en torno a un salón de trabajo compartido.',en:'Private offices around a shared workroom.'},
  fx:[],
  ds:{es:['Plafón de madera con luz indirecta','Oficinas privadas tras cancelería de vidrio','Piso de travertino','Salón de trabajo abierto a la luz natural'],en:['Timber ceiling with indirect light','Private offices behind glass partitions','Travertine floors','A workroom open to daylight']},
- gl:[g('cb-b5','La llegada desde los elevadores','Arrival from the elevators'),g('cb-b6','El salón a lo ancho','The workroom, full width'),g('cb-b4','Estaciones de trabajo','Workstations'),g('cb-b1','Hacia las oficinas privadas','Towards the private offices'),g('cb-b2','La sala de trabajo','The workroom'),g('cb-b3','El pasillo de oficinas','The office corridor')],pr:[],pl:[]},
+ gl:[g('cb-b5','Llegada desde elevadores','Arrival from the elevators'),g('cb-b6','Salón de trabajo','Shared workroom'),g('cb-b4','Estaciones de trabajo','Workstations'),g('cb-b1','Hacia las oficinas privadas','Towards the private offices'),g('cb-b2','Sala de trabajo','Work lounge'),g('cb-b3','Pasillo de oficinas','Office corridor')],pr:[],pl:[]},
 {id:'spa',n:'Spa',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
- tl:{es:'Spa · bienestar',en:'Spa · wellness'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ tl:{es:'Spa',en:'Spa'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
  cv:'spa-s1',alt:'spa-s2',
  ln:{es:'Un spa resuelto en dos materiales: roble y travertino. La luz indirecta acompaña el recorrido de la recepción a los vestidores, la sala de relajación, el sauna y el vapor.',en:'A spa composed in two materials: oak and travertine. Indirect light follows the sequence from reception to the changing rooms, the relaxation room, the sauna and the steam room.'},
  sh:{es:'Un spa en roble y travertino, de la recepción al sauna.',en:'A spa in oak and travertine, from reception to sauna.'},
  fx:[],
  ds:{es:['Muros de roble en duela horizontal','Travertino en pisos y muros','Sauna y vapor','Luz indirecta en plafón y zoclo'],en:['Oak walls in horizontal boards','Travertine floors and walls','Sauna and steam room','Indirect light at ceiling and floor']},
- gl:[g('spa-s1','La llegada','The arrival'),g('spa-s2','El pasillo','The corridor'),g('spa-s9','Sauna y vapor','Sauna and steam room'),g('spa-s5','Sala de relajación','Relaxation room'),g('spa-s4','Tocadores','Vanities'),g('spa-s3','Vestidores','Changing rooms')],pr:[],pl:[]},
+ gl:[g('spa-s1','Recepción y jardín seco','Reception and dry garden'),g('spa-s2','Pasillo de roble','Oak corridor'),g('spa-s9','Sauna y vapor','Sauna and steam room'),g('spa-s5','Sala de relajación','Relaxation room'),g('spa-s4','Tocadores','Vanities'),g('spa-s3','Vestidores','Changing rooms')],pr:[],pl:[]},
 {id:'cafeteria',n:'Cafetería',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
- tl:{es:'Comercial · cafetería',en:'Retail · café'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ tl:{es:'Cafetería',en:'Café'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
  cv:'caf-c1',alt:'caf-c5',
  ln:{es:'Cafetería a doble altura abierta a la calle. Una barra de ónix retroiluminado, un muro de nogal y una celosía de madera que conduce a la escalera.',en:'A double-height café open to the street. A backlit onyx bar, a walnut wall and a timber screen leading to the stair.'},
  sh:{es:'Cafetería a doble altura con barra de ónix.',en:'A double-height café with an onyx bar.'},
  fx:[],
  ds:{es:['Acceso a doble altura desde la banqueta','Barra de ónix retroiluminado','Muro de nogal a doble altura','Celosía de madera hacia la escalera'],en:['A double-height entrance from the sidewalk','Backlit onyx bar','Double-height walnut wall','Timber screen towards the stair']},
- gl:[g('caf-c1','La barra','The bar'),g('caf-c5','Hacia la escalera','Towards the stair'),g('caf-c2','El acceso desde la calle','The entrance from the street')],pr:[],pl:[]},
+ gl:[g('caf-c1','Barra de ónix','Onyx bar'),g('caf-c5','Hacia la escalera','Towards the stair'),g('caf-c2','Acceso desde la calle','Street entrance')],pr:[],pl:[]},
 {id:'cafe-25',n:'Café 25',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
- tl:{es:'Comercial · café y terraza',en:'Retail · café and terrace'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ tl:{es:'Café y terraza',en:'Café and terrace'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'c25-a',alt:'c25-e',
  ln:{es:'Café y terraza en el piso 25 de una torre residencial. Travertino, cortinas de lino y una pérgola que extiende el salón hacia la vista.',en:'A café and terrace on the 25th floor of a residential tower. Travertine, linen curtains and a pergola that extends the room towards the view.'},
  sh:{es:'Café y terraza en el piso 25, con vista a la ciudad.',en:'A café and terrace on the 25th floor, overlooking the city.'},
  fx:[[{es:'Superficie',en:'Area'},'650 m²']],
  ds:{es:['Travertino en lajas y piso en espiga','Barra con cubierta de piedra verde','Terraza bajo pérgola','Vegetación tropical y xerófita'],en:['Travertine slabs and herringbone floors','A bar topped in green stone','A terrace beneath a pergola','Tropical and dry-climate planting']},
- gl:[g('c25-a','El salón','The dining room'),g('c25-e','La terraza','The terrace'),g('c25-c','La barra','The bar'),g('c25-g','Las salas','The lounges'),g('c25-b','Hacia la barra','Towards the bar'),g('c25-f','Bajo la pérgola','Under the pergola'),g('c25-d','El salón y la terraza','Dining room and terrace')],pr:[],pl:[]},
+ gl:[g('c25-a','Salón','Dining room'),g('c25-e','Terraza','Terrace'),g('c25-c','Barra','Bar'),g('c25-g','Salas bajo pérgola','Lounges beneath the pergola'),g('c25-b','Salón hacia la barra','Dining room towards the bar'),g('c25-f','Pérgola y vista','Pergola and view'),g('c25-d','Salón y terraza','Dining room and terrace')],pr:[],pl:[]},
 {id:'eidos',n:'Eidos',z:'CDMX',city:'cdmx',ty:'com',st:'',
- tl:{es:'Comercial · concept store',en:'Retail · concept store'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ tl:{es:'Concept store',en:'Concept store'},al:{es:'Proyecto de interiores',en:'Interior design'},
  cv:'eid-a',alt:'eid-b',
  ln:{es:'Concept store de moda. Muros de cal, nichos en arco y un domo de luz ovalado ordenan el salón; el probador se resuelve como un pequeño escenario.',en:'A fashion concept store. Lime walls, arched niches and an oval light dome order the room; the fitting room is treated as a small stage.'},
  sh:{es:'Concept store de muros de cal y luz cálida.',en:'A concept store of lime walls and warm light.'},
  fx:[],
  ds:{es:['Domo de luz ovalado sobre el salón','Nichos en arco iluminados','Probador con tarima y cortina de lino','Piso de madera en espiga'],en:['An oval light dome over the room','Lit arched niches','A fitting room with a dais and linen curtain','Herringbone timber floors']},
- gl:[g('eid-a','La fachada','The shopfront'),g('eid-b','El salón','The shop floor'),g('eid-c','Corte de la tienda','Section through the store')],pr:[],pl:[]},
+ gl:[g('eid-a','Fachada','Shopfront'),g('eid-b','Salón de venta','Shop floor'),g('eid-c','Corte de la tienda','Section through the store')],pr:[],pl:[]},
 {id:'elevia-202',n:'Elevia 202',z:'CDMX',city:'cdmx',ty:'res',st:'',
- tl:{es:'Residencial · interiores',en:'Residential · interiors'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ tl:{es:'Interiorismo residencial',en:'Residential interiors'},al:{es:'Proyecto de interiores',en:'Interior design'},
  cv:'e202-s',alt:'e202-c',
  ln:{es:'Interiorismo de un departamento de estancias continuas. Madera oscura, piedra y concreto se abren de punta a punta hacia la terraza.',en:'Interiors for an apartment of continuous living spaces. Dark timber, stone and concrete open end to end towards the terrace.'},
  sh:{es:'Departamento de estancias continuas en madera y piedra.',en:'An apartment of continuous living spaces in timber and stone.'},
  fx:[],
  ds:{es:['Sala, comedor y family en un solo espacio','Lambrín de madera oscura con plafón lineal','Muro de piedra con repisas iluminadas','Terraza abierta a toda la fachada'],en:['Living, dining and family room as one space','Dark timber paneling with a linear ceiling','A stone wall with lit shelving','A terrace open along the whole façade']},
- gl:[g('e202-s','La sala','The living room'),g('e202-c','El comedor','The dining room'),g('e202-f','El family','The family room')],pr:[],pl:[]},
+ gl:[g('e202-s','Sala','Living room'),g('e202-c','Comedor','Dining room'),g('e202-f','Family room','Family room')],pr:[],pl:[]},
 {id:'conjunto-cuernavaca',n:'Conjunto Cuernavaca',z:'Cuernavaca · Morelos',city:'cue',ty:'res',st:'',
  tl:{es:'Conjunto residencial',en:'Residential community'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'cue-ac',alt:'cue-pal',
@@ -536,25 +557,25 @@ const P=[
  sh:{es:'Casas de dos niveles en torno a un jardín con alberca.',en:'Two-storey houses around a garden and pool.'},
  fx:[],
  ds:{es:['Alberca y palapa al centro del conjunto','Casas de piedra y concreto con terraza al jardín','Estancia y comedor abiertos al exterior','Gimnasio con vista a la alberca'],en:['Pool and palapa at the heart of the community','Stone and concrete houses with garden terraces','Living and dining open to the outdoors','A gym overlooking the pool']},
- gl:[g('cue-ac','Las áreas comunes','The shared areas'),g('cue-gym','La alberca desde el gimnasio','The pool from the gym'),g('cue-pal','La palapa','The palapa'),g('cue-fac','La fachada al jardín','The garden façade'),g('cue-acc','La estancia','The living room'),g('cue-com','El comedor','The dining room'),g('cue-rec','La recámara principal','The main bedroom')],pr:[],pl:[]},
+ gl:[g('cue-ac','Áreas comunes','Shared grounds'),g('cue-gym','Alberca desde el gimnasio','Pool from the gym'),g('cue-pal','Palapa','Palapa'),g('cue-fac','Fachada al jardín','Garden façade'),g('cue-acc','Estancia','Living room'),g('cue-com','Comedor','Dining room'),g('cue-rec','Recámara principal','Main bedroom')],pr:[],pl:[]},
 {id:'casita-prado',n:'Casita Prado',z:'Lomas · CDMX',city:'cdmx',ty:'com',st:'dis',
- tl:{es:'Comercial · cafetería',en:'Retail · café'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ tl:{es:'Cafetería y patio de locales',en:'Café and courtyard of shops'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'lcb-d10',alt:'lcb-d1',
  ln:{es:'Restauración de una casa conservada y su transformación en cafetería, con terraza, pasillo de agua y un patio de locales. Cal, cantera, travertino y madera; lo nuevo se separa de lo existente sin tocarlo.',en:'The restoration of a preserved house and its conversion into a café, with a terrace, a water passage and a courtyard of shops. Lime, cantera stone, travertine and timber; the new stands apart from the old without touching it.'},
  sh:{es:'Una casa conservada convertida en cafetería y patio de locales.',en:'A preserved house turned into a café and a courtyard of shops.'},
  fx:[[{es:'Cafetería',en:'Café'},'98.7 m²']],
  ds:{es:['La casa existente, restaurada y sin alterar','Barra de ónix bajo un olivo','Celosía de madera y muros de travertino','Pasillo con espejo de agua'],en:['The existing house, restored and unaltered','An onyx bar beneath an olive tree','Timber screens and travertine walls','A passage along a reflecting pool']},
- gl:[g('lcb-d10','Terraza y pasillo','Terrace and walkway'),g('lcb-d1','Desde la calle','From the street'),g('lcb-d6','La barra de ónix y el olivo','The onyx bar and the olive tree'),g('lcb-d5','El pasillo','The walkway'),g('lcb-d4','La terraza','The terrace'),g('lcb-d8','El patio de locales','The courtyard of shops'),g('lcb-d7','Los baños','The washrooms')],
+ gl:[g('lcb-d10','Terraza y pasillo de agua','Terrace and water walk'),g('lcb-d1','Fachada a la calle','Street façade'),g('lcb-d6','Barra de ónix bajo el olivo','Onyx bar beneath the olive tree'),g('lcb-d5','Pasillo de agua','Water walk'),g('lcb-d4','Terraza','Terrace'),g('lcb-d8','Patio de locales','Courtyard of shops'),g('lcb-d7','Baños','Washrooms')],
  pr:[],
- pl:[['lcb-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['lcb-arq03','png',{es:'Fachada de la casa',en:'House façade'}],['lcb-arq04','png',{es:'Alzado a la calle',en:'Street elevation'}]]},
+ pl:[['lcb-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['lcb-arq03','png',{es:'Fachada de la casa',en:'House elevation'}],['lcb-arq04','png',{es:'Alzado a la calle',en:'Street elevation'}]]},
 {id:'navio-17',n:'Navío 17',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'obra',
- tl:{es:'Edificio corporativo',en:'Office building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ tl:{es:'Edificio corporativo',en:'Corporate building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
  cv:'n17-r3',alt:'n17-r5',fp:'50% 30%',
  ln:{es:'Edificio corporativo en Lomas del Chamizal. Franjas de piedra y un volumen de vidrio de piso a azotea, con balcones ajardinados en cada nivel.',en:'A corporate building in Lomas del Chamizal. Bands of stone and a glass volume rising from ground to roof, with planted balconies on every level.'},
  sh:{es:'Edificio de oficinas en piedra y vidrio.',en:'An office building in stone and glass.'},
  fx:[],
  ds:{es:['Volumen de vidrio a todo lo alto de la fachada','Balcones con jardinera','Roof con barandal de cristal','Lobby con lambrín de madera y luz indirecta'],en:['A full-height glass volume','Planted balconies','A rooftop with glass balustrade','A lobby with timber paneling and indirect light']},
- gl:[g('n17-r3','La fachada principal','The main façade'),g('n17-c','Balcones y piedra','Balconies and stone'),g('n17-r5','El acceso','The entrance'),g('n17-r4','La fachada lateral','The side façade'),g('n17-r6','El lobby','The lobby'),g('n17-r1','La estancia del lobby','The lobby lounge')],
+ gl:[g('n17-r3','Fachada principal','Main façade'),g('n17-c','Balcones y piedra','Balconies and stone'),g('n17-r5','Acceso','Entrance'),g('n17-r4','Fachada lateral','Side façade'),g('n17-r6','Lobby','Lobby'),g('n17-r1','Estancia del lobby','Lobby lounge')],
  pr:[],
  pl:[['n17-fac1','png',{es:'Fachada principal',en:'Main elevation'}],['n17-fac2','png',{es:'Fachada lateral',en:'Side elevation'}],['n17-fac3','png',{es:'Fachada posterior',en:'Rear elevation'}]]},
 {id:'plaza-hermosillo',n:'Plaza Hermosillo',z:'Hermosillo · Sonora',city:'hmo',ty:'com',st:'dis',
@@ -564,9 +585,9 @@ const P=[
  sh:{es:'Plaza comercial con torre de oficinas y consultorios.',en:'A retail plaza with an office and medical tower.'},
  fx:[[{es:'Torre',en:'Tower'},{es:'8 niveles',en:'8 levels'}]],
  ds:{es:['Muros y columnas de travertino','Plaza abierta y sombreada entre palmas','Torre de vidrio de ocho niveles','Estacionamiento en sótano'],en:['Travertine walls and columns','An open, shaded plaza among palms','An eight-level glass tower','Basement parking']},
- gl:[g('hmo-a','La plaza y la torre','The plaza and the tower'),g('hmo-d','El andador hacia la torre','The walk towards the tower'),g('hmo-b','La torre sobre la plaza','The tower above the plaza'),g('hmo-c','La plaza bajo los árboles','The plaza under the trees'),g('hmo-e','Las terrazas y la torre','The terraces and the tower'),g('hmo-g','El conjunto desde la calle','The complex from the street'),g('hmo-f','El pasillo de locales','The shop walkway')],
+ gl:[g('hmo-a','Plaza y torre','Plaza and tower'),g('hmo-d','Andador hacia la torre','Walk towards the tower'),g('hmo-b','La torre sobre la plaza','The tower above the plaza'),g('hmo-c','Plaza bajo los árboles','Plaza beneath the trees'),g('hmo-e','Terrazas y torre','Terraces and tower'),g('hmo-g','El conjunto desde la calle','The complex from the street'),g('hmo-f','Pasaje comercial','Retail arcade')],
  pr:[],
- pl:[['hmo-arq11','png',{es:'Fachada norte',en:'North elevation'}],['hmo-arq12','png',{es:'Fachadas oriente y poniente',en:'East and west elevations'}],['hmo-arq07','png',{es:'Planta de conjunto y azoteas',en:'Site and roof plan'}],['hmo-aca08','png',{es:'Acabados de la torre',en:'Tower finishes'}]]},
+ pl:[['hmo-arq11','png',{es:'Fachada norte',en:'North elevation'}],['hmo-arq12','png',{es:'Fachadas oriente y poniente',en:'East and west elevations'}],['hmo-arq07','png',{es:'Conjunto y azoteas',en:'Site and roof plan'}],['hmo-aca08','png',{es:'Acabados de la torre',en:'Tower finishes'}]]},
 {id:'alta-park',n:'Alta Park',z:'Cancún · Quintana Roo',city:'cun',ty:'ind',st:'ter',
  tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Desarrollo y construcción',en:'Development and construction'},
  cv:'apc-r1',alt:'apc-fac',
@@ -574,37 +595,37 @@ const P=[
  sh:{es:'Parque industrial de seis naves, desarrollado y construido por el estudio.',en:'A six-warehouse industrial park, developed and built by the studio.'},
  fx:[[{es:'Naves',en:'Warehouses'},'6']],
  ds:{es:['Muros de concreto colados en sitio','Andenes con sellos y rampas niveladoras','Oficinas en mezzanine en cada nave','Subestación eléctrica propia'],en:['Site-cast concrete walls','Loading docks with seals and levelers','Mezzanine offices in every warehouse','A dedicated electrical substation']},
- gl:[g('apc-r1','El acceso principal','The main entrance'),g('apc-r2','El conjunto desde el aire','The park from above'),g('apc-fac','La fachada construida','The built façade','foto'),g('apc-int','Interior de la nave','Warehouse interior','foto'),g('apc-and','Andenes','Loading docks','foto')],
+ gl:[g('apc-r1','Acceso principal','Main entrance'),g('apc-r2','Vista aérea del parque','Aerial view of the park'),g('apc-fac','Fachada terminada','Completed façade','foto'),g('apc-int','Interior de nave','Warehouse interior','foto'),g('apc-and','Andenes','Loading docks','foto')],
  pr:[],
  pl:[['apc-arq04','png',{es:'Fachadas',en:'Elevations'}],['apc-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['apc-ac06','png',{es:'Arco de acceso',en:'Entrance arch'}]]},
 {id:'corporativo-lomas',n:'Corporativo Lomas',z:'Lomas · CDMX',city:'cdmx',ty:['com','cor'],st:'dis',
- tl:{es:'Edificio de comercio y oficinas',en:'Retail and office building'},al:{es:'Desarrollo y construcción',en:'Development and construction'},
+ tl:{es:'Comercio y oficinas',en:'Retail and offices'},al:{es:'Desarrollo y construcción',en:'Development and construction'},
  cv:'prd-e1',alt:'prd-e4',
  ln:{es:'Edificio de comercio y oficinas en cuatro niveles. Losas de canto redondeado, vidrio de piso a techo y jardineras en cada nivel; cafetería en planta baja y terraza en la azotea.',en:'A retail and office building on four levels. Round-edged slabs, floor-to-ceiling glass and planters on every level; a café at street level and a roof terrace above.'},
  sh:{es:'Comercio y oficinas en cuatro niveles de vidrio.',en:'Retail and offices on four levels of glass.'},
  fx:[[{es:'Niveles',en:'Levels'},'4']],
  ds:{es:['Losas de canto redondeado en voladizo','Vidrio de piso a techo','Jardineras en todos los niveles','Núcleo de travertino con escalera flotada'],en:['Cantilevered round-edged slabs','Floor-to-ceiling glass','Planters on every level','A travertine core with a floating stair']},
- gl:[g('prd-e1','La fachada','The façade'),g('prd-e4','Desde la calle','From the street'),g('prd-e3','Terrazas y jardineras','Terraces and planters'),g('prd-e6','La cafetería','The café'),g('prd-e2','Oficinas y terraza','Offices and terrace'),g('prd-e7','El pasillo exterior','The open-air walkway'),g('prd-e5','Pasillo de acceso','Entrance passage'),g('prd-e8','El vestíbulo','The lobby')],
+ gl:[g('prd-e1','Fachada','Façade'),g('prd-e4','Desde la calle','From the street'),g('prd-e3','Terrazas y jardineras','Terraces and planters'),g('prd-e6','Cafetería en planta baja','Street-level café'),g('prd-e2','Oficinas y terraza','Offices and terrace'),g('prd-e7','Pasillo abierto','Open-air walkway'),g('prd-e5','Pasaje de acceso','Entrance passage'),g('prd-e8','Vestíbulo','Lobby')],
  pr:[],pl:[]},
 {id:'h-arquitectura-hq',n:'H-Arquitectura HQ',z:'CDMX',city:'cdmx',ty:'cor',st:'dis',
- tl:{es:'Oficina · estudio propio',en:'Office · our own studio'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Estudio de arquitectura',en:'Architecture studio'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
  cv:'nhq-r6',alt:'hq-t04',
  ln:{es:'La sede de H-Arquitectura: taller, dirección y sala de juntas en un solo espacio. Travertino, roble claro y latón, con luz natural hacia la terraza.',en:'The H-Arquitectura headquarters: studio, director office and meeting room in a single space. Travertine, pale oak and brass, with daylight towards the terrace.'},
  sh:{es:'La sede del estudio, en travertino, roble claro y latón.',en:'The studio headquarters, in travertine, pale oak and brass.'},
  fx:[[{es:'Superficie',en:'Area'},'53 m²']],
  ds:{es:['Piso de travertino','Carpintería de roble claro','Detalles en latón','Cortina continua a lo largo del cancel'],en:['Travertine floors','Pale oak joinery','Brass details','A continuous curtain along the glazing']},
- gl:[g('nhq-r6','Hacia la terraza','Towards the terrace'),g('nhq-r5','Dirección y mesa de juntas','Director’s office and meeting table'),g('hq-t03','El taller a lo largo de la mesa','The studio along the table'),g('nhq-r7','Dirección','Director’s office'),g('hq-t04','El taller hacia la cafetería y la entrada','The studio towards the coffee bar and entrance'),g('hq-t02','El taller hacia Dirección','The studio towards the director’s office'),g('nhq-mat','Materiales','Materials','mues')],
+ gl:[g('nhq-r6','Dirección hacia la terraza','Director’s office towards the terrace'),g('nhq-r5','Mesa de juntas','Meeting table'),g('hq-t03','Taller a lo largo de la mesa','Studio along the table'),g('nhq-r7','Dirección','Director’s office'),g('hq-t04','Taller hacia el acceso','Studio towards the entrance'),g('hq-t02','Taller hacia Dirección','Studio towards the director’s office'),g('nhq-mat','Paleta de materiales','Material palette','mues')],
  pr:[],
  mt:[['travertino',{es:'Travertino claro',en:'Light travertine'}],['roble',{es:'Roble claro',en:'Light oak'}],['laton',{es:'Latón cepillado',en:'Brushed brass'}],['boucle',{es:'Bouclé hueso',en:'Bone bouclé'}],['limewash',{es:'Cal hueso',en:'Bone limewash'}]],
- pl:[['nhq-arq01','png',{es:'Planta arquitectónica',en:'Floor plan'}],['nhq-mob01','png',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','png',{es:'Carpintería del Taller',en:'Studio joinery'}],['nhq-car10','png',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
+ pl:[['nhq-arq01','png',{es:'Planta arquitectónica',en:'Floor plan'}],['nhq-mob01','png',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','png',{es:'Carpintería del taller',en:'Studio joinery'}],['nhq-car10','png',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
 {id:'fuentes-360',n:'Fuentes 360',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'obra',
- tl:{es:'Residencial · casa',en:'Residential · house'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Casa unifamiliar',en:'Private house'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
  cv:'fue-esc',alt:'fue-f',
  ln:{es:'Casa unifamiliar en Tecamachalco. El concreto aparente se resguarda detrás de un jardín elevado de pastos, olivos y cactáceas, y una escalera exterior conduce al acceso.',en:'A family house in Tecamachalco. Exposed concrete withdraws behind a raised garden of grasses, olive trees and cacti, and an outdoor stair leads to the entrance.'},
  sh:{es:'Casa de concreto aparente detrás de un jardín elevado.',en:'An exposed-concrete house behind a raised garden.'},
  fx:[],
  ds:{es:['Fachada de concreto aparente con portón continuo','Jardín elevado sobre el acceso','Escalera exterior entre muros de concreto','Azotea con cactáceas bajo un alero ligero'],en:['An exposed-concrete façade with a continuous gate','A raised garden above the entrance','An outdoor stair between concrete walls','A cactus roof under a light eave']},
- gl:[g('fue-esc','El acceso por la escalera','The entrance stair'),g('fue-f','La fachada','The façade')],pr:[],pl:[]},
+ gl:[g('fue-esc','Escalera de acceso','Entrance stair'),g('fue-f','Fachada y jardín elevado','Façade and raised garden')],pr:[],pl:[]},
 {id:'corporativo-argos',n:'Corporativo Argos',z:'Cuautitlán · Edo. de México',city:'cdmx',ty:'cor',st:'ter',
  tl:{es:'Oficinas corporativas',en:'Corporate offices'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
  cv:'arg-ff',alt:'arg-of',
@@ -612,7 +633,7 @@ const P=[
  sh:{es:'Oficinas corporativas en retícula blanca y vidrio.',en:'Corporate offices in a white grid and glass.'},
  fx:[],
  ds:{es:['Acceso de vidrio a doble altura','Jardineras corridas en fachada','Retícula de paneles blancos','Oficinas abiertas con área de estar'],en:['A double-height glass entrance','Continuous planters along the façade','A grid of white panels','Open offices with a lounge']},
- gl:[g('arg-ff','La fachada','The façade'),g('arg-of','Las oficinas','The offices'),g('arg-f','El acceso','The entrance')],pr:[],pl:[]},
+ gl:[g('arg-ff','Fachada','Façade'),g('arg-of','Oficinas','Offices'),g('arg-f','Acceso de vidrio','Glass entrance')],pr:[],pl:[]},
 {id:'argos-ii',n:'Argos II',z:'Monterrey · Nuevo León',city:'mty',ty:'ind',st:'ter',
  tl:{es:'Nave industrial',en:'Industrial building'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'ag2-f',alt:'ag2-l',
@@ -620,7 +641,7 @@ const P=[
  sh:{es:'Nave industrial de más de cien metros de frente.',en:'An industrial building over one hundred meters long.'},
  fx:[],
  ds:{es:['Louvers corridos a todo lo largo de la fachada','Rodapié de block','Rampas de acceso integradas a la fachada'],en:['Continuous louvers along the façade','A block base','Access ramps built into the façade']},
- gl:[g('ag2-f','Fachada lateral y posterior','Side and rear elevations'),g('ag2-l','Fachada lateral','Side elevation')],pr:[],pl:[]},
+ gl:[g('ag2-f','Fachadas lateral y posterior','Side and rear elevations'),g('ag2-l','Fachada lateral','Side elevation')],pr:[],pl:[]},
 {id:'armada-18',n:'Armada 18',z:'Lomas · CDMX',city:'cdmx',ty:'cor',st:'obra',
  tl:{es:'Oficinas y locales',en:'Offices and retail'},al:{es:'Proyecto, desarrollo y construcción',en:'Design, development and construction'},
  cv:'arm-f',alt:'arm-f',
@@ -628,31 +649,31 @@ const P=[
  sh:{es:'Oficinas y locales en vidrio, travertino y madera.',en:'Offices and shops in glass, travertine and timber.'},
  fx:[],
  ds:{es:['Eje vertical de travertino','Terrazas en voladizo con plafón de madera','Basamento de piedra con un árbol en el acceso'],en:['A vertical travertine spine','Cantilevered terraces with timber soffits','A stone base with a tree at the entrance']},
- gl:[g('arm-f','La fachada','The façade')],pr:[],pl:[]},
+ gl:[g('arm-f','Fachada','Façade')],pr:[],pl:[]},
 {id:'fuente-del-rey',n:'Fuente del Rey 69',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'ter',
- tl:{es:'Residencial · casas',en:'Residential · houses'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ tl:{es:'Casas unifamiliares',en:'Private houses'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
  cv:'fdr-f',alt:'fdr-f',
  ln:{es:'Casas unifamiliares en Tecamachalco. Travertino y concreto aparente, con un volumen oscuro en voladizo y azotea verde sobre el jardín.',en:'Family houses in Tecamachalco. Travertine and exposed concrete, with a dark cantilevered volume and a green roof over the garden.'},
  sh:{es:'Casas de travertino y concreto aparente.',en:'Houses in travertine and exposed concrete.'},
  fx:[[{es:'Superficie por casa',en:'Area per house'},'450 m²']],
  ds:{es:['Volumen oscuro en voladizo con azotea verde','Terraza cubierta abierta al jardín','Travertino y concreto aparente'],en:['A dark cantilevered volume with a green roof','A covered terrace open to the garden','Travertine and exposed concrete']},
- gl:[g('fdr-f','La fachada al jardín','The garden façade')],pr:[],pl:[]},
+ gl:[g('fdr-f','Fachada al jardín','Garden façade')],pr:[],pl:[]},
 {id:'guanajuato-198',n:'Guanajuato 198',z:'Roma Norte · CDMX',city:'cdmx',ty:'res',st:'ter',
- tl:{es:'Residencial · departamentos',en:'Residential · apartments'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ tl:{es:'Edificio de departamentos',en:'Apartment building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
  cv:'gto-f',alt:'gto-p',
  ln:{es:'Edificio de departamentos en la Roma Norte. Una torre de concreto aparente ordena la fachada, con balcones en voladizo y un roof jardín.',en:'An apartment building in Roma Norte. An exposed-concrete tower orders the façade, with cantilevered balconies and a roof garden.'},
  sh:{es:'Edificio de departamentos en concreto aparente.',en:'An apartment building in exposed concrete.'},
  fx:[],
  ds:{es:['Torre de concreto aparente al centro de la fachada','Balcones en voladizo con barandal de cristal','Roof jardín'],en:['An exposed-concrete tower at the center of the façade','Cantilevered balconies with glass balustrades','A roof garden']},
- gl:[g('gto-f','La fachada','The façade'),g('gto-p','La planta tipo','The typical floor')],pr:[],pl:[]},
+ gl:[g('gto-f','Fachada','Façade'),g('gto-p','Planta tipo','Typical floor plan')],pr:[],pl:[]},
 {id:'navio-19',n:'Navío 19',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'ter',
- tl:{es:'Oficinas',en:'Offices'},al:{es:'Proyecto, desarrollo y construcción',en:'Design, development and construction'},
+ tl:{es:'Edificio de oficinas',en:'Office building'},al:{es:'Proyecto, desarrollo y construcción',en:'Design, development and construction'},
  cv:'n19-c',alt:'n19-c',
  ln:{es:'Edificio de oficinas en Lomas del Chamizal. Un muro cortina de cuatro niveles junto a un cuerpo de madera con balcones, rematado por una terraza.',en:'An office building in Lomas del Chamizal. A four-level curtain wall beside a timber volume with balconies, crowned by a roof terrace.'},
  sh:{es:'Edificio de oficinas de muro cortina y madera.',en:'An office building in curtain wall and timber.'},
  fx:[],
  ds:{es:['Muro cortina de piso a azotea','Cuerpo de madera con balcones','Terraza en la azotea'],en:['A curtain wall from ground to roof','A timber volume with balconies','A roof terrace']},
- gl:[g('n19-c','Los balcones de madera','The wooden balconies')],pr:[],pl:[]},
+ gl:[g('n19-c','Balcones de madera','Timber balconies')],pr:[],pl:[]},
 {id:'sawe-park',n:'Sawe Park',z:'Cuautitlán · Edo. de México',city:'cdmx',ty:'ind',st:'ter',
  tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
  cv:'saw-acc',alt:'saw-pas',
@@ -660,7 +681,7 @@ const P=[
  sh:{es:'Parque industrial de naves en retícula y andenes corridos.',en:'An industrial park of gridded warehouses and continuous docks.'},
  fx:[],
  ds:{es:['Acceso con pórticos de travertino y madera','Fachada de paneles en dos tonos','Andenes corridos'],en:['An entrance of travertine and timber porticoes','Two-tone panel façades','Continuous loading docks']},
- gl:[g('saw-acc','El acceso','The entrance'),g('saw-c','Los andenes','The loading docks'),g('saw-pas','Entre naves','Between the warehouses'),g('saw-f','La fachada','The façade')],pr:[],pl:[]},
+ gl:[g('saw-acc','Acceso','Entrance'),g('saw-c','Andenes','Loading docks'),g('saw-pas','Patio de maniobras','Yard between warehouses'),g('saw-f','Fachada','Façade')],pr:[],pl:[]},
 {id:'midrash',n:'Midrash',z:'Cuernavaca · Morelos',city:'cue',ty:'ins',st:'ter',
  tl:{es:'Espacio comunitario',en:'Community space'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
  cv:'mid-1',alt:'mid-2',
@@ -668,23 +689,23 @@ const P=[
  sh:{es:'Sala de estudio en ladrillo, madera y luz.',en:'A study hall in brick, timber and light.'},
  fx:[],
  ds:{es:['Muros de ladrillo de barro en vertical','Plafón de listones de madera','Muro dorado con luz rasante'],en:['Clay brick laid vertically','A timber-slat ceiling','A golden wall with grazing light']},
- gl:[g('mid-1','La sala de estudio','The study hall'),g('mid-2','La sala y la bimá','The hall and the bimah'),g('mid-i','El vestíbulo','The foyer')],pr:[],pl:[]},
+ gl:[g('mid-1','Sala de estudio','Study hall'),g('mid-2','Sala y bimá','Hall and bimah'),g('mid-i','Vestíbulo','Foyer')],pr:[],pl:[]},
 {id:'tulum',n:'Residencial Tulum',z:'Tulum · Quintana Roo',city:'tul',ty:'res',st:'',
- tl:{es:'Residencial vacacional',en:'Vacation residential'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ tl:{es:'Departamentos vacacionales',en:'Holiday apartments'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'tul-i',alt:'tul-i',
  ln:{es:'Departamentos vacacionales en Tulum. Concreto y madera abiertos a un patio de selva con alberca.',en:'Holiday apartments in Tulum. Concrete and timber opening onto a jungle courtyard with a pool.'},
  sh:{es:'Departamentos en torno a un patio de selva.',en:'Apartments around a jungle courtyard.'},
  fx:[],
  ds:{es:['Ventanales de piso a techo hacia el patio','Lambrín de madera con luz indirecta','Patio con vegetación nativa'],en:['Floor-to-ceiling glazing onto the courtyard','Timber paneling with indirect light','A courtyard of native planting']},
- gl:[g('tul-i','La estancia hacia el patio','The living room toward the courtyard')],pr:[],pl:[]},
+ gl:[g('tul-i','Estancia hacia el patio','Living room towards the courtyard')],pr:[],pl:[]},
 {id:'obrero-mundial',n:'Obrero Mundial 601',z:'Narvarte · CDMX',city:'cdmx',ty:'res',st:'',
- tl:{es:'Residencial con local',en:'Residential with retail'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ tl:{es:'Vivienda y local comercial',en:'Housing and retail'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'obm-c',alt:'obm-c',
  ln:{es:'Edificio residencial de esquina en la Narvarte. Concreto aparente y madera, balcones ajardinados y un café abierto a la calle en planta baja.',en:'A residential corner building in Narvarte. Exposed concrete and timber, planted balconies and a café open to the street.'},
  sh:{es:'Edificio de esquina con café en planta baja.',en:'A corner building with a café at street level.'},
  fx:[],
  ds:{es:['Café en la esquina, abierto a la calle','Concreto aparente y madera','Balcones con jardinera'],en:['A corner café open to the street','Exposed concrete and timber','Planted balconies']},
- gl:[g('obm-c','El café de la esquina','The corner café')],pr:[],pl:[]},
+ gl:[g('obm-c','Café en la esquina','Corner café')],pr:[],pl:[]},
 {id:'atrium',n:'Atrium',z:'CDMX',city:'cdmx',ty:'res',st:'',
  tl:{es:'Interiorismo residencial',en:'Residential interiors'},al:{es:'Proyecto de interiores',en:'Interior design'},
  cv:'atr-s',alt:'atr-s',
@@ -731,63 +752,37 @@ hl.addEventListener('click',()=>{last=''});
 RM.addEventListener?.('change',()=>{paused=RM.matches;drawDots();run()});
 
 
-/* música ambiental generada en el navegador: piano suave en arpegios lentos y agua; notas cortas que se apagan solas, no se repite */
+/* música: Satie, Gymnopédie n.º 1 y Debussy, Clair de lune, alternadas, con entrada y salida suaves */
 const SND=(()=>{
- const mtof=m=>440*Math.pow(2,(m-69)/12);
- const CH=[[38,62,66,69,73,76],[35,59,62,66,69,74],[43,62,67,71,74,78],[45,61,64,69,71,76]];
- let unl=null,ctx=null,bus=null,master=null,on=false,ci=0,nextT=0,tm=null,water=null;
- function impulse(c,sec,dec){const r=c.sampleRate,n=Math.floor(r*sec),b=c.createBuffer(2,n,r);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,dec)}return b}
- function graph(c){
-  const m=c.createGain();m.gain.value=0;
-  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=.5;
-  const comp=c.createDynamicsCompressor();comp.threshold.value=-22;comp.ratio.value=2.5;comp.attack.value=.02;comp.release.value=.6;
-  const mk=c.createGain();mk.gain.value=2.1;
-  m.connect(lp);lp.connect(comp);comp.connect(mk);mk.connect(c.destination);
-  const b=c.createGain(),dry=c.createGain(),wet=c.createGain(),rv=c.createConvolver();
-  rv.buffer=impulse(c,3.2,2.8);dry.gain.value=.7;wet.gain.value=.38;
-  b.connect(dry);dry.connect(m);b.connect(rv);rv.connect(wet);wet.connect(m);
-  return {m,b};
- }
- /* nota tipo piano de fieltro: ataque suave, se apaga en 1 a 2.5 s */
- function note(c,b,t,n,vel,pan){
-  const f=mtof(n),k=Math.min(1,330/f);
-  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(1800,f*3.2);lp.Q.value=.3;
-  const out=c.createGain();out.gain.value=vel;
-  const p=c.createStereoPanner?c.createStereoPanner():null;
-  lp.connect(out);if(p){p.pan.value=pan;out.connect(p);p.connect(b)}else out.connect(b);
-  [[1,1,2.4],[2,.28,1.3],[3,.08,.7]].forEach(([h,a,d])=>{const dd=d*(.55+.45*k);const o=c.createOscillator();o.type='sine';o.frequency.value=f*h;o.detune.value=(Math.random()-.5)*4;const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+dd);o.connect(g);g.connect(lp);o.start(t);o.stop(t+dd+.05)});
- }
- function phrase(c,b,ch,t){
-  note(c,b,t,ch[0],.32,0);
-  const n=3+Math.floor(Math.random()*3);let u=t+.4+Math.random()*.5;
-  for(let i=0;i<n;i++){const m=ch[1+Math.floor(Math.random()*(ch.length-1))];note(c,b,u,m,.16+Math.random()*.1,Math.random()*.6-.3);u+=.7+Math.random()*1.1}
- }
- function waterSrc(c,b){
-  const n=c.sampleRate*4,buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=.985*l+.015*(Math.random()*2-1);d[i]=l*6}
-  const s=c.createBufferSource();s.buffer=buf;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=380;f.Q.value=.6;
-  const g=c.createGain();g.gain.value=.01;const lfo=c.createOscillator();lfo.frequency.value=.06;const lg=c.createGain();lg.gain.value=.006;lfo.connect(lg);lg.connect(g.gain);
-  s.connect(f);f.connect(g);g.connect(b);s.start();lfo.start();return [s,lfo];
- }
- function loop(){if(!on)return;while(nextT<ctx.currentTime+12){phrase(ctx,bus,CH[ci%CH.length],nextT);ci++;nextT+=6.5+Math.random()*2}}
- function start(){
-  try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const g=graph(ctx);master=g.m;bus=g.b;water=waterSrc(ctx,bus)}}catch(e){return false}
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  if(!unl){try{unl=new Audio('data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');unl.loop=true;unl.setAttribute('playsinline','');unl.play().catch(()=>{})}catch(e){}}
-  ctx.resume();on=true;nextT=Math.max(nextT,ctx.currentTime+.3);
-  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(.85,ctx.currentTime+3);
-  loop();clearInterval(tm);tm=setInterval(loop,3000);return true;
- }
- function stop(){if(!ctx)return;on=false;clearInterval(tm);const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1.2);setTimeout(()=>{if(!on)ctx.suspend()},1400)}
- document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
- return {start,stop,get on(){return on},get running(){return !!ctx&&ctx.state==='running'},resume(){if(ctx){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(unl)unl.play().catch(()=>{});return ctx.resume()}},
-  render:async sec=>{const c=new OfflineAudioContext(2,44100*sec,44100);const g=graph(c);g.m.gain.value=.85;waterSrc(c,g.b);let t=.3,i=0;while(t<sec){phrase(c,g.b,CH[i%4],t);i++;t+=6.5+Math.random()*2}return c.startRendering()}};
+ const W='https://upload.wikimedia.org/wikipedia/commons/transcoded/';
+ const TR=[
+  {u:W+'9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg.mp3',n:'Erik Satie · Gymnopédie n.º 1'},
+  {u:W+'b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3',n:'Claude Debussy · Clair de lune'}];
+ const V=.5;let a=null,on=false,ti=Math.random()<.5?0:1,fr=0,gap=0,fails=0;
+ const fade=(to,ms,done)=>{cancelAnimationFrame(fr);if(!a)return;const v0=a.volume,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);try{a.volume=v0+(to-v0)*k}catch(e){}if(k<1)fr=requestAnimationFrame(st);else done&&done()};fr=requestAnimationFrame(st)};
+ const load=()=>{a.src=TR[ti].u;sb&&(sb.title=TR[ti].n)};
+ const play=()=>{if(!a)return Promise.resolve();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const pr=a.play();return pr&&pr.catch?pr.catch(()=>{}):Promise.resolve()};
+ function mk(){a=new Audio();a.preload='none';a.setAttribute('playsinline','');a.volume=0;
+  a.addEventListener('playing',()=>{fails=0;if(on)fade(V,2600)});
+  a.addEventListener('ended',()=>{ti=(ti+1)%TR.length;load();clearTimeout(gap);gap=setTimeout(()=>{if(on){a.volume=0;play()}},2400)});
+  a.addEventListener('error',()=>{if(!on||++fails>TR.length)return;ti=(ti+1)%TR.length;load();play()});
+  load()}
+ function start(){if(!a)mk();on=true;a.volume=0;play();return true}
+ function stop(){on=false;clearTimeout(gap);if(!a)return;fade(0,900,()=>{if(!on)a.pause()})}
+ document.addEventListener('visibilitychange',()=>{if(!a)return;if(document.hidden)a.pause();else if(on)play()});
+ return {start,stop,get on(){return on},get running(){return !!a&&!a.paused},resume(){if(on)return play()}};
 })();
 
 const sb=$('#snd');
-function sndSet(v){if(v){if(!SND.start())return}else SND.stop();sb.classList.toggle('on',v);sb.setAttribute('aria-pressed',v);try{localStorage.setItem('h-snd',v?'on':'off')}catch(e){}}
+function sndSet(v){if(v){if(!SND.start())return}else SND.stop();sb.classList.toggle('on',v);sb.setAttribute('aria-pressed',v);sb.setAttribute('aria-label',t(v?'snd.on':'snd.off'));try{localStorage.setItem('h-snd',v?'on':'off')}catch(e){}}
 sb.addEventListener('click',()=>{if(SND.on&&!SND.running){SND.resume();return}sndSet(!SND.on)});
 let sndPref='on';try{sndPref=localStorage.getItem('h-snd')||'on'}catch(e){}
 if(sndPref!=='off'){const EV=['touchend','click','keydown'];const rm=()=>EV.forEach(k=>document.removeEventListener(k,go,true));const go=e=>{if(e.target.closest&&e.target.closest('#snd'))return;if(!SND.on)sndSet(true);else SND.resume();setTimeout(()=>{if(SND.running)rm()},400)};EV.forEach(k=>document.addEventListener(k,go,true))}
+
+/* aparición suave de secciones y tarjetas */
+const RVIO=('IntersectionObserver' in window)&&!RM.matches?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');RVIO.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+function rv(els){if(!RVIO)return;const vh=innerHeight;els.forEach((el,i)=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){el.classList.add('in');return}el.classList.add('rv');if(el.classList.contains('card'))el.style.setProperty('--d',i%3);RVIO.observe(el)})}
+addEventListener('load',()=>rv($$('.phd, .est .wrap > *, .mapb .wrap > *:not(.phd), #contacto .wrap > *, .seq .wrap > *, .ft .wrap > *')));
 /* header */
 const hdr=$('#hdr');
 hdr.classList.add('solid');
@@ -810,6 +805,7 @@ function cards(){
  const rr=k=>{const [w,h]=wh(k);return Math.min(1.6,Math.max(.66,w/h)).toFixed(3)};
  const tg=p=>(p.gl.find(x=>x.k===p.cv)||p.gl[0]).tg;
  grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.sh||p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
+ requestAnimationFrame(()=>window.rv&&rv($$('#grid .card')));
  const gm=$('#gmore');gm.hidden=!(lim&&full>ls.length);$('#gmb').textContent=`${t('g.mas')} (${full})`;
  span();
 }
@@ -850,12 +846,12 @@ function openF(p){
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
  <div class="fb"><div><p class="lbl">${p.z}</p><h2 id="f-title" tabindex="-1">${p.n}</h2><p class="ln">${L(p.ln)}</p>${p.ds?`<h3>${t('fx.dist')}</h3><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
- <div><h3>${t('fx.ficha')}</h3><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${[].concat(p.ty).map(y=>L(TY[y])).join(' · ')}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
+ <div><h3>${t('fx.ficha')}</h3><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${L(p.tl)}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
  ${p.pr.length?`<section class="fs"><h3>${t('fx.cmp')}</h3>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
   ${p.pl.length?`<section class="fs"><h3>${t('fx.planos')}</h3><div class="plg">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
   ${p.mt&&p.mt.length?`<section class="fs"><h3>${t('fx.mat')}</h3><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.jpg" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
   <section class="fs"><a class="nx" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
- if(fx.hidden){fx.hidden=false;document.documentElement.style.overflow='hidden'}
+ if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
  fx.scrollTop=0;
  if(p.pr.length)cmp(0);
  const gal=$('#gal');
@@ -865,7 +861,7 @@ function openF(p){
  $('#f-title').focus({preventScroll:true});
 }
 let gi=0;
-function gsel(j){const gl=cur.gl;gi=j;$('#gn').textContent=`${String(j+1).padStart(2,'0')} / ${String(gl.length).padStart(2,'0')}`;$('#gc').textContent=L(gl[j].c);$('#gt').textContent=tagT(gl[j].tg);$$('#ths button').forEach((b,k)=>b.setAttribute('aria-current',k===j))}
+function gsel(j){const gl=cur.gl;gi=j;$('#gn').textContent=`${String(j+1).padStart(2,'0')} / ${String(gl.length).padStart(2,'0')}`;{const gc=$('#gc');if(gc.textContent!==L(gl[j].c)){gc.classList.remove('sw');void gc.offsetWidth;gc.textContent=L(gl[j].c);gc.classList.add('sw')}}$('#gt').textContent=tagT(gl[j].tg);$$('#ths button').forEach((b,k)=>b.setAttribute('aria-current',k===j))}
 function ggo(j){const gal=$('#gal'),n=cur.gl.length;j=(j+n)%n;gal.children[j].scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest',inline:'center'})}
 function cmp(j){
  const [a,b,n]=cur.pr[j],[w,h]=wh(a);
