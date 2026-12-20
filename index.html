@@ -35,6 +35,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 </style>
 </head>
 <body>
+<style>
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
+.intro .ibg{position:absolute;inset:0;background:#F3EFE8;animation:ibg 1.25s cubic-bezier(.6,0,.4,1) .9s forwards}
+.intro .ilg{position:relative;display:grid;justify-items:center;gap:22px}
+.intro .im{width:min(34vmin,260px);height:auto;transform-origin:50% 47.8%;animation:izm 1.4s cubic-bezier(.55,0,.35,1) .75s forwards}
+.intro .iw{font:500 clamp(13px,1.6vmin,16px)/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:#6B6157;padding-left:.42em;animation:iwd .5s ease .7s forwards}
+@keyframes izm{0%{transform:scale(1);opacity:1}35%{opacity:.85}75%{opacity:0}100%{transform:scale(30);opacity:0}}
+@keyframes ibg{to{opacity:0}}
+@keyframes iwd{to{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.intro .im{animation:ibg .6s ease .6s forwards}.intro .ibg{animation-duration:.6s;animation-delay:.6s}}
+</style>
+<div class="intro" id="intro" aria-hidden="true"><div class="ibg"></div><div class="ilg"><img class="im" src="img/logo-mark.svg" alt=""><span class="iw">H-Arquitectura</span></div></div>
+<script>(()=>{const el=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('h-intro')==='1';sessionStorage.setItem('h-intro','1')}catch(e){}if(seen||location.hash.length>1){el.remove();return}setTimeout(()=>el.remove(),2600)})();</script>
+
 
 <style>
 .hdr{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:var(--g);color:#F3EFE8;transition:background .35s,color .35s,border-color .35s;border-bottom:1px solid transparent}
@@ -124,7 +138,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 </section>
 
 <style>
-.seq{position:relative;height:calc(var(--n,7) * 90vh + 10vh);background:#14110E}
+.seq{position:relative;height:calc(var(--n,7) * 42vh + 100vh);background:#14110E}
 .seq-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .seq-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
 .seq-f img.on0{opacity:1}
@@ -159,7 +173,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 .chip small{font-size:13px;color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip[aria-pressed=true] small{color:inherit;opacity:.7}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;align-items:start}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gmore{display:flex;justify-content:center;margin-top:44px}
+.gmore button{min-height:48px;padding:0 26px;border:1px solid var(--ink);background:transparent;font-size:15px;letter-spacing:.02em}
+.gmore button:hover{background:var(--ink);color:var(--bg)}
 .card{text-decoration:none;display:block}
 .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 50%);transition:opacity .7s ease,transform 1.4s ease}
@@ -169,11 +187,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 .ph .tg{position:absolute;left:12px;bottom:12px;z-index:1;font-size:13px;padding:3px 8px;background:rgba(20,17,14,.55);color:#F3EFE8}
 .card{padding-bottom:0}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding-top:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.cap h3{font-size:28px;font-weight:400}
+.cap h3{font-size:24px;font-weight:400}
+.cap .d{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--ink);opacity:.78;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
 .cap .z{color:var(--mute);font-size:14px;grid-column:1/-1}
 .cap .m{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .empty{color:var(--mute)}
-@media(max-width:760px){.phd{grid-template-columns:1fr}.flt,.chips{justify-items:start;justify-content:flex-start}.grid{grid-template-columns:1fr}}
+@media(max-width:760px){.phd{grid-template-columns:1fr}.flt,.chips{justify-items:start;justify-content:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.cap{padding-top:10px;padding-bottom:10px}.cap h3{font-size:19px}.cap .z{font-size:12px}.cap .d{display:none}.ph .tg{display:none}}
 @media(min-width:761px) and (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="proyectos" aria-labelledby="pr-h">
@@ -186,6 +205,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 </div>
 </div>
 <div class="grid" id="grid"></div>
+<div class="gmore" id="gmore" hidden><button type="button" id="gmb"></button></div>
 </div>
 </section>
 
@@ -202,9 +222,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 .po circle{fill:var(--mute)}
 .po text{font:400 5.2px var(--sans);fill:var(--mute)}
 .mleg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
-.city{border-top:1px solid var(--line);padding:14px 0}
+.city{border-top:1px solid var(--line);padding:10px 0}
 .city h3{font:500 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.city button{display:flex;align-items:center;width:100%;min-height:44px;background:none;border:0;padding:0;text-align:left;font:400 26px/1.2 var(--serif)}
+.city .ps{display:flex;flex-wrap:wrap;gap:2px 18px}
+.city button{display:inline-flex;align-items:center;min-height:36px;background:none;border:0;padding:0;text-align:left;font:400 20px/1.2 var(--serif)}
 .city button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .prev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:20px;padding:14px;background:var(--bg);text-decoration:none}
 .prev img{width:120px;height:80px;object-fit:cover}
@@ -406,7 +427,7 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const SZ={"apc-and":[1599,719],"apc-fac":[1599,665],"apc-int":[1599,899],"apc-mez":[1600,1200],"chr-c1":[1800,1012],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-f1n":[1376,2947],"chr-f2":[1800,1012],"chr-f2n":[2720,1530],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-p1":[2720,1530],"chr-r8":[2720,1020],"chr-r8n":[1800,675],"hmo-linea":[2401,902],"hmo-torre":[2401,1287],"lcb-d1":[2720,1530],"lcb-d3":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"lcb-n1":[2720,1530],"lcb-n4":[2720,1530],"n17-r1":[2800,1565],"n17-r2":[1704,2122],"n17-r3":[1404,2148],"n17-r4":[1556,2150],"n17-r5":[2800,1573],"n17-r6":[2684,2154],"nhq-mat":[1800,1200],"apc-ac06":[2400,1696],"apc-arq01":[2400,1696],"apc-arq04":[2400,1696],"chr-depto04":[1400,1984],"chr-rest4":[1400,1984],"hmo-aca08":[2400,1800],"hmo-arq07":[2400,1600],"hmo-arq11":[2400,1600],"hmo-arq12":[2400,1600],"lcb-arq01":[2400,1553],"lcb-arq03":[2400,1553],"lcb-arq04":[2400,1553],"n17-fac1":[2400,3100],"n17-fac2":[2400,3100],"n17-fac3":[2400,3100],"nhq-arq01":[2400,1553],"nhq-car09":[2400,1553],"nhq-car10":[2400,1553],"nhq-mob01":[2400,1553],"gto-f":[2800,2800],"arm-n":[991,791],"tex-laton":[360,480],"hmo-r5":[2000,1321],"atr-s":[2800,873],"tex-roble":[360,480],"n19-p":[2500,2500],"apc-r2":[1600,1140],"fue-f":[2800,1999],"tex-boucle":[360,480],"arm-f":[633,789],"fdr-f":[2000,2300],"hmo-r4":[1280,810],"n19-f":[1575,2800],"hmo-r1":[1600,981],"apc-r1":[1672,941],"obm-n":[2240,2800],"saw-f":[2400,640],"hmo-r3":[1600,985],"hmo-r2":[1600,943],"mid-i":[1600,1324],"arg-f":[2800,2240],"tex-limewash":[360,480],"tul-i":[2800,1639],"tex-travertino":[360,480],"hmo-r7":[1600,935],"gto-p":[1920,1080],"prd-e1":[2800,1882],"prd-e2":[2400,1349],"prd-e3":[2400,1613],"prd-e4":[2400,1613],"prd-e5":[2400,2400],"prd-e6":[2400,1349],"prd-e7":[2400,1613],"prd-e8":[2400,1614],"prd-pb":[3300,1520],"prd-n1":[3300,1520],"prd-n2":[3300,1520],"prd-n3":[3300,1520],"prd-fac":[2200,2000],"nhq-r1":[2688,1512],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cs-roof":[3328,1248],"cs-alb":[2560,1440],"cs-bc":[3328,1248],"cs-dep":[2560,1440],"cs-elev":[2560,1440],"cs-lob":[2560,1440],"cs-acc":[2560,1440],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-n10":[2720,1530],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a":[2800,1885],"c25-b":[2800,1885],"c25-c":[2800,1882],"c25-d":[2800,1882],"c25-e":[2800,1885],"c25-f":[2800,1885],"c25-g":[2800,1885],"cs-l8":[2720,1020],"hmo-a":[2800,1575],"hmo-b":[2800,1882],"hmo-c":[2800,1575],"hmo-d":[2800,1575],"hmo-e":[2800,1575],"hmo-f":[2800,1575],"hmo-g":[2800,1574],"fue-esc":[2576,1839],"saw-acc":[2576,1449],"saw-pas":[2576,2061],"arg-of":[2576,1288],"mid-1":[1600,1076],"mid-2":[1600,1075],"obm-d":[2240,2800],"arg-ff":[2576,2061]};
+const SZ={"apc-and":[1599,719],"apc-fac":[1599,665],"apc-int":[1599,899],"apc-mez":[1600,1200],"chr-c1":[1800,1012],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-f1n":[1376,2947],"chr-f2":[1800,1012],"chr-f2n":[2720,1530],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-p1":[2720,1530],"chr-r8":[2720,1020],"chr-r8n":[1800,675],"hmo-linea":[2401,902],"hmo-torre":[2401,1287],"lcb-d1":[2720,1530],"lcb-d3":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"lcb-n1":[2720,1530],"lcb-n4":[2720,1530],"n17-r1":[2800,1565],"n17-r2":[1704,2122],"n17-r3":[1404,2148],"n17-r4":[1556,2150],"n17-r5":[2800,1573],"n17-r6":[2684,2154],"nhq-mat":[1800,1200],"apc-ac06":[2400,1696],"apc-arq01":[2400,1696],"apc-arq04":[2400,1696],"chr-depto04":[1400,1984],"chr-rest4":[1400,1984],"hmo-aca08":[2400,1800],"hmo-arq07":[2400,1600],"hmo-arq11":[2400,1600],"hmo-arq12":[2400,1600],"lcb-arq01":[2400,1553],"lcb-arq03":[2400,1553],"lcb-arq04":[2400,1553],"n17-fac1":[2400,3100],"n17-fac2":[2400,3100],"n17-fac3":[2400,3100],"nhq-arq01":[2400,1553],"nhq-car09":[2400,1553],"nhq-car10":[2400,1553],"nhq-mob01":[2400,1553],"gto-f":[2800,2800],"arm-n":[991,791],"tex-laton":[360,480],"hmo-r5":[2000,1321],"atr-s":[2800,873],"tex-roble":[360,480],"n19-p":[2500,2500],"apc-r2":[1600,1140],"fue-f":[2800,1999],"tex-boucle":[360,480],"arm-f":[633,789],"fdr-f":[2000,2300],"hmo-r4":[1280,810],"n19-f":[1575,2800],"hmo-r1":[1600,981],"apc-r1":[1672,941],"obm-n":[2240,2800],"saw-f":[2400,640],"hmo-r3":[1600,985],"hmo-r2":[1600,943],"mid-i":[1600,1324],"arg-f":[2800,2240],"tex-limewash":[360,480],"tul-i":[2800,1639],"tex-travertino":[360,480],"hmo-r7":[1600,935],"gto-p":[1920,1080],"prd-e1":[2800,1882],"prd-e2":[2400,1349],"prd-e3":[2400,1613],"prd-e4":[2400,1613],"prd-e5":[2400,2400],"prd-e6":[2400,1349],"prd-e7":[2400,1613],"prd-e8":[2400,1614],"prd-pb":[3300,1520],"prd-n1":[3300,1520],"prd-n2":[3300,1520],"prd-n3":[3300,1520],"prd-fac":[2200,2000],"nhq-r1":[2688,1512],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cs-roof":[3328,1248],"cs-alb":[2560,1440],"cs-bc":[3328,1248],"cs-dep":[2560,1440],"cs-elev":[2560,1440],"cs-lob":[2560,1440],"cs-acc":[2560,1440],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-n10":[2720,1530],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a":[2800,1885],"c25-b":[2800,1885],"c25-c":[2800,1882],"c25-d":[2800,1882],"c25-e":[2800,1885],"c25-f":[2800,1885],"c25-g":[2800,1885],"cs-l8":[2720,1020],"hmo-a":[2800,1575],"hmo-b":[2800,1882],"hmo-c":[2800,1575],"hmo-d":[2800,1575],"hmo-e":[2800,1575],"hmo-f":[2800,1575],"hmo-g":[2800,1574],"fue-esc":[2576,1839],"saw-acc":[2576,1449],"saw-pas":[2576,2061],"arg-of":[2576,1288],"mid-1":[1600,1076],"mid-2":[1600,1075],"obm-d":[2240,2800],"arg-ff":[2576,2061],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499]};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -417,8 +438,8 @@ const I={
  pl:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 };
 const T={
-es:{'nav.proyectos':'Proyectos','nav.mapa':'Dónde','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar cita','hero.tag':'Arquitectura, desarrollo y construcción','hero.ver':'Ver proyectos','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Una selección de obras en diseño, en construcción y terminadas.','f.all':'Todos','f.allt':'Todas','st.dis':'En diseño','st.obra':'En obra','st.ter':'Terminado','map.title':'Dónde construimos','map.intro':'Obras en seis estados de México.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'NEW HQ · un paquete de carpintería, listo para cotizar','est.title':'El estudio','est.lead':'Diseñamos, desarrollamos y construimos.','est.p1':'H-Arquitectura es un estudio de Ciudad de México que lleva cada proyecto del primer trazo a la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra; más de cincuenta colaboradores externos lo hacen posible.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos diseñados','con.title':'Platiquemos su proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Mensaje','f.send':'Enviar','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Se abrió su correo con el mensaje listo. Solo falta enviarlo.','ft.legal':'Renders y fotos ilustrativos: el proyecto final puede cambiar.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Zona','fx.tipo':'Tipología','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Lo que lo hace distinto','fx.ficha':'Ficha','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos con este filtro.','pause':'Pausar','play':'Reproducir','slide':'Imagen'},
-en:{'nav.proyectos':'Projects','nav.mapa':'Where','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a meeting','hero.tag':'Architecture, development and construction','hero.ver':'See projects','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · from the roof to the street','seq.a':'See project','pr.title':'Projects','pr.intro':'A selection of work in design, under construction and completed.','f.all':'All','f.allt':'All types','st.dis':'In design','st.obra':'Under construction','st.ter':'Completed','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'See project','proc.title':'How we work','proc.fig':'NEW HQ · a joinery package, ready to bid','est.title':'The studio','est.lead':'We design, develop and build.','est.p1':'H-Arquitectura is a Mexico City studio that takes every project from the first sketch to handover.','est.p2':'A core team leads design, procurement and construction; more than fifty outside collaborators make it happen.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Projects designed','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Message','f.send':'Send','f.err':'Please add your name and a valid email.','f.ok':'Your email app opened with the message ready. Just press send.','ft.legal':'Illustrative renders and photos; final projects may change.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Area','fx.tipo':'Type','fx.st':'Status','fx.alc':'Scope','fx.dist':'What sets it apart','fx.ficha':'Fact sheet','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects match this filter.','pause':'Pause','play':'Play','slide':'Image'}
+es:{'g.mas':'Ver todos los proyectos','nav.proyectos':'Proyectos','nav.mapa':'Dónde','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar cita','hero.tag':'Arquitectura, desarrollo y construcción','hero.ver':'Ver proyectos','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Una selección de obras en diseño, en construcción y terminadas.','f.all':'Todos','f.allt':'Todas','st.dis':'En diseño','st.obra':'En obra','st.ter':'Terminado','map.title':'Dónde construimos','map.intro':'Obras en seis estados de México.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'NEW HQ · un paquete de carpintería, listo para cotizar','est.title':'El estudio','est.lead':'Diseñamos, desarrollamos y construimos.','est.p1':'H-Arquitectura es un estudio de Ciudad de México que lleva cada proyecto del primer trazo a la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra; más de cincuenta colaboradores externos lo hacen posible.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos diseñados','con.title':'Platiquemos su proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Mensaje','f.send':'Enviar','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Se abrió su correo con el mensaje listo. Solo falta enviarlo.','ft.legal':'Renders y fotos ilustrativos: el proyecto final puede cambiar.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Zona','fx.tipo':'Tipología','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Lo que lo hace distinto','fx.ficha':'Ficha','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos con este filtro.','pause':'Pausar','play':'Reproducir','slide':'Imagen'},
+en:{'g.mas':'See all projects','nav.proyectos':'Projects','nav.mapa':'Where','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a meeting','hero.tag':'Architecture, development and construction','hero.ver':'See projects','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · from the roof to the street','seq.a':'See project','pr.title':'Projects','pr.intro':'A selection of work in design, under construction and completed.','f.all':'All','f.allt':'All types','st.dis':'In design','st.obra':'Under construction','st.ter':'Completed','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'See project','proc.title':'How we work','proc.fig':'NEW HQ · a joinery package, ready to bid','est.title':'The studio','est.lead':'We design, develop and build.','est.p1':'H-Arquitectura is a Mexico City studio that takes every project from the first sketch to handover.','est.p2':'A core team leads design, procurement and construction; more than fifty outside collaborators make it happen.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Projects designed','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Message','f.send':'Send','f.err':'Please add your name and a valid email.','f.ok':'Your email app opened with the message ready. Just press send.','ft.legal':'Illustrative renders and photos; final projects may change.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Area','fx.tipo':'Type','fx.st':'Status','fx.alc':'Scope','fx.dist':'What sets it apart','fx.ficha':'Fact sheet','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects match this filter.','pause':'Pause','play':'Play','slide':'Image'}
 };
 const STEPS=[
  [{es:'Imagen',en:'Image'},{es:'Maqueta 3D y renders desde el primer día, para decidir viendo.',en:'A 3D model and renders from day one, so every decision is made by seeing.'}],
@@ -468,6 +489,13 @@ const P=[
  fx:[[{es:'Superficie',en:'Area'},'650 m²']],
  ds:{es:['Travertino en lajas y piso en espiga','Barra con cubierta de piedra verde','Terraza bajo pérgola con salas lounge','Vegetación tropical y xerófita'],en:['Travertine strips and a herringbone floor','A bar topped in green stone','Terrace under a pergola with lounge areas','Tropical and desert planting']},
  gl:[g('c25-a','El salón','The dining room'),g('c25-c','La barra','The bar'),g('c25-b','Hacia la barra','Towards the bar'),g('c25-d','El salón y la terraza','Dining room and terrace'),g('c25-e','La terraza','The terrace'),g('c25-f','Bajo la pérgola','Under the pergola'),g('c25-g','Las salas','The lounges')],pr:[],pl:[]},
+{id:'eidos',n:'Eidos',z:'CDMX',city:'cdmx',ty:'com',st:'',
+ tl:{es:'Comercial · concept store',en:'Retail · concept store'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ cv:'eid-a',alt:'eid-b',
+ ln:{es:'Una concept store de muros de cal, nichos en arco y luz cálida, con un probador que se vuelve escenario.',en:'A concept store of lime-plaster walls, arched niches and warm light, with a fitting room that becomes a stage.'},
+ fx:[],
+ ds:{es:['Domo de luz ovalado sobre el salón','Nichos en arco iluminados','Probador con tarima y cortina de lino','Piso de madera en espiga'],en:['An oval light dome over the room','Lit arched niches','A fitting room with a platform and linen curtain','Herringbone timber floor']},
+ gl:[g('eid-a','La fachada','The shopfront'),g('eid-b','El salón','The shop floor'),g('eid-c','Corte de la tienda','Section through the store')],pr:[],pl:[]},
 {id:'casita-prado',n:'Casita Prado',z:'Lomas · CDMX',city:'cdmx',ty:'com',st:'dis',
  tl:{es:'Comercial · cafetería',en:'Retail · café'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
  cv:'lcb-d10',alt:'lcb-d1',
@@ -476,7 +504,7 @@ const P=[
  ds:{es:['Lo existente manda: lo nuevo flota a su lado, sin tocarlo','Barra de ónix bajo un olivo','Celosía de madera sobre muros de travertino','Luz cálida de 2700 K, sin lámparas a la vista'],en:['The existing house leads; the new floats beside it without touching','An onyx bar beneath an olive tree','Timber screens over travertine walls','Warm 2700 K light with no visible fixtures']},
  gl:[g('lcb-d10','Terraza y pasillo','Terrace and walkway'),g('lcb-d1','Desde la calle','From the street'),g('lcb-d3','La fachada al atardecer','The façade at dusk'),g('lcb-d4','La terraza','The terrace'),g('lcb-d6','La barra de ónix y el olivo','The onyx bar and the olive tree'),g('lcb-d5','El pasillo','The walkway')],
  pr:[],
- pl:[['lcb-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['lcb-arq03','png',{es:'Fachada de la casa',en:'House façade'}],['lcb-arq04','png',{es:'Alzado a la calle',en:'Street elevation'}]]},
+ pl:[]},
 {id:'navio-17',n:'Navío 17',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'obra',
  tl:{es:'Edificio corporativo',en:'Office building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
  cv:'n17-r3',alt:'n17-r5',fp:'50% 30%',
@@ -607,7 +635,7 @@ const P=[
  ds:{es:['Estancia y comedor continuos','Lambrín de madera en celosía','Muro de piedra verde'],en:['Continuous living and dining','Timber lattice paneling','A green stone wall']},
  gl:[g('atr-s','Estancia y comedor','Living and dining')],pr:[],pl:[]}
 ];
-const ORD=['chateau-reforma','plaza-hermosillo','casita-prado','fuentes-360','alta-park','corporativo-argos','argos-ii','armada-18','navio-17','new-hq','business-center','corporativo-lomas','cafe-25','fuente-del-rey','spa','guanajuato-198','navio-19','cafeteria','midrash','tulum','sawe-park','obrero-mundial','atrium'];
+const ORD=['chateau-reforma', 'plaza-hermosillo', 'casita-prado', 'fuentes-360', 'alta-park', 'corporativo-argos', 'argos-ii', 'armada-18', 'navio-17', 'new-hq', 'business-center', 'corporativo-lomas', 'cafe-25', 'eidos', 'fuente-del-rey', 'spa', 'guanajuato-198', 'navio-19', 'cafeteria', 'midrash', 'tulum', 'sawe-park', 'obrero-mundial', 'atrium'];
 P.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const CITY={
  cdmx:{n:{es:'Valle de México',en:'Mexico City area'},x:178.3,y:135.7,lx:-8,ly:-2,a:'end'},
@@ -657,11 +685,14 @@ function filters(){
  $('#fst').innerHTML=[['all',t('f.all'),P.length],...['dis','obra','ter'].map(s=>[s,L(ST[s]),n(p=>p.st===s)])].map(([v,l,c])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${fs===v}">${v==='all'?'':stI(v)}${l} <small>${c}</small></button>`).join('');
  $('#fty').innerHTML=[['all',t('f.allt')],...Object.keys(TY).map(k=>[k,L(TY[k])])].map(([v,l])=>`<button type="button" class="chip" data-y="${v}" aria-pressed="${ft===v}">${l}</button>`).join('');
 }
+let showAll=false;
 function cards(){
- const ls=P.filter(p=>(fs==='all'||p.st===fs)&&(ft==='all'||[].concat(p.ty).includes(ft)));
+ const all=P.filter(p=>(fs==='all'||p.st===fs)&&(ft==='all'||[].concat(p.ty).includes(ft)));
+ const lim=!showAll&&fs==='all'&&ft==='all',full=all.length,ls=lim?all.slice(0,12):all;
  const rr=k=>{const [w,h]=wh(k);return Math.min(1.6,Math.max(.66,w/h)).toFixed(3)};
  const tg=p=>(p.gl.find(x=>x.k===p.cv)||p.gl[0]).tg;
- grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 100vw, (max-width:1100px) 50vw, 33vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 100vw, (max-width:1100px) 50vw, 33vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
+ grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
+ const gm=$('#gmore');gm.hidden=!(lim&&full>ls.length);$('#gmb').textContent=`${t('g.mas')} (${full})`;
  span();
 }
 function span(){}
@@ -670,6 +701,7 @@ addEventListener('resize',()=>{clearTimeout(span.t);span.t=setTimeout(span,120)}
 $('#fst').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){fs=b.dataset.s;filters();cards()}});
 $('#fty').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){ft=b.dataset.y;filters();cards()}});
 grid.addEventListener('click',e=>{if(e.target.closest('.card'))last='proyectos'});
+$('#gmb').addEventListener('click',()=>{showAll=true;cards()});
 
 /* map */
 let sel='cdmx',selP='chateau-reforma';
@@ -677,7 +709,7 @@ function mapDraw(){
  $('#pts').innerHTML=OTH.map(([n,x,y])=>`<g class="po"><circle cx="${x}" cy="${y}" r="1.6"/></g>`).join('')+
  Object.entries(CITY).map(([k,c])=>`<g class="pt${k===sel?' sel':''}" data-c="${k}" tabindex="0" role="button" aria-label="${L(c.n)}"><circle class="r" cx="${c.x}" cy="${c.y}" r="6"/><circle class="d" cx="${c.x}" cy="${c.y}" r="3"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.a}">${L(c.n)}</text></g>`).join('');
  const p=P.find(x=>x.id===selP);
- $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>`<div class="city"><h3>${L(c.n)}</h3>${P.filter(x=>x.city===k).map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===selP}">${x.st?stI(x.st):''}${x.n}</button>`).join('')}</div>`).join('')+
+ $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>`<div class="city"><h3>${L(c.n)}</h3><div class="ps">${P.filter(x=>x.city===k).map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===selP}">${x.st?stI(x.st):''}${x.n}</button>`).join('')}</div></div>`).join('')+
  (OTH.length?`<div class="city"><h3>${t('map.otras')}</h3><p style="margin:0;color:var(--mute)">${OTH.map(o=>o[0]).join(' · ')}</p></div>`:'')+
  `<a class="prev" href="#${p.id}"><img src="${th(p.cv)}" alt=""><div><b>${p.n}</b><span>${p.z} · ${t('map.ver')} →</span></div></a>`;
 }
@@ -699,9 +731,11 @@ function openF(p){
  ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
- <div class="fb"><div><p class="lbl">${p.z}</p><h2 id="f-title" tabindex="-1">${p.n}</h2><p class="ln">${L(p.ln)}</p></div>
- <div><h3>${t('fx.ficha')}</h3><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
+ <div class="fb"><div><p class="lbl">${p.z}</p><h2 id="f-title" tabindex="-1">${p.n}</h2><p class="ln">${L(p.ln)}</p>${p.ds?`<h3>${t('fx.dist')}</h3><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+ <div><h3>${t('fx.ficha')}</h3><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${[].concat(p.ty).map(y=>L(TY[y])).join(' · ')}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
  ${p.pr.length?`<section class="fs"><h3>${t('fx.cmp')}</h3>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
+  ${p.pl.length?`<section class="fs"><h3>${t('fx.planos')}</h3><div class="plg">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
+  ${p.mt&&p.mt.length?`<section class="fs"><h3>${t('fx.mat')}</h3><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.jpg" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
   <section class="fs"><a class="nx" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
  if(fx.hidden){fx.hidden=false;document.documentElement.style.overflow='hidden'}
  fx.scrollTop=0;
