@@ -402,7 +402,7 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 .gal::-webkit-scrollbar{display:none}
 .gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0;height:clamp(300px,72vh,820px);background:var(--stone);display:flex;align-items:center;justify-content:center}
 .gal img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
-.gal figure.pap{background:#fff}
+.gal figure.pap{background:#F3EFE8}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;display:grid;place-items:center;background:rgba(243,239,232,.88);color:#1E1B18;border:0}
 .gnav svg{width:20px;height:20px}
 .gnav.l{left:var(--g)}.gnav.r{right:var(--g)}
@@ -436,10 +436,12 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 .cmp .hd::after{content:'';position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid #F3EFE8;background:rgba(20,17,14,.35)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;min-height:0}
 .cmp .lt{position:absolute;bottom:12px;z-index:1;font-size:13px;padding:3px 8px;background:rgba(20,17,14,.55);color:#F3EFE8;pointer-events:none}
-.plg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.plg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.plg{grid-template-columns:1fr;gap:22px}}
 .plg button{display:grid;gap:10px;padding:0;background:none;border:0;text-align:left}
-.plg img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--line)}
-.plg span{font-size:15px}
+.plg img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#F3EFE8;border:1px solid var(--line);transition:border-color .4s}
+.plg button:hover img{border-color:var(--mute)}
+.plg span{font:300 14px/1.4 var(--sans);color:var(--mute);letter-spacing:.02em}
 .mat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .mat figure{margin:0}
 .mat img{width:100%;aspect-ratio:3/4;object-fit:cover}
@@ -585,10 +587,10 @@ const P=[
  ln:{es:'Una plaza comercial en dos niveles, abierta y sombreada entre palmas, pensada para el clima de Sonora. Sobre ella se eleva una torre de oficinas y consultorios en vidrio, anclada por muros de travertino.',en:'A two-level retail plaza, open and shaded among palms, designed for the Sonoran climate. Above it rises a glass tower of offices and medical suites, anchored by travertine walls.'},
  sh:{es:'Una plaza a la sombra y una torre de vidrio en Sonora.',en:'A shaded plaza and a glass tower in Sonora.'},
  fx:[[{es:'Superficie',en:'Area'},'8,500 m²']],
- ds:{es:['Muros y columnas de travertino','Plaza abierta y sombreada entre palmas','Torre de vidrio de ocho niveles','Estacionamiento en sótano'],en:['Travertine walls and columns','An open, shaded plaza among palms','An eight-level glass tower','Basement parking']},
+ ds:{es:['Muros y columnas de travertino','Plaza abierta y sombreada entre palmas','Torre de vidrio de ocho niveles','Terrazas ajardinadas sobre la plaza'],en:['Travertine walls and columns','An open, shaded plaza among palms','An eight-level glass tower','Planted terraces above the plaza']},
  gl:[g('hmo-a','Plaza y torre','Plaza and tower'),g('hmo-d','Andador hacia la torre','Walk towards the tower'),g('hmo-b','La torre sobre la plaza','The tower above the plaza'),g('hmo-c','Plaza bajo los árboles','Plaza beneath the trees'),g('hmo-e','Terrazas y torre','Terraces and tower'),g('hmo-g','El conjunto desde la calle','The complex from the street'),g('hmo-f','Pasaje comercial','Retail arcade')],
  pr:[],
- pl:[['hmo-arq11','png',{es:'Fachada norte',en:'North elevation'}],['hmo-arq12','png',{es:'Fachadas oriente y poniente',en:'East and west elevations'}],['hmo-arq07','png',{es:'Conjunto y azoteas',en:'Site and roof plan'}],['hmo-aca08','png',{es:'Acabados de la torre',en:'Tower finishes'}]]},
+ pl:[['hmo-arq11','jpg',{es:'Fachada norte',en:'North elevation'}],['hmo-arq12','jpg',{es:'Fachada oriente',en:'East elevation'}],['hmo-arq12p','jpg',{es:'Fachada poniente',en:'West elevation'}]]},
 {id:'alta-park',n:'Alta Park',z:'Cancún · Quintana Roo',city:'cun',ty:'ind',st:'ter',
  tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Desarrollo y construcción',en:'Development and construction'},
  cv:'apc-r1',alt:'apc-fac',
@@ -618,7 +620,7 @@ const P=[
  gl:[g('nhq-r6','Dirección hacia la terraza','Director’s office towards the terrace'),g('nhq-r5','Mesa de juntas','Meeting table'),g('hq-t03','Taller a lo largo de la mesa','Studio along the table'),g('nhq-r7','Dirección','Director’s office'),g('hq-t04','Taller hacia el acceso','Studio towards the entrance'),g('hq-t02','Taller hacia Dirección','Studio towards the director’s office'),g('nhq-mat','Paleta de materiales','Material palette','mues')],
  pr:[],
  mt:[['travertino',{es:'Travertino claro',en:'Light travertine'}],['roble',{es:'Roble claro',en:'Light oak'}],['laton',{es:'Latón cepillado',en:'Brushed brass'}],['boucle',{es:'Bouclé hueso',en:'Bone bouclé'}],['limewash',{es:'Cal hueso',en:'Bone limewash'}]],
- pl:[['nhq-arq01','png',{es:'Planta arquitectónica',en:'Floor plan'}],['nhq-mob01','png',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','png',{es:'Carpintería del taller',en:'Studio joinery'}],['nhq-car10','png',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
+ pl:[['nhq-mob01','jpg',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','jpg',{es:'Carpintería del taller',en:'Studio joinery'}],['nhq-car10','jpg',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
 {id:'fuentes-360',n:'Fuentes 360',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'obra',
  tl:{es:'Casa unifamiliar',en:'Private house'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
  cv:'fue-esc',alt:'fue-f',
@@ -732,7 +734,7 @@ const HS=[['lcb-d10','casita-prado'],['hmo-d','plaza-hermosillo'],['chr-l1','cha
 let lang='es';try{lang=localStorage.getItem('h-lang')||'es'}catch(e){}
 const t=k=>(T[lang][k]??T.es[k]??k);
 const L=o=>o==null?'':typeof o==='string'?o:(o[lang]??o.es);
-const src=(k,d='img')=>{const ext=d==='planos'&&!k.startsWith('chr-')?'png':'jpg';return `${d}/${k}.${ext}`};
+const src=(k,d='img')=>`${d}/${k}.jpg`;
 const th=(k,d='img')=>`${d}/${k}-t.jpg`;
 const ss=k=>{const w=wh(k)[0];return w>1700?`${th(k)} 720w, img/${k}-m.jpg 1600w, ${src(k)} ${w}w`:`${th(k)} 720w, ${src(k)} ${w}w`};
 const wh=k=>SZ[k]||[1800,1200];
