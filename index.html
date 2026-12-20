@@ -406,7 +406,7 @@ form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const SZ={"apc-and":[1599,719],"apc-fac":[1599,665],"apc-int":[1599,899],"apc-mez":[1600,1200],"chr-c1":[1800,1012],"chr-d1":[2000,1125],"chr-f1":[1270,2720],"chr-f1n":[1376,2947],"chr-f2":[1800,1012],"chr-f2n":[2720,1530],"chr-l1":[1800,1012],"chr-l4":[1800,675],"chr-p1":[1800,1012],"chr-r8":[1800,675],"chr-r8n":[1800,675],"hmo-linea":[2401,902],"hmo-torre":[2401,1287],"lcb-d1":[2000,1125],"lcb-d3":[1800,1012],"lcb-d4":[1800,1012],"lcb-d6":[1800,1012],"lcb-n1":[2720,1530],"lcb-n4":[1800,1012],"n17-r1":[1800,1006],"n17-r2":[1704,2122],"n17-r3":[1404,2148],"n17-r4":[1556,2150],"n17-r5":[1800,1011],"n17-r6":[1800,1445],"nhq-mat":[1800,1200],"apc-ac06":[2400,1696],"apc-arq01":[2400,1696],"apc-arq04":[2400,1696],"chr-depto04":[1400,1984],"chr-rest4":[1400,1984],"hmo-aca08":[2400,1800],"hmo-arq07":[2400,1600],"hmo-arq11":[2400,1600],"hmo-arq12":[2400,1600],"lcb-arq01":[2400,1553],"lcb-arq03":[2400,1553],"lcb-arq04":[2400,1553],"n17-fac1":[2400,3100],"n17-fac2":[2400,3100],"n17-fac3":[2400,3100],"nhq-arq01":[2400,1553],"nhq-car09":[2400,1553],"nhq-car10":[2400,1553],"nhq-mob01":[2400,1553],"gto-f":[2000,2000],"arm-n":[991,791],"tex-laton":[360,480],"hmo-r5":[2000,1321],"atr-s":[2000,623],"tex-roble":[360,480],"n19-p":[2000,2000],"apc-r2":[1600,1140],"fue-f":[2800,1999],"tex-boucle":[360,480],"arm-f":[633,789],"fdr-f":[1739,2000],"hmo-r4":[1280,810],"n19-f":[1125,2000],"hmo-r1":[1600,981],"apc-r1":[1672,941],"obm-n":[1600,2000],"saw-f":[2400,640],"hmo-r3":[1600,985],"hmo-r2":[1600,943],"mid-i":[1600,1324],"arg-f":[2000,1600],"tex-limewash":[360,480],"tul-i":[2000,1171],"tex-travertino":[360,480],"hmo-r7":[1600,935],"gto-p":[1920,1080],"prd-e1":[2800,1882],"prd-e2":[2400,1349],"prd-e3":[2400,1613],"prd-e4":[2400,1613],"prd-e5":[2400,2400],"prd-e6":[2400,1349],"prd-e7":[2400,1613],"prd-e8":[2400,1614],"prd-pb":[3300,1520],"prd-n1":[3300,1520],"prd-n2":[3300,1520],"prd-n3":[3300,1520],"prd-fac":[2200,2000],"nhq-r1":[2688,1512],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cs-roof":[3328,1248],"cs-alb":[2560,1440],"cs-bc":[3328,1248],"cs-dep":[2560,1440],"cs-elev":[2560,1440],"cs-lob":[2560,1440],"cs-acc":[2560,1440],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440]};
+const SZ={"apc-and":[1599,719],"apc-fac":[1599,665],"apc-int":[1599,899],"apc-mez":[1600,1200],"chr-c1":[1800,1012],"chr-d1":[2000,1125],"chr-f1":[1270,2720],"chr-f1n":[1376,2947],"chr-f2":[1800,1012],"chr-f2n":[2720,1530],"chr-l1":[2720,1530],"chr-l4":[1800,675],"chr-p1":[1800,1012],"chr-r8":[1800,675],"chr-r8n":[1800,675],"hmo-linea":[2401,902],"hmo-torre":[2401,1287],"lcb-d1":[2720,1530],"lcb-d3":[2720,1530],"lcb-d4":[1800,1012],"lcb-d6":[1800,1012],"lcb-n1":[2720,1530],"lcb-n4":[1800,1012],"n17-r1":[1800,1006],"n17-r2":[1704,2122],"n17-r3":[1404,2148],"n17-r4":[1556,2150],"n17-r5":[1800,1011],"n17-r6":[1800,1445],"nhq-mat":[1800,1200],"apc-ac06":[2400,1696],"apc-arq01":[2400,1696],"apc-arq04":[2400,1696],"chr-depto04":[1400,1984],"chr-rest4":[1400,1984],"hmo-aca08":[2400,1800],"hmo-arq07":[2400,1600],"hmo-arq11":[2400,1600],"hmo-arq12":[2400,1600],"lcb-arq01":[2400,1553],"lcb-arq03":[2400,1553],"lcb-arq04":[2400,1553],"n17-fac1":[2400,3100],"n17-fac2":[2400,3100],"n17-fac3":[2400,3100],"nhq-arq01":[2400,1553],"nhq-car09":[2400,1553],"nhq-car10":[2400,1553],"nhq-mob01":[2400,1553],"gto-f":[2000,2000],"arm-n":[991,791],"tex-laton":[360,480],"hmo-r5":[2000,1321],"atr-s":[2000,623],"tex-roble":[360,480],"n19-p":[2000,2000],"apc-r2":[1600,1140],"fue-f":[2800,1999],"tex-boucle":[360,480],"arm-f":[633,789],"fdr-f":[1739,2000],"hmo-r4":[1280,810],"n19-f":[1125,2000],"hmo-r1":[1600,981],"apc-r1":[1672,941],"obm-n":[1600,2000],"saw-f":[2400,640],"hmo-r3":[1600,985],"hmo-r2":[1600,943],"mid-i":[1600,1324],"arg-f":[2000,1600],"tex-limewash":[360,480],"tul-i":[2000,1171],"tex-travertino":[360,480],"hmo-r7":[1600,935],"gto-p":[1920,1080],"prd-e1":[2800,1882],"prd-e2":[2400,1349],"prd-e3":[2400,1613],"prd-e4":[2400,1613],"prd-e5":[2400,2400],"prd-e6":[2400,1349],"prd-e7":[2400,1613],"prd-e8":[2400,1614],"prd-pb":[3300,1520],"prd-n1":[3300,1520],"prd-n2":[3300,1520],"prd-n3":[3300,1520],"prd-fac":[2200,2000],"nhq-r1":[2688,1512],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cs-roof":[3328,1248],"cs-alb":[2560,1440],"cs-bc":[3328,1248],"cs-dep":[2560,1440],"cs-elev":[2560,1440],"cs-lob":[2560,1440],"cs-acc":[2560,1440],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-n10":[2720,1530],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a":[2800,1885],"c25-b":[2800,1885],"c25-c":[2800,1882],"c25-d":[2800,1882],"c25-e":[2800,1885],"c25-f":[2800,1885],"c25-g":[2800,1885]};
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -433,28 +433,49 @@ const g=(k,es,en,tg='render',src='img')=>({k,c:{es,en},tg,src});
 const P=[
 {id:'chateau-reforma',n:'Chateau Reforma',z:'Paseo de la Reforma · CDMX',city:'cdmx',ty:'res',st:'dis',
  tl:{es:'Residencial y usos mixtos',en:'Residential and mixed use'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
- cv:'chr-f2n',alt:'chr-f1',
+ cv:'chr-l1',alt:'chr-f1n',
  ln:{es:'Una torre esbelta de travertino claro sobre un basamento de piedra: el aire de un château, con la sobriedad de Nueva York.',en:'A slender pale-travertine tower on a stone base: the air of a château with New York restraint.'},
  fx:[[{es:'Niveles',en:'Levels'},'40']],
- ds:{es:['Basamento de piedra con un claro central a doble altura','Lobby de travertino con escalera helicoidal de bronce','Spa, alberca, gimnasio y business center','Dos restaurantes y un roof con fogatero'],en:['Stone base with a double-height central bay','Travertine lobby with a bronze spiral stair','Spa, pool, gym and business center','Two restaurants and a rooftop with a fire pit']},
- gl:[g('chr-f1n','La torre de noche','The tower at night'),g('chr-f1','La torre desde Reforma','The tower from Reforma'),g('chr-f2','El basamento','The base'),g('chr-f2n','El basamento de noche','The base at night'),g('chr-l1','El lobby','The lobby'),g('chr-l4','La escalera helicoidal','The spiral stair'),g('chr-c1','La cafetería','The café'),g('chr-p1','La alberca','The pool'),g('chr-d1','Los departamentos','The apartments'),g('chr-r8','El roof','The rooftop'),g('chr-r8n','El roof de noche','The rooftop at night')],
- pr:[['chr-f2','chr-f2n',{es:'El basamento',en:'The base'}],['chr-r8','chr-r8n',{es:'El roof',en:'The rooftop'}],['chr-f1','chr-f1n',{es:'La torre',en:'The tower'}]],
+ ds:{es:['Basamento de piedra con un claro central a doble altura','Lobby de travertino con escalera helicoidal de bronce','Alberca, gimnasio y amenidades','Dos restaurantes y un roof con fogatero'],en:['Stone base with a double-height central bay','Travertine lobby with a bronze spiral stair','Pool, gym and amenities','Two restaurants and a rooftop with a fire pit']},
+ gl:[g('chr-l1','El lobby','The lobby'),g('chr-f1n','La torre de noche','The tower at night'),g('chr-f1','La torre desde Reforma','The tower from Reforma'),g('chr-l4','La escalera helicoidal','The spiral stair'),g('chr-p1','La alberca','The pool'),g('chr-d1','Los departamentos','The apartments'),g('chr-r8','El roof','The rooftop'),g('chr-r8n','El roof de noche','The rooftop at night')],
+ pr:[['chr-r8','chr-r8n',{es:'El roof',en:'The rooftop'}],['chr-f1','chr-f1n',{es:'La torre',en:'The tower'}]],
  pl:[['chr-depto04','jpg',{es:'Departamento 04',en:'Apartment 04'}],['chr-rest4','jpg',{es:'Restaurante del nivel 4',en:'Level 4 restaurant'}]]},
-{id:'chateau-bc',n:'Business Center Chateau',z:'Paseo de la Reforma · CDMX',city:'cdmx',ty:'cor',st:'dis',
+{id:'business-center',n:'Business Center',z:'CDMX',city:'cdmx',ty:'cor',st:'dis',
  tl:{es:'Business center · oficinas',en:'Business center · offices'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
- cv:'cb-b5',alt:'cs-bc',
+ cv:'cb-b5',alt:'cb-b4',
  ln:{es:'Oficinas privadas de vidrio alrededor de un salón de trabajo con plafón de madera, travertino y olivos.',en:'Glass private offices around a shared workroom with a timber ceiling, travertine and olive trees.'},
  fx:[],
  ds:{es:['Plafón de madera con luz indirecta','Oficinas privadas con cancel de vidrio','Piso de travertino'],en:['Timber ceiling with indirect light','Private offices behind glass','Travertine floor']},
- gl:[g('cb-b5','La llegada desde los elevadores','Arrival from the elevators'),g('cs-bc','El salón de trabajo','The shared workroom'),g('cb-b4','Estaciones de trabajo','Workstations'),g('cb-b3','El pasillo de oficinas','The office corridor')],pr:[],pl:[]},
+ gl:[g('cb-b5','La llegada desde los elevadores','Arrival from the elevators'),g('cb-b4','Estaciones de trabajo','Workstations'),g('cb-b3','El pasillo de oficinas','The office corridor')],pr:[],pl:[]},
+{id:'spa',n:'Spa',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Spa · bienestar',en:'Spa · wellness'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ cv:'spa-s2',alt:'spa-s5',
+ ln:{es:'Roble, travertino y luz rasante: un recorrido en calma de la llegada al sauna.',en:'Oak, travertine and grazing light: a calm route from the arrival to the sauna.'},
+ fx:[],
+ ds:{es:['Muros de roble en duela horizontal','Travertino en pisos y muros','Sauna y vapor','Luz indirecta en plafón y zoclo'],en:['Horizontal oak boarding on the walls','Travertine floors and walls','Sauna and steam room','Indirect light at ceiling and base']},
+ gl:[g('spa-s2','El pasillo','The corridor'),g('spa-s5','Sala de relajación','Relaxation room'),g('spa-s9','Sauna y vapor','Sauna and steam room'),g('spa-s3','Vestidores','Changing rooms'),g('spa-s4','Tocadores','Vanities'),g('spa-s1','La llegada','The arrival')],pr:[],pl:[]},
+{id:'cafeteria',n:'Cafetería',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Comercial · cafetería',en:'Retail · café'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ cv:'caf-c1',alt:'caf-c5',
+ ln:{es:'Una barra de ónix retroiluminado bajo un muro de nogal a doble altura.',en:'A backlit onyx bar beneath a double-height walnut wall.'},
+ fx:[],
+ ds:{es:['Barra de ónix retroiluminado','Muro de nogal a doble altura','Celosía de madera hacia la escalera'],en:['Backlit onyx bar','Double-height walnut wall','Timber screen towards the stair']},
+ gl:[g('caf-c1','La barra','The bar'),g('caf-c5','Hacia la escalera','Towards the stair')],pr:[],pl:[]},
+{id:'cafe-25',n:'Café 25',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Comercial · café y terraza',en:'Retail · café and terrace'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ cv:'c25-a',alt:'c25-e',
+ ln:{es:'Un café en el piso 25: travertino, cortinas de lino y una terraza bajo pérgola con vista a la ciudad.',en:'A café on the 25th floor: travertine, linen curtains and a terrace under a pergola overlooking the city.'},
+ fx:[[{es:'Superficie',en:'Area'},'650 m²']],
+ ds:{es:['Travertino en lajas y piso en espiga','Barra con cubierta de piedra verde','Terraza bajo pérgola con salas lounge','Vegetación tropical y xerófita'],en:['Travertine strips and a herringbone floor','A bar topped in green stone','Terrace under a pergola with lounge areas','Tropical and desert planting']},
+ gl:[g('c25-a','El salón','The dining room'),g('c25-c','La barra','The bar'),g('c25-b','Hacia la barra','Towards the bar'),g('c25-d','El salón y la terraza','Dining room and terrace'),g('c25-e','La terraza','The terrace'),g('c25-f','Bajo la pérgola','Under the pergola'),g('c25-g','Las salas','The lounges')],pr:[],pl:[]},
 {id:'casita-prado',n:'Casita Prado',z:'Lomas · CDMX',city:'cdmx',ty:'com',st:'dis',
  tl:{es:'Comercial · cafetería',en:'Retail · café'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
- cv:'lcb-n1',alt:'lcb-d1',
+ cv:'lcb-d10',alt:'lcb-n10',
  ln:{es:'Una casita conservada, restaurada con cal y cantera, se vuelve cafetería con terraza, pasillo y un patio de locales.',en:'A preserved house, restored in lime and quarry stone, becomes a café with a terrace, a walkway and a courtyard of shops.'},
  fx:[[{es:'Cafetería',en:'Café'},'98.7 m²']],
  ds:{es:['Lo existente manda: lo nuevo flota a su lado, sin tocarlo','Barra de ónix bajo un olivo','Celosía de madera sobre muros de travertino','Luz cálida de 2700 K, sin lámparas a la vista'],en:['The existing house leads; the new floats beside it without touching','An onyx bar beneath an olive tree','Timber screens over travertine walls','Warm 2700 K light with no visible fixtures']},
- gl:[g('lcb-n1','La calle de noche','The street at night'),g('lcb-d1','Desde la calle','From the street'),g('lcb-d3','La fachada al atardecer','The façade at dusk'),g('lcb-d4','La terraza','The terrace'),g('lcb-n4','La terraza de noche','The terrace at night'),g('lcb-d6','La barra de ónix y el olivo','The onyx bar and the olive tree')],
- pr:[['lcb-d4','lcb-n4',{es:'La terraza',en:'The terrace'}]],
+ gl:[g('lcb-n10','Terraza y pasillo de noche','Terrace and walkway at night'),g('lcb-d10','Terraza y pasillo','Terrace and walkway'),g('lcb-n1','La calle de noche','The street at night'),g('lcb-d1','Desde la calle','From the street'),g('lcb-d3','La fachada al atardecer','The façade at dusk'),g('lcb-d4','La terraza','The terrace'),g('lcb-n4','La terraza de noche','The terrace at night'),g('lcb-d6','La barra de ónix y el olivo','The onyx bar and the olive tree'),g('lcb-d5','El pasillo','The walkway')],
+ pr:[['lcb-d10','lcb-n10',{es:'Terraza y pasillo',en:'Terrace and walkway'}],['lcb-d4','lcb-n4',{es:'La terraza',en:'The terrace'}]],
  pl:[['lcb-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['lcb-arq03','png',{es:'Fachada de la casa',en:'House façade'}],['lcb-arq04','png',{es:'Alzado a Prado Norte',en:'Prado Norte elevation'}]]},
 {id:'navio-17',n:'Navío 17',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'obra',
  tl:{es:'Edificio corporativo',en:'Office building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
@@ -493,11 +514,11 @@ const P=[
  pr:[],pl:[]},
 {id:'new-hq',n:'NEW HQ',z:'CDMX',city:'cdmx',ty:'cor',st:'dis',
  tl:{es:'Oficina · estudio propio',en:'Office · our own studio'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
- cv:'nhq-r1',alt:'nhq-r7',
+ cv:'nhq-r6',alt:'nhq-r7',
  ln:{es:'Nuestro propio estudio: travertino, roble claro y latón.',en:'Our own studio: travertine, light oak and brass.'},
  fx:[[{es:'Superficie',en:'Area'},'53 m²']],
  ds:{es:['Piso de travertino en una sola pieza de 30 cm','Carpintería de roble claro','Cortina continua a lo largo del cancel','Un juego de planos por cada contratista'],en:['Travertine floor in a single 30 cm piece','Light oak joinery','One continuous curtain along the glazing','A drawing set for every contractor']},
- gl:[g('nhq-r1','La entrada desde el lobby','The entrance from the lobby'),g('nhq-r7','Dirección','Director’s office'),g('nhq-r5','Dirección y mesa de juntas','Director’s office and meeting table'),g('nhq-r6','Hacia la terraza','Towards the terrace'),g('nhq-mat','Materiales','Materials','mues')],
+ gl:[g('nhq-r6','Hacia la terraza','Towards the terrace'),g('nhq-r7','Dirección','Director’s office'),g('nhq-r5','Dirección y mesa de juntas','Director’s office and meeting table'),g('nhq-mat','Materiales','Materials','mues')],
  pr:[],
  mt:[['travertino',{es:'Travertino claro',en:'Light travertine'}],['roble',{es:'Roble claro',en:'Light oak'}],['laton',{es:'Latón cepillado',en:'Brushed brass'}],['boucle',{es:'Bouclé hueso',en:'Bone bouclé'}],['limewash',{es:'Cal hueso',en:'Bone limewash'}]],
  pl:[['nhq-arq01','png',{es:'Planta arquitectónica',en:'Floor plan'}],['nhq-mob01','png',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','png',{es:'Carpintería del Taller',en:'Studio joinery'}],['nhq-car10','png',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
@@ -586,7 +607,7 @@ const P=[
  ds:{es:['Estancia y comedor continuos','Lambrín de madera en celosía','Muro de piedra verde'],en:['Continuous living and dining','Timber lattice paneling','A green stone wall']},
  gl:[g('atr-s','Estancia y comedor','Living and dining')],pr:[],pl:[]}
 ];
-const ORD=['chateau-reforma','plaza-hermosillo','casita-prado','fuentes-360','alta-park','corporativo-argos','argos-ii','armada-18','navio-17','new-hq','chateau-bc','prado-norte','fuente-del-rey','guanajuato-198','navio-19','midrash','tulum','sawe-park','obrero-mundial','atrium'];
+const ORD=['chateau-reforma','plaza-hermosillo','casita-prado','fuentes-360','alta-park','corporativo-argos','argos-ii','armada-18','navio-17','new-hq','business-center','prado-norte','cafe-25','fuente-del-rey','spa','guanajuato-198','navio-19','cafeteria','midrash','tulum','sawe-park','obrero-mundial','atrium'];
 P.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
 const CITY={
  cdmx:{n:{es:'Valle de México',en:'Mexico City area'},x:178.3,y:135.7,lx:-8,ly:-2,a:'end'},
@@ -597,7 +618,7 @@ const CITY={
  mty:{n:{es:'Monterrey',en:'Monterrey'},x:167.4,y:73.1,lx:7,ly:2,a:'start'}
 };
 const OTH=[];
-const HS=[['lcb-n1','casita-prado'],['hmo-r1','plaza-hermosillo'],['chr-f2n','chateau-reforma'],['prd-e1','prado-norte'],['nhq-r1','new-hq'],['fue-f','fuentes-360']];
+const HS=[['lcb-n10','casita-prado'],['hmo-r1','plaza-hermosillo'],['chr-l1','chateau-reforma'],['prd-e1','prado-norte'],['nhq-r6','new-hq'],['fue-f','fuentes-360']];
 
 let lang='es';try{lang=localStorage.getItem('h-lang')||'es'}catch(e){}
 const t=k=>(T[lang][k]??T.es[k]??k);
