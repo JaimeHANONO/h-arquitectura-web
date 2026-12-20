@@ -22,6 +22,8 @@
 <link rel="artifact-thumbnail" href="img/og.jpg">
 <title>Midrash · H-Arquitectura</title>
 <meta name="claude:search" content="Sitio web de H-Arquitectura, estudio de arquitectura, desarrollo y construcción en Ciudad de México. Muestra sus proyectos con renders, planos y fichas, un mapa de obras en México, el proceso de trabajo y un formulario de contacto. Diseño sobrio en tonos hueso con tipografía serif, en español e inglés. Portafolio de arquitectura y sitio de estudio.">
+<link rel="preload" as="image" id="lcp" href="img/lcb-d5-m.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" id="lcpc" href="img/lcb-d5-cel.webp" media="(max-width:760px)" fetchpriority="high">
 <link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -31,7 +33,7 @@
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-:root{color-scheme:light;--bg:light-dark(#F3EFE8,#15130F);--ink:light-dark(#1E1B18,#EDE7DD);--txt:light-dark(#4A443E,#DDD5CA);--mute:light-dark(#7A7167,#A99F92);--line:light-dark(#E4DDD2,#36302A);--stone:light-dark(#E8E2DA,#201D19);--card:light-dark(#FBF9F5,#1C1915);--taupe:light-dark(#6B6157,#B9AD9E);--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--g:max(5vw,16px)}
+:root{color-scheme:light;--bg:light-dark(#F3EFE8,#15130F);--ink:light-dark(#1E1B18,#EDE7DD);--txt:light-dark(#4A443E,#DDD5CA);--mute:light-dark(#6E655B,#A99F92);--line:light-dark(#E4DDD2,#36302A);--stone:light-dark(#E8E2DA,#201D19);--card:light-dark(#FBF9F5,#1C1915);--taupe:light-dark(#6B6157,#B9AD9E);--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--g:max(5vw,16px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -59,7 +61,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
 .idx i{display:block;width:44px;height:1px;background:currentColor;opacity:.45}
 .idx h2{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;margin:0}
 /* créditos de música */
-.ft .mus{font-size:11px;line-height:1.6;color:var(--mute);max-width:90ch;margin:0 0 8px;opacity:.85}
+.ft .mus{font-size:11px;line-height:1.6;color:var(--mute);max-width:90ch;margin:0 0 8px}
 .ft .mus a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* transiciones */
 @media (prefers-reduced-motion:no-preference){
@@ -158,6 +160,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 .hfr{position:relative;overflow:hidden;background:var(--stone)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .slide.on{opacity:1}
+.slide picture{display:contents}
 .slide img{width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:no-preference){.slide.on img{animation:kb 10s ease-out both}}
 @keyframes kb{from{transform:scale(1.05)}to{transform:scale(1)}}
@@ -459,10 +462,10 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .thumbs button[aria-current=true]{opacity:1;border-color:var(--ink)}
 .thumbs img{height:56px;width:auto}
 .fb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;padding-block:clamp(40px,6vw,80px);padding-inline:var(--g);max-width:calc(1240px + 2*var(--g));margin-inline:auto}
-.fb h2{font-size:clamp(46px,6.4vw,88px);margin-top:10px}
+.fb h1{font-size:clamp(46px,6.4vw,88px);margin-top:10px}
 #f-title:focus{outline:none}
 .fb .ln{font:400 clamp(22px,2.2vw,28px)/1.35 var(--serif);margin:22px 0 32px;max-width:34ch}
-.fb h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.fb h2,.fb h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .dist{list-style:none;margin:0;padding:0}
 .dist li{border-top:1px solid var(--line);padding:13px 0;font:300 15px/1.55 var(--sans);letter-spacing:.01em;color:var(--txt)}
 .fdl{margin:0}
@@ -472,7 +475,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .fdl .big dd{font:300 40px/1 var(--serif)}
 .soon{margin-top:18px;font-size:14px;color:var(--mute)}
 .fs{padding-inline:var(--g);padding-bottom:clamp(40px,6vw,80px);max-width:calc(1240px + 2*var(--g));margin-inline:auto}
-.fs>h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-bottom:18px}
+.fs>h2,.fs>h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-bottom:18px}
 .cmpc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .cmp{position:relative;width:min(100%,calc(78vh * var(--r)));aspect-ratio:var(--r);margin-inline:auto;overflow:hidden;background:var(--stone);--x:50%}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -517,7 +520,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='20261220214525';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='20261220214558';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -628,7 +631,7 @@ const P=[
  pr:[],
  pl:[['n17-fac1','png',{es:'Fachada principal',en:'Main elevation'}],['n17-fac2','png',{es:'Fachada lateral',en:'Side elevation'}],['n17-fac3','png',{es:'Fachada posterior',en:'Rear elevation'}]]},
 {id:'plaza-hermosillo',n:'Plaza Hermosillo',z:'Hermosillo · Sonora',city:'hmo',ty:'com',st:'obra',
- tl:{es:'Plaza comercial y torre de oficinas',en:'Retail plaza and office tower'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Plaza comercial y torre de oficinas',en:'Retail plaza and office tower'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'hmo-esquina4',alt:'hmo-calle5',
  ln:{es:'Una plaza comercial en dos niveles, abierta y sombreada entre palmas, pensada para el clima de Sonora. Sobre ella se eleva una torre de oficinas y consultorios en vidrio, anclada por muros de travertino.',en:'A two-level retail plaza, open and shaded among palms, designed for the Sonoran climate. Above it rises a glass tower of offices and medical suites, anchored by travertine walls.'},
  sh:{es:'Una plaza a la sombra y una torre de vidrio en Sonora.',en:'A shaded plaza and a glass tower in Sonora.'},
@@ -657,7 +660,7 @@ const P=[
  gl:[g('prd-e1-hd','Fachada','Façade'),g('prd-e4-hd','Desde la calle','From the street'),g('prd-e3-hd','Terrazas y jardineras','Terraces and planters'),g('prd-e6-hd','Cafetería en planta baja','Street-level café'),g('prd-e2-hd','Oficinas y terraza','Offices and terrace'),g('prd-e7-hd','Pasillo abierto','Open-air walkway'),g('prd-e5-hd','Pasaje de acceso','Entrance passage'),g('prd-e8-hd','Vestíbulo','Lobby')],
  pr:[],pl:[['lom-pb','jpg',{es:'Planta baja',en:'Ground floor'}]]},
 {id:'h-arquitectura-hq',n:'New HQ',z:'CDMX',city:'cdmx',ty:'cor',st:'obra',
- tl:{es:'Estudio de arquitectura',en:'Architecture studio'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Estudio de arquitectura',en:'Architecture studio'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'nhq-r6',alt:'hq-t04',
  ln:{es:'La sede de H-Arquitectura reúne taller, dirección y sala de juntas en un solo espacio abierto a la terraza. Travertino, roble claro y latón, con la luz del día recorriendo la mesa de trabajo.',en:'The H-Arquitectura headquarters brings studio, director’s office and meeting room into a single space open to the terrace. Travertine, pale oak and brass, with daylight running along the work table.'},
  sh:{es:'La casa del estudio, en travertino, roble y latón.',en:'The studio’s home, in travertine, oak and brass.'},
@@ -668,7 +671,7 @@ const P=[
  mt:[['travertino',{es:'Travertino claro',en:'Light travertine'}],['onix',{es:'Ónix verde',en:'Green onyx'}],['roble',{es:'Roble claro',en:'Light oak'}],['laton',{es:'Latón cepillado',en:'Brushed brass'}],['boucle',{es:'Bouclé hueso',en:'Bone bouclé'}],['limewash',{es:'Cal hueso',en:'Bone limewash'}]],
  pl:[['nhq-mob01','jpg',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','jpg',{es:'Carpintería del taller',en:'Studio joinery'}],['nhq-car10','jpg',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
 {id:'fuentes-360',n:'Fuentes 360',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'obra',
- tl:{es:'Casa unifamiliar',en:'Private house'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Casa unifamiliar',en:'Private house'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'fue-esc',alt:'fue-f',
  ln:{es:'Una casa en Tecamachalco que se resguarda tras un jardín elevado de pastos, olivos y cactáceas. El concreto aparente apenas se deja ver, y una escalera entre muros conduce, sin prisa, al acceso.',en:'A house in Tecamachalco that shelters behind a raised garden of grasses, olive trees and cacti. The exposed concrete is barely revealed, and a stair between walls leads, unhurried, to the entrance.'},
  sh:{es:'Una casa de concreto que se resguarda tras un jardín.',en:'A concrete house sheltered behind a garden.'},
@@ -676,7 +679,7 @@ const P=[
  ds:{es:['Fachada de concreto aparente con portón continuo','Jardín elevado sobre el acceso','Escalera exterior entre muros de concreto','Azotea con cactáceas bajo un alero ligero'],en:['An exposed-concrete façade with a continuous gate','A raised garden above the entrance','An outdoor stair between concrete walls','A cactus roof under a light eave']},
  gl:[g('fue-esc','Escalera de acceso','Entrance stair'),g('fue-f','Fachada y jardín elevado','Façade and raised garden'),g('fue-s-hd','Estancia a doble altura','Double-height living room'),g('fue-c-hd','Comedor','Dining room'),g('fue-rg-hd','Roof garden bajo pérgola','Roof garden beneath the pergola'),g('fue-r-hd','Recámara principal','Main bedroom')],pr:[],pl:[['fue-pl1','jpg',{es:'Planta primer nivel',en:'First floor plan'}],['fue-pl2','jpg',{es:'Segundo nivel y roof garden',en:'Second floor and roof garden'}]]},
 {id:'corporativo-argos',n:'Corporativo Argos',z:'Cuautitlán · Edo. de México',city:'cdmx',ty:'cor',st:'ter',
- tl:{es:'Oficinas corporativas',en:'Corporate offices'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Oficinas corporativas',en:'Corporate offices'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'arg-ffc',alt:'arg-of-hd',
  ln:{es:'Oficinas corporativas en Cuautitlán: un volumen claro en retícula y un cubo de vidrio oscuro a doble altura que anuncia el acceso. Dentro, las áreas de trabajo se abren en torno a un espacio común.',en:'Corporate offices in Cuautitlán: a pale gridded volume and a double-height dark glass cube announcing the entrance. Inside, the workspaces open around a shared lounge.'},
  sh:{es:'Una retícula clara y un cubo de vidrio oscuro que da la bienvenida.',en:'A pale grid and a dark glass cube that welcomes.'},
@@ -691,7 +694,7 @@ const P=[
  fx:[[{es:'Superficie',en:'Area'},'8,900 m²']],
  ds:{es:['Louvers corridos a todo lo largo de la fachada','Rodapié de block','Rampas de acceso integradas a la fachada'],en:['Continuous louvers along the façade','A block base','Access ramps built into the façade']},
  gl:[g('ag2-vol','Volado de oficinas sobre los andenes','Office volume cantilevered over the loading docks'),g('ag2-alm','Almacén','Warehouse'),g('ag2-az','Estacionamiento en azotea','Rooftop parking'),g('ag2-f','Fachadas lateral y posterior','Side and rear elevations'),g('ag2-l','Fachada lateral','Side elevation')],pr:[],pl:[['ag2-pl','jpg',{es:'Planta de conjunto',en:'Site plan'}]]},
-{id:'armada-18',n:'Armada 18',z:'Lomas · CDMX',city:'cdmx',ty:'cor',st:'obra',
+{id:'armada-18',n:'Armada 18',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'obra',
  tl:{es:'Oficinas y locales',en:'Offices and retail'},al:{es:'Proyecto, desarrollo y construcción',en:'Design, development and construction'},
  cv:'arm-f1',alt:'arm-f2',
  ln:{es:'Oficinas y locales en Lomas, organizados en torno a un eje vertical de travertino. A sus lados, fachadas de vidrio y terrazas de madera en voladizo; abajo, un basamento de piedra y un árbol que recibe.',en:'Offices and shops in Lomas, organized around a vertical travertine spine. On either side, glass façades and cantilevered timber terraces; below, a stone base and a tree to welcome.'},
@@ -744,7 +747,7 @@ const P=[
  ds:{es:['Muro cortina de piso a azotea','Cuerpo de madera con balcones','Terraza en la azotea'],en:['A curtain wall from ground to roof','A timber volume with balconies','A roof terrace']},
  gl:[g('n19-c','Balcones de madera','Timber balconies')],pr:[],pl:[['n19-pl','jpg',{es:'Planta de oficinas',en:'Office floor plan'}]]},
 {id:'sawe-park',n:'Sawe Park',z:'Cuautitlán · Edo. de México',city:'cdmx',ty:'ind',st:'ter',
- tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'saw-esq',alt:'saw-acc',
  ln:{es:'Un parque industrial en Cuautitlán que recibe con pórticos de travertino y madera. Detrás, naves de fachada blanca en retícula y andenes corridos, claros y eficientes.',en:'An industrial park in Cuautitlán that welcomes with porticoes of travertine and timber. Behind them, white gridded warehouses and continuous loading docks, clear and efficient.'},
  sh:{es:'Naves industriales con un acceso de travertino y madera.',en:'Industrial warehouses with an entrance of travertine and timber.'},
@@ -753,7 +756,7 @@ const P=[
  gl:[g('saw-esq','Esquina de la nave','Warehouse corner'),g('saw-acc','Acceso','Entrance'),g('saw-c','Andenes','Loading docks'),g('saw-pas','Patio de maniobras','Yard between warehouses'),g('saw-and','Fachada de andenes','Loading dock façade'),g('saw-ofi','Bloque de oficinas','Office block'),g('saw-lat','Fachada lateral con palmeras','Side façade with palms'),g('saw-int','Interior de nave','Warehouse interior')],pr:[],pl:[['saw-conj','jpg',{es:'Planta de conjunto',en:'Site plan'}],['saw-fa','jpg',{es:'Fachadas de naves',en:'Warehouse elevations'}]]},
 {id:'kinder-garden',n:'Kinder Garden',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'ins',st:'dis',tl:{es:'Kínder Montessori',en:'Montessori kindergarten'},al:{es:'Proyecto y desarrollo',en:'Design and development'},cv:'kin-pat5',alt:'kin-aul3',ln:{es:'Un kínder Montessori en Lomas del Chamizal que se organiza alrededor de un patio interior con olivos, abierto al cielo en toda su altura. Aulas de roble claro con ventanales de piso a techo hacia el patio y un área de juegos en la azotea.',en:'A Montessori kindergarten in Lomas del Chamizal organised around an inner courtyard with olive trees, open to the sky through its full height. Light-oak classrooms with floor-to-ceiling glass onto the courtyard and a play area on the roof.'},sh:{es:'Un patio con árboles al centro y aulas abiertas a la luz.',en:'A courtyard of trees at its heart and classrooms open to the light.'},fx:[[{es:'Superficie',en:'Floor area'},'920 m²'],[{es:'Niveles',en:'Levels'},'5']],ds:{es:['Patio con módulos de juego, arenero y huerto','Aulas con ventanal al patio','Escalera abierta sobre el vacío','Travertino en retícula alineada'],en:['A play courtyard with sandpit and garden','Classrooms glazed onto the courtyard','An open stair over the void','Travertine in an aligned grid']},gl:[g('kin-pat5','Patio de juego y huerto','Play courtyard and garden'),g('kin-aul3','Aula Montessori hacia el olivo','Montessori classroom onto the olive tree')],pr:[],pl:[['kin-pb','jpg',{es:'Planta baja',en:'Ground floor plan'}]]},
 {id:'midrash',n:'Midrash',z:'Cuernavaca · Morelos',city:'cue',ty:'ins',st:'ter',
- tl:{es:'Espacio comunitario',en:'Community space'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ tl:{es:'Espacio comunitario',en:'Community space'},al:{es:'Proyecto y construcción',en:'Design and construction'},
  cv:'mid-s1',alt:'mid-s2',
  ln:{es:'Una sala de estudio y espacio comunitario en Cuernavaca, hecha de materiales cálidos y nobles. Ladrillo de barro, un plafón de listones de madera y un muro dorado bañado de luz acompañan la lectura.',en:'A study hall and community space in Cuernavaca, made of warm, honest materials. Clay brick, a timber-slat ceiling and a golden wall washed in light accompany the reading.'},
  sh:{es:'Ladrillo, madera y un muro dorado para el estudio.',en:'Brick, timber and a golden wall for study.'},
@@ -822,9 +825,12 @@ let fs='all',ft='all',last='proyectos';
 
 /* hero */
 const slides=$('#slides'),dots=$('#dots'),hl=$('#hlink');
-slides.innerHTML=HS.map(([k,,f],i)=>`<div class="slide${i?'':' on'}${f?' fit':''}"><img ${i?'data-':''}src="${src(k)}" ${i?'data-':''}srcset="${ss(k)}" sizes="(max-width:760px) ${f?'100vw':i?'115vh':'60vh'}, 92vw" alt="" ${i?'':'fetchpriority="high"'}></div>`).join('');
-addEventListener('load',()=>setTimeout(()=>{const im=$$('.slide img')[0];if(im)im.sizes='(max-width:760px) 115vh, 92vw'},300));
-const hLoad=j=>{const im=$$('.slide img')[(j+HS.length)%HS.length];if(im&&im.dataset.src){im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}};
+/* la primera portada entra con su versión mediana (precargada en el head) y cambia a la completa al terminar la carga */
+const s0=k=>wh(k)[0]>1700?`img/${k}-m.${EXT}`:src(k);
+/* en el celular cada portada (salvo la que va completa) usa su recorte vertical -cel: los mismos píxeles del original, sin cambiar de imagen después */
+slides.innerHTML=HS.map(([k,,f],i)=>`<div class="slide${i?'':' on'}${f?' fit':''}"><picture>${f?'':`<source media="(max-width:760px)" ${i?'data-ps':'srcset'}="img/${k}-cel.${EXT}">`}<img ${i?`data-src="${src(k)}" data-srcset="${ss(k)}" sizes="(max-width:760px) ${f?'100vw':'115vh'}, 92vw"`:`src="${s0(k)}" data-ss="${ss(k)}" data-sz="(max-width:760px) ${f?'100vw':'115vh'}, 92vw" fetchpriority="high"`} alt=""></picture></div>`).join('');
+addEventListener('load',()=>setTimeout(()=>{const im=$$('.slide img')[0];if(im&&im.dataset.ss){im.sizes=im.dataset.sz;im.srcset=im.dataset.ss;delete im.dataset.ss}},300));
+const hLoad=j=>{const im=$$('.slide img')[(j+HS.length)%HS.length];if(im&&im.dataset.src){const sc=im.previousElementSibling;if(sc&&sc.dataset.ps){sc.srcset=sc.dataset.ps;delete sc.dataset.ps}im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}};
 addEventListener('load',()=>setTimeout(()=>hLoad(1),1200));
 let hi=0,paused=RM.matches,timer=null;
 function drawDots(){dots.innerHTML=HS.map((_,i)=>`<button type="button" aria-label="${t('slide')} ${i+1}" aria-current="${i===hi}"></button>`).join('')+`<button type="button" class="pp" aria-label="${paused?t('play'):t('pause')}">${paused?I.pl:I.pa}</button>`}
@@ -930,11 +936,11 @@ function openF(p){
  ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
- <div class="fb"><div><p class="lbl">${p.z}</p><h2 id="f-title" tabindex="-1">${p.n}</h2><p class="ln">${L(p.ln)}</p>${p.ds?`<h3>${t('fx.dist')}</h3><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
- <div><h3>${t('fx.ficha')}</h3><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z.replace(' · ',' ·\u00a0')}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${L(p.tl)}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
- ${p.pr.length?`<section class="fs"><h3>${t('fx.cmp')}</h3>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
-  ${p.pl.length?`<section class="fs"><h3>${t('fx.planos')}</h3><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
-  ${p.mt&&p.mt.length?`<section class="fs"><h3>${t('fx.mat')}</h3><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.${EXT}" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
+ <div class="fb"><div><p class="lbl">${p.z}</p><h1 id="f-title" tabindex="-1">${p.n}</h1><p class="ln">${L(p.ln)}</p>${p.ds?`<h2>${t('fx.dist')}</h2><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+ <div><h2>${t('fx.ficha')}</h2><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z.replace(' · ',' ·\u00a0')}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${L(p.tl)}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
+ ${p.pr.length?`<section class="fs"><h2>${t('fx.cmp')}</h2>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
+  ${p.pl.length?`<section class="fs"><h2>${t('fx.planos')}</h2><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
+  ${p.mt&&p.mt.length?`<section class="fs"><h2>${t('fx.mat')}</h2><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.${EXT}" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
   <section class="fs"><a class="nx" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
  if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
  fx.scrollTop=0;
@@ -1023,6 +1029,7 @@ function applyLang(){
  document.documentElement.lang=lang;
  $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
  $$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ {const sn=$('#snd');if(sn)sn.setAttribute('aria-label',t('snd'))}
  filters();cards();mapDraw();steps();heroCap();drawDots();seqLang();
  if(cur){const s=gi;openF(cur);if(s)ggo(s)}
 }
