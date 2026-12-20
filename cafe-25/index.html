@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="h-page" content="proyecto">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Café y terraza · CDMX. Un café en el piso 25, con la ciudad como telón.">
+<meta property="og:title" content="Café 25 · H-Arquitectura">
+<meta property="og:description" content="Café y terraza · CDMX. Un café en el piso 25, con la ciudad como telón.">
+<meta property="og:image" content="https://h-arquitectura.com/og/cafe-25.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://h-arquitectura.com/cafe-25/">
+<link rel="canonical" href="https://h-arquitectura.com/cafe-25/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3EFE8">
+<link rel="icon" href="img/logo-hm.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<meta name="robots" content="noindex, nofollow">
+<title>Café 25 · H-Arquitectura</title>
+<meta name="claude:search" content="Sitio web de H-Arquitectura, estudio de arquitectura, desarrollo y construcción en Ciudad de México. Muestra sus proyectos con renders, planos y fichas, un mapa de obras en México, el proceso de trabajo y un formulario de contacto. Diseño sobrio en tonos hueso con tipografía serif, en español e inglés. Portafolio de arquitectura y sitio de estudio.">
+<link rel="preload" href="fonts/inter-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{color-scheme:light;--bg:light-dark(#F3EFE8,#15130F);--ink:light-dark(#1E1B18,#EDE7DD);--txt:light-dark(#4A443E,#DDD5CA);--mute:light-dark(#7A7167,#A99F92);--line:light-dark(#E4DDD2,#36302A);--stone:light-dark(#E8E2DA,#201D19);--card:light-dark(#FBF9F5,#1C1915);--taupe:light-dark(#6B6157,#B9AD9E);--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--g:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:300 16px/1.6 var(--sans);letter-spacing:.005em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
+.band{padding-block:clamp(56px,9vw,128px);padding-inline:var(--g)}
+.wrap{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lbl{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid currentColor;background:transparent;font:400 13px/1 var(--sans);letter-spacing:.08em;text-decoration:none;transition:background .25s,color .25s}
+.btn svg{width:16px;height:16px}
+.st{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid currentColor;vertical-align:-1px;margin-right:7px}
+.st-obra{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.st-ter{background:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* índices de sección */
+.idx{display:flex;align-items:center;gap:14px;margin:0 0 18px;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.idx span:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
+.idx i{display:block;width:44px;height:1px;background:currentColor;opacity:.45}
+.idx h2{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;margin:0}
+/* créditos de música */
+.ft .mus{font-size:11px;line-height:1.6;color:var(--mute);max-width:90ch;margin:0 0 8px;opacity:.85}
+.ft .mus a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* transiciones */
+@media (prefers-reduced-motion:no-preference){
+ .rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1),transform 1.1s cubic-bezier(.2,.6,.2,1)}
+ .rv.in{opacity:1;transform:none}
+ .card.rv{transition-delay:calc(var(--d,0) * 70ms)}
+ .ficha.op{animation:fop .55s cubic-bezier(.2,.6,.2,1) both}
+ @keyframes fop{from{opacity:0}to{opacity:1}}
+ .ficha.op .fb,.ficha.op .gcap{animation:fup .9s cubic-bezier(.2,.6,.2,1) .15s both}
+ @keyframes fup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ #gc.sw{animation:cfd .5s ease both}
+ @keyframes cfd{from{opacity:0}to{opacity:1}}
+}
+</style>
+<script>
+document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;const n=+(i.dataset.rt||0);if(n>=3)return;i.dataset.rt=n+1;setTimeout(()=>{const q='r='+(n+1),f=u=>u.replace(/\.(jpg|png|svg)(\?r=\d+)?(?=\s|$)/g,'.$1?'+q),ss=i.getAttribute('srcset'),sr=i.getAttribute('src');if(ss)i.setAttribute('srcset',f(ss));if(sr)i.setAttribute('src',f(sr))},900*(n+1))},true);
+</script>
+</head>
+<body>
+<style>
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
+.intro .ibg{position:absolute;inset:0;background:#EAE3D9;overflow:hidden;animation:ibg 1.1s cubic-bezier(.6,0,.4,1) 1.55s forwards}
+.intro .ibg img{width:100%;height:100%;object-fit:cover;opacity:.58;animation:ikb 2.8s ease-out both}
+.intro .im{position:relative;width:min(30vmin,220px);height:auto;fill:#6B6157;transform-origin:50% 42%;opacity:0;animation:iin .5s ease .1s forwards,izm 1.4s cubic-bezier(.55,0,.35,1) 1.3s forwards}
+.intro .itx{animation:iwd .45s ease 1.05s forwards}
+@keyframes iin{to{opacity:1}}
+@keyframes izm{0%{transform:scale(1);opacity:1}35%{opacity:.85}75%{opacity:0}100%{transform:scale(30);opacity:0}}
+@keyframes ibg{to{opacity:0}}
+@keyframes iwd{to{opacity:0}}
+@keyframes ikb{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.intro .im{animation:iin .4s ease forwards,ibg .6s ease 1.2s forwards}.intro .ibg{animation-duration:.6s;animation-delay:1.3s}.intro .ibg img{animation:none}}
+</style>
+<template id="intro-t"><div class="intro" aria-hidden="true"><div class="ibg"><img src="img/hq-t03-m.jpg" alt=""></div><svg class="im" viewBox="0 0 492.54 615.14"><path fill-rule="evenodd" d="M187.53 539.51L210.91 515.82L210.91 279.86L234.41 278.43L234.41 237.34L210.92 235.88L210.91 23.78L187.65 0.14L142.04 0.01L140.91 0.71L163.87 24.15L163.87 515.52L140.87 538.8ZM351.18 539.51L328.41 515.89L328.41 23.65L351.41 0.31L305.39 0L281.4 23.38L281.4 235.88L257.91 237.34L257.91 278.74L281.41 279.86L281.41 515.71L304.82 539.51ZM46.89 469.18L70.43 445.88L70.93 279.26L139.62 279.26L140.41 237.34L139.5 236.51L70.41 235.95L70.41 70.99L46.83 47.01L0.89 47.01L23.41 71.53L23.1 446.14L0.39 468.88ZM491.18 469.49L491.91 468.86L468.91 445.88L468.91 70.63L491.66 47.01L445.31 47.01L421.66 70.64L421.65 235.88L352.45 236.5L351.66 278.74L421.66 279.93L421.78 445.76L445.56 469.52Z"/><path class="itx" fill-rule="evenodd" d="M113.04 613.69C115.38 612.52 115.91 611.72 115 610.72C114.45 610.12 113.6 610.14 113.04 610.76C112.52 611.33 111.19 611.76 109.91 611.76C108.84 611.76 106.47 610.6 106.27 609.97C106.09 609.41 106.32 609.01 106.81 609.01C107.6 609.01 109.72 607.69 111.11 606.32C113.77 603.71 114.91 600.17 114.4 596.1C113.86 591.75 110.9 588.22 106.54 586.73C104.09 585.9 100.22 585.9 98.04 586.73C92.86 588.7 89.91 592.7 89.91 597.75C89.91 603.69 93.93 608.47 99.87 609.59C101.46 609.9 101.77 610.06 103.13 611.32C106.26 614.21 110.13 615.14 113.04 613.69ZM3.12 609.16C3.32 608.95 3.91 607.79 4.43 606.58C5.05 605.12 5.56 604.28 5.95 604.08C6.71 603.67 16.86 603.63 17.73 604.03C18.14 604.22 18.61 604.96 19.26 606.47C20.57 609.52 20.65 609.6 22.19 609.57C24.03 609.52 24.14 609.3 23.23 607.45C22.28 605.53 21.22 603.24 19.88 600.2C18.33 596.66 17.93 595.78 17.04 593.88C16.59 592.92 15.69 590.93 15.04 589.45C14.39 587.98 13.71 586.65 13.53 586.5C13.35 586.36 12.56 586.27 11.77 586.31L10.35 586.38L9.69 587.66C9.33 588.36 8.84 589.38 8.61 589.91C8.23 590.76 6.82 593.89 5.8 596.14C5.61 596.55 5 597.88 4.43 599.09C3.87 600.3 3.41 601.33 3.41 601.39C3.41 601.45 2.81 602.76 2.07 604.32C0.2 608.26 0 608.89 0.39 609.36C0.78 609.83 2.57 609.7 3.12 609.16ZM50.27 609.52C50.91 609.27 50.91 609.27 50.91 606.17C50.91 603.94 51 603 51.23 602.8C51.6 602.5 57.28 602.37 57.98 602.64C58.22 602.74 59.43 604.26 60.67 606.03C61.91 607.8 63.03 609.3 63.15 609.38C63.48 609.59 65.43 609.74 65.82 609.59C66.63 609.28 66.27 608.64 62.29 603.28C61.49 602.2 61.49 601.56 62.28 601.26C63.29 600.88 65.01 599.14 65.66 597.84C66.17 596.82 66.27 596.28 66.26 594.36C66.25 592.5 66.15 591.88 65.68 590.98C64.53 588.75 62.98 587.6 59.92 586.73C58.57 586.34 57.42 586.26 53.37 586.26C50.66 586.26 48.27 586.33 48.06 586.41C47.7 586.55 47.66 587.79 47.66 597.92L47.66 609.28L48.22 609.5C48.98 609.8 49.5 609.81 50.27 609.52ZM153.01 609.25C156.23 608.25 158.67 605.4 159.05 602.16C159.15 601.32 159.22 597.5 159.21 593.66C159.19 588.22 159.11 586.63 158.86 586.47C158.68 586.35 158.03 586.28 157.41 586.32L156.28 586.38L156.14 594.01C156.06 598.31 155.89 601.97 155.74 602.4C154.68 605.46 152.79 606.81 149.53 606.85C146.35 606.89 144.34 605.45 143.31 602.42C142.98 601.45 142.91 599.98 142.91 594.03C142.91 588.1 142.85 586.77 142.55 586.53C142.36 586.36 141.67 586.26 140.99 586.31L139.78 586.38L139.79 594.76L139.8 603.14L140.64 604.82C141.85 607.28 143.86 608.88 146.54 609.53C148.11 609.91 151.32 609.77 153.01 609.25ZM189.02 609.37C189.36 609.02 189.41 607.64 189.41 597.92C189.41 589.65 189.33 586.78 189.11 586.56C188.72 586.17 186.85 586.17 186.46 586.56C186.24 586.78 186.16 589.68 186.16 598.05C186.16 608.44 186.19 609.25 186.6 609.49C187.26 609.88 188.58 609.81 189.02 609.37ZM223.94 609.35C224.19 609.05 224.26 606.84 224.27 599.4C224.28 592 224.36 589.75 224.61 589.45C224.88 589.13 225.42 589.08 228.03 589.2C231.61 589.35 232.41 589.09 232.41 587.77C232.41 586.24 232.53 586.26 222.51 586.26L213.4 586.26L213.17 586.86C212.93 587.49 213.07 588.42 213.47 588.94C213.64 589.16 214.65 589.23 217.05 589.19C219.28 589.15 220.48 589.23 220.67 589.42C220.88 589.63 220.95 592.44 220.95 599.36C220.94 608.6 220.96 609.02 221.42 609.34C222.1 609.82 223.55 609.82 223.94 609.35ZM272.7 609.2C272.98 608.76 272.96 607.81 272.65 607.24C272.41 606.78 272.06 606.76 266.04 606.76C260.01 606.76 259.66 606.74 259.42 606.28C259.14 605.76 259.06 600.32 259.31 599.66C259.44 599.31 260.16 599.26 264.79 599.26C267.72 599.26 270.3 599.19 270.51 599.11C270.99 598.92 271.07 597.02 270.61 596.56C270.4 596.35 268.77 596.26 264.86 596.26C261.86 596.26 259.4 596.23 259.39 596.2C259.38 596.16 259.32 594.78 259.26 593.13C259.17 590.83 259.23 590.01 259.49 589.65C259.81 589.21 260.21 589.19 265.61 589.24C269.42 589.27 271.56 589.2 271.9 589.02C272.48 588.7 272.62 587.07 272.11 586.56C271.68 586.13 256.64 586.13 256.21 586.56C255.75 587.02 255.78 608.85 256.24 609.3C256.7 609.77 272.41 609.67 272.7 609.2ZM312.36 609.26C314.6 608.56 317.16 606.96 317.16 606.27C317.16 605.81 315.85 604.51 315.39 604.51C315.12 604.51 314.45 604.84 313.89 605.25C312.44 606.3 310.59 606.84 308.54 606.83C302.72 606.77 298.57 601.5 299.91 595.85C300.59 592.98 302.16 591.07 304.9 589.79C306.07 589.24 306.63 589.14 308.54 589.14C311.07 589.14 312.54 589.57 314.05 590.77C314.56 591.18 315.08 591.51 315.2 591.51C315.32 591.51 315.84 591.12 316.35 590.65C317.46 589.62 317.37 589.31 315.58 588.09C309.97 584.28 301.53 586.04 297.98 591.76C296.74 593.76 296.32 595.37 296.35 598C296.4 601.66 297.43 604.11 299.93 606.51C302.94 609.39 308.22 610.56 312.36 609.26ZM349.36 609.31C349.78 608.89 349.82 608.16 349.85 599.27C349.88 593.32 349.99 589.58 350.14 589.43C350.28 589.29 351.94 589.17 353.84 589.15C355.73 589.13 357.43 589.03 357.6 588.92C358 588.68 358.01 586.96 357.61 586.56C357.39 586.34 354.96 586.26 348.25 586.26L339.19 586.26L338.8 586.82C338.28 587.56 338.31 588.16 338.9 588.75C339.35 589.2 339.69 589.24 342.58 589.18C345.38 589.12 345.82 589.17 346.22 589.57C346.65 590 346.67 590.65 346.65 599.57C346.63 608.41 346.66 609.14 347.07 609.44C347.7 609.9 348.84 609.83 349.36 609.31ZM395.54 608.82C397.75 607.69 399.14 606.09 400.03 603.64C400.43 602.56 400.51 601.33 400.6 594.69C400.68 588.87 400.63 586.91 400.4 586.63C400.03 586.17 398.08 586.13 397.71 586.57C397.55 586.77 397.42 589.77 397.36 594.51C397.26 602.91 397.24 603.05 395.63 604.88C394.43 606.24 392.94 606.84 390.77 606.83C387.61 606.81 385.52 605.4 384.6 602.68C384.44 602.22 384.26 598.63 384.18 594.14L384.04 586.38L382.54 586.38L381.04 586.38L380.97 593.76C380.9 601.82 381.01 602.88 382.2 605.25C383.14 607.13 384.66 608.42 386.88 609.2C388.32 609.71 388.89 609.77 391.28 609.68C393.75 609.59 394.19 609.5 395.54 608.82ZM430.02 609.52C430.66 609.27 430.66 609.26 430.66 606.37C430.66 604.78 430.78 603.26 430.92 602.99C431.15 602.55 431.47 602.51 434.52 602.51L437.87 602.51L438.45 603.24C438.77 603.64 439.71 604.95 440.54 606.14C442.97 609.66 442.88 609.58 444.43 609.61C446.41 609.65 446.33 609.22 443.66 605.51C442.43 603.79 441.42 602.19 441.41 601.96C441.41 601.72 441.78 601.36 442.24 601.14C444.62 600.01 446.36 596.7 446.1 593.81C445.8 590.5 443.83 588 440.7 586.97C439.24 586.49 438.36 586.41 433.44 586.32C430.36 586.27 427.75 586.32 427.63 586.44C427.52 586.55 427.41 591.71 427.4 597.89C427.39 608.26 427.42 609.15 427.82 609.44C428.34 609.82 429.14 609.85 430.02 609.52ZM470.86 609.6C471.45 609.44 472.07 608.44 473.07 606.05C474.07 603.64 473.72 603.76 480.01 603.76C483.9 603.77 485.71 603.86 486.13 604.08C486.53 604.28 487.04 605.1 487.65 606.48C488.89 609.31 489.33 609.78 490.63 609.65C492.52 609.46 492.54 609.35 491.06 606.22C489.86 603.65 488.92 601.61 487.98 599.51C487.13 597.62 486.28 595.76 485.13 593.31C484.6 592.17 484.16 591.18 484.16 591.12C484.16 591.05 483.64 589.94 483.01 588.63L481.87 586.26L480.43 586.26C479.37 586.26 478.88 586.38 478.6 586.7C478.25 587.09 475.74 592.44 473.53 597.51C473.08 598.54 471.79 601.41 470.66 603.88C469.53 606.36 468.59 608.61 468.57 608.88C468.54 609.34 468.68 609.42 470.16 609.73C470.23 609.74 470.54 609.68 470.86 609.6ZM100.66 606.73C97.95 606.34 95.18 604.2 93.97 601.57C93.42 600.36 93.32 599.81 93.33 597.87C93.34 595.73 93.4 595.48 94.28 593.81C96.43 589.72 101.08 588 105.59 589.62C107.88 590.45 110.11 592.71 110.81 594.91C111.85 598.19 111.04 601.91 108.81 604.14C108.11 604.83 106.97 605.67 106.28 605.99C104.9 606.65 102.38 606.98 100.66 606.73ZM7.47 601.09C7.02 600.91 7.08 600.5 7.81 598.85C8.17 598.05 8.67 596.93 8.91 596.38C9.15 595.84 9.66 594.72 10.04 593.9C10.41 593.09 10.86 592.02 11.03 591.53C11.67 589.68 12.16 590.24 14.42 595.38C15.58 598.02 15.99 598.95 16.34 599.7C17.04 601.21 16.91 601.26 12.11 601.24C9.73 601.23 7.64 601.16 7.47 601.09ZM475.67 600.9C475.43 600.61 475.58 600.08 476.41 598.21C476.99 596.93 477.63 595.49 477.84 595.01C478.05 594.53 478.43 593.68 478.68 593.14C478.93 592.59 479.25 591.82 479.4 591.43C479.59 590.91 479.8 590.75 480.2 590.81C480.84 590.9 480.73 590.7 482.81 595.51C483.73 597.64 484.65 599.64 484.85 599.95C485.15 600.4 485.16 600.59 484.91 600.89C484.46 601.43 476.12 601.44 475.67 600.9ZM51.17 599.27C50.85 598.68 50.83 590.03 51.14 589.53C51.45 589.04 57.77 589.14 59.58 589.66C61.61 590.25 63.16 592.31 63.16 594.44C63.16 595.88 62 597.94 60.8 598.63C59.56 599.34 58.68 599.48 54.6 599.63C51.66 599.74 51.4 599.71 51.17 599.27ZM431.06 599.28C430.49 598.66 430.47 590.14 431.03 589.52C431.34 589.17 431.9 589.12 434.72 589.19C438.84 589.29 440.21 589.65 441.51 590.98C442.4 591.9 442.48 592.1 442.6 593.74C442.77 596.05 442.26 597.45 440.94 598.36C439.55 599.33 438.66 599.51 434.87 599.62C431.85 599.71 431.41 599.67 431.06 599.28Z"/></svg></div></template>
+<script>window.hIntro=function(){var t=document.getElementById('intro-t');if(!t)return;var o=document.querySelector('body>.intro');if(o)o.remove();var n=t.content.firstElementChild.cloneNode(true);document.body.appendChild(n);setTimeout(function(){n.remove()},3000)};hIntro();</script>
+
+
+<style>
+.hdr{position:fixed;inset:0 0 auto;z-index:20;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:var(--g);color:#F3EFE8;transition:background .35s,color .35s,border-color .35s;border-bottom:1px solid transparent}
+.hdr.solid{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo svg{height:36px;width:auto}
+.logo span{font:400 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:2px}
+.ni{display:flex;align-items:center;height:44px;padding:0 12px;text-decoration:none;border-radius:22px}
+.ni svg{width:20px;height:20px;flex:none}
+.ni span{max-width:0;overflow:hidden;white-space:nowrap;font:400 13px/1 var(--sans);transition:max-width .35s,margin .35s}
+.ni:hover span,.ni:focus-visible span{max-width:9em;margin-left:9px}
+.ni:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+.nav .btn{margin-left:10px;min-height:40px;padding:0 16px}
+.lang{display:flex;margin-left:8px;font:400 12px/1 var(--sans)}
+.lang button{background:none;border:0;min-height:44px;padding:0 6px;opacity:.6}
+.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.hr{display:flex;align-items:center;gap:2px}
+.snd{display:flex;align-items:center;gap:9px;height:44px;padding:0 12px;background:none;border:0;color:inherit;font:400 12px/1 var(--sans);letter-spacing:.08em}
+.snd i{display:flex;align-items:flex-end;gap:2px;height:14px}
+.snd i b{display:block;width:2px;height:4px;background:currentColor;transition:height .3s}
+.snd.on i b{animation:eq 1.2s ease-in-out infinite}
+.snd.on i b:nth-child(2){animation-delay:-.4s}.snd.on i b:nth-child(3){animation-delay:-.8s}.snd.on i b:nth-child(4){animation-delay:-.2s}
+@keyframes eq{0%,100%{height:4px}50%{height:13px}}
+@media(prefers-reduced-motion:reduce){.snd.on i b{animation:none;height:10px}}
+@media(max-width:900px){.snd span{display:none}}
+.mb{display:none;background:none;border:0;width:44px;height:44px;align-items:center;justify-content:center}
+.mb svg{width:24px;height:24px}
+.sheet{position:fixed;inset:72px 0 auto;z-index:19;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--g) 24px;display:grid}
+.sheet a{font:300 34px/1.5 var(--serif);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
+.sheet .lang{margin:16px 0 0}
+@media(max-width:900px){.nav{display:none}.mb{display:flex}.logo span{display:none}}
+</style>
+<header class="hdr solid" id="hdr">
+<a class="logo" href="#top" aria-label="H-Arquitectura, inicio"><svg viewBox="0 0 492.54 539.51" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M187.53 539.51L210.91 515.82L210.91 279.86L234.41 278.43L234.41 237.34L210.92 235.88L210.91 23.78L187.65 0.14L142.04 0.01L140.91 0.71L163.87 24.15L163.87 515.52L140.87 538.8ZM351.18 539.51L328.41 515.89L328.41 23.65L351.41 0.31L305.39 0L281.4 23.38L281.4 235.88L257.91 237.34L257.91 278.74L281.41 279.86L281.41 515.71L304.82 539.51ZM46.89 469.18L70.43 445.88L70.93 279.26L139.62 279.26L140.41 237.34L139.5 236.51L70.41 235.95L70.41 70.99L46.83 47.01L0.89 47.01L23.41 71.53L23.1 446.14L0.39 468.88ZM491.18 469.49L491.91 468.86L468.91 445.88L468.91 70.63L491.66 47.01L445.31 47.01L421.66 70.64L421.65 235.88L352.45 236.5L351.66 278.74L421.66 279.93L421.78 445.76L445.56 469.52Z"/></svg></a>
+<div class="hr"><button class="snd" id="snd" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span data-t="snd">Música</span></button>
+<nav class="nav" aria-label="Principal">
+<a class="ni" href="#proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg><span data-t="nav.proyectos">Proyectos</span></a>
+<a class="ni" href="#mapa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-t="nav.mapa">Mapa</span></a>
+
+<a class="ni" href="#estudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M7.5 13h9"/></svg><span data-t="nav.estudio">Estudio</span></a>
+<a class="ni" href="#contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13"/><path d="m4 6 8 7 8-7"/></svg><span data-t="nav.contacto">Contacto</span></a>
+<div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<a class="btn" href="https://calendar.app.google/Ef1EpSfH5Xx6uj349" target="_blank" rel="noopener" data-t="cta.cita">Agendar llamada</a>
+</nav>
+<button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+</header>
+<div class="sheet" id="sheet" hidden>
+<a href="#proyectos" data-t="nav.proyectos">Proyectos</a>
+<a href="#mapa" data-t="nav.mapa">Mapa</a>
+
+<a href="#estudio" data-t="nav.estudio">Estudio</a>
+<a href="#contacto" data-t="nav.contacto">Contacto</a>
+<a href="https://calendar.app.google/Ef1EpSfH5Xx6uj349" target="_blank" rel="noopener" data-t="cta.cita">Agendar llamada</a>
+<div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div>
+
+<main id="top">
+<style>
+.hero{--fr:clamp(12px,1.8vw,26px);position:relative;height:min(100svh,1000px);min-height:600px;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(72px + var(--fr)) var(--g) 0;background:var(--bg);color:var(--ink)}
+.hfr{position:relative;overflow:hidden;background:var(--stone)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){.slide.on img{animation:kb 10s ease-out both}}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1)}}
+.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 40px;padding:22px 0 26px}
+.hbar h1{font-size:clamp(36px,4.4vw,64px);line-height:1}
+.hmeta{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;justify-content:flex-end}
+.hcap{margin:0;font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.hcap a{text-decoration:none;color:var(--mute)}
+.hcap a:hover{color:var(--ink)}
+.hgo{font-size:15px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.dots{display:flex;align-items:center;gap:0}
+.dots button{width:36px;height:44px;background:none;border:0;display:grid;place-items:center;padding:0;color:var(--ink)}
+.dots button::after{content:'';width:20px;height:1.5px;background:currentColor;opacity:.3;transition:opacity .3s,width .3s}
+.dots button[aria-current=true]::after{opacity:1;width:28px}
+.dots .pp{margin-left:8px}
+.dots .pp::after{display:none}
+.dots .pp svg{width:14px;height:14px}
+.ph .tg,#gt{display:none}
+@media(max-width:760px){.hero{height:auto;min-height:0;grid-template-rows:auto auto}.hfr{height:64svh}.slide.fit{background:var(--bg)}.slide.fit img{object-fit:contain}.hbar{grid-template-columns:1fr;padding:18px 0 22px}.hmeta{justify-content:space-between}}
+</style>
+<section class="hero" aria-label="Portada">
+<div class="hfr"><div id="slides"></div></div>
+<div class="hbar">
+<h1 data-t="hero.tag">Bespoke Architecture</h1>
+<div class="hmeta">
+<p class="hcap"><a id="hlink" href="#casita-prado">Casita Prado · Lomas</a></p>
+<div class="dots" id="dots"></div>
+<a class="hgo" id="hgo" href="#casita-prado" data-t="hero.ver">Ver proyecto</a>
+</div>
+</div>
+</section>
+
+<style>
+.seq{position:relative;height:calc(var(--n,7) * 42vh + 100vh);background:#14110E}
+.seq-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.seq-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.seq-f img.on0{opacity:1}
+.seq-sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,17,14,.62) 0%,rgba(20,17,14,0) 42%),linear-gradient(to bottom,rgba(20,17,14,.35),rgba(20,17,14,0) 22%);pointer-events:none}
+.seq-cap{text-shadow:0 1px 14px rgba(20,17,14,.35);position:absolute;left:var(--g);right:var(--g);bottom:clamp(28px,6vh,64px);color:#F3EFE8;display:grid;gap:10px;justify-items:start}
+.seq-k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.seq-t{font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.4vw,92px);line-height:1;margin:0;transition:opacity .35s ease}
+.seq-a{color:#F3EFE8;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(243,239,232,.5);padding-bottom:2px;margin-top:6px}
+.seq-bar{position:absolute;right:var(--g);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:16px;color:#F3EFE8;text-shadow:0 1px 8px rgba(20,17,14,.55)}
+.seq-bar li{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.45;transition:opacity .3s ease}
+.seq-bar li::after{content:'';width:18px;height:1px;background:currentColor;transition:width .3s ease}
+.seq-bar li.on{opacity:1}
+.seq-bar li.on::after{width:42px}
+@media(max-width:760px){.seq-bar li span{display:none}.seq-bar{gap:12px}}
+@media(max-aspect-ratio:4/5){
+.seq{background:var(--bg)}
+.seq-in{display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(72px + 13svh);box-sizing:border-box}
+.seq-f{position:relative;flex:none;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--stone)}
+.seq-sh{display:none}
+.seq-cap{position:static;color:var(--ink);text-shadow:none;padding:26px var(--g) 0;gap:8px}
+.seq-k{color:var(--mute);font-size:11px;letter-spacing:.2em;opacity:1}
+.seq-t{font-size:44px}
+.seq-a{color:var(--ink);border-bottom-color:var(--line)}
+.seq-bar{position:static;transform:none;display:flex;gap:10px;padding:24px var(--g) 0;color:var(--ink);text-shadow:none}
+.seq-bar li{justify-content:flex-start}
+.seq-bar li::after{width:14px}.seq-bar li.on::after{width:34px}
+}
+</style>
+<section class="seq" id="recorrido" aria-label="Chateau Reforma">
+<div class="seq-in">
+<div class="seq-f" id="seqf"></div>
+<div class="seq-sh"></div>
+<div class="seq-cap"><span class="seq-k" data-t="seq.k">Chateau Reforma · Del roof a la calle</span><h2 class="seq-t" id="seqt">Roof</h2><a class="seq-a" href="#chateau-reforma" data-t="seq.a">Ver proyecto</a></div>
+<ol class="seq-bar" id="seqb" aria-hidden="true"></ol>
+</div>
+</section>
+
+<style>
+.phd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-bottom:40px}
+.phd h2,.sec-h{font-size:clamp(40px,5vw,64px)}
+.phd p{margin:14px 0 0;color:var(--mute);max-width:46ch}
+.flt{display:grid;gap:10px;justify-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--line);background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.chip small{font-size:13px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.7}
+#fty{display:grid;grid-template-columns:repeat(3,150px);gap:8px;justify-items:stretch}
+#fty .chip{width:100%;justify-content:center;padding:0 10px;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 22px;align-items:start}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gmore{display:flex;justify-content:center;margin-top:44px}
+.gmore button{min-height:48px;padding:0 26px;border:1px solid var(--ink);background:transparent;font-size:15px;letter-spacing:.02em}
+.gmore button:hover{background:var(--ink);color:var(--bg)}
+.card{text-decoration:none;display:block}
+.card .ph{--mat:clamp(8px,.9vw,14px)}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
+.ph img{position:absolute;inset:var(--mat,0);width:calc(100% - 2 * var(--mat,0px));height:calc(100% - 2 * var(--mat,0px));object-fit:cover;object-position:var(--fp,50% 50%);transition:opacity .7s ease,transform 1.4s ease}
+.ph .alt{opacity:0}
+.card:hover .alt,.card:focus-visible .alt{opacity:1}
+.card:hover img{transform:scale(1.025)}
+.ph .tg{position:absolute;left:12px;bottom:12px;z-index:1;font-size:13px;padding:3px 8px;background:rgba(20,17,14,.55);color:#F3EFE8}
+.card{padding-bottom:0}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding-top:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.cap h3{font-size:24px;font-weight:400}
+.cap .d{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--ink);opacity:.78;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.cap .z{color:var(--mute);font-size:14px;grid-column:1/-1}
+.cap .m{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute)}
+@media(max-width:760px){.phd{grid-template-columns:1fr}.flt,.chips{justify-items:start;justify-content:flex-start}.flt{justify-items:stretch;justify-content:stretch;grid-template-columns:minmax(0,1fr)}#fty{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.cap{padding-top:10px;padding-bottom:10px}.cap h3{font-size:19px}.cap .z{font-size:12px}.cap .d{display:none}.ph .tg{display:none}}
+@media(min-width:761px) and (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="proyectos" aria-labelledby="pr-h">
+<div class="wrap">
+<div class="phd">
+<div><p class="idx"><span>01</span><i></i><span data-t="idx.pr">Obra</span></p><h2 id="pr-h" data-t="pr.title">Proyectos</h2></div>
+<div class="flt">
+<div class="chips" id="fst" role="group" aria-label="Estatus" hidden></div>
+<div class="chips" id="fty" role="group" aria-label="Tipología"></div>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="gmore" id="gmore" hidden><button type="button" id="gmb"></button></div>
+</div>
+</section>
+
+<style>
+.mapb{background:var(--stone)}
+.mapg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:start}
+.mapsvg{width:100%;height:auto;overflow:visible}
+.mapsvg .mx{fill:var(--bg);stroke:var(--line);stroke-width:.5}
+.pt{cursor:pointer}
+.pt circle.d{fill:var(--ink)}
+.pt circle.r{fill:none;stroke:var(--ink);stroke-width:.6;opacity:0;transition:opacity .3s}
+.pt.sel circle.r{opacity:1}
+.pt text{font:400 7px var(--sans);fill:var(--ink)}
+.po circle{fill:var(--mute)}
+.po text{font:400 5.2px var(--sans);fill:var(--mute)}
+.mleg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:var(--mute)}
+.city{padding:20px 0 0}
+.city h3{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:0!important}
+.city h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.city .ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.city button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:42px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:400 18px/1.2 var(--serif);color:var(--ink)}
+.city .nm{min-width:0}
+.city .sl{display:inline-flex;align-items:center;gap:8px;flex:none;font:400 12px/1 var(--sans);letter-spacing:.05em;color:var(--mute)}
+.city .sl .st{margin:0}
+.city .sl em{display:none;font-style:normal}
+.city button[aria-pressed=true] .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(max-width:760px){.city .ps{grid-template-columns:1fr}.city button{font-size:18px;min-height:44px}.city .sl em{display:inline}}
+.prev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:20px;padding:14px;background:var(--bg);text-decoration:none}
+.prev img{width:120px;height:80px;object-fit:cover}
+.prev b{display:block;font:400 26px/1.1 var(--serif)}
+.prev span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.mapg{grid-template-columns:1fr}}
+</style>
+<section class="band mapb" id="mapa" aria-labelledby="map-h">
+<div class="wrap">
+<div class="phd"><div><p class="idx"><span>02</span><i></i><span data-t="idx.map">Presencia</span></p><h2 id="map-h" data-t="map.title">Dónde construimos</h2><p data-t="map.intro">Obra en seis estados de la República.</p></div></div>
+<div class="mapg">
+<div>
+<svg class="mapsvg" viewBox="0 -8 306 204" role="group" aria-label="Mapa de México">
+<path class="mx" d="M12.6 4.7L15.3 4.5L17.9 4.2L20.5 4.0L23.2 3.8L25.8 3.6L28.4 3.4L31.1 3.2L33.7 2.9L34.8 2.8L34.2 4.4L38.1 6.4L42.4 7.9L46.8 9.4L51.2 10.8L55.6 12.3L59.9 13.8L64.3 15.3L68.7 16.7L71.9 16.7L75.2 16.7L78.4 16.7L81.7 16.7L84.9 16.7L88.2 16.7L91.4 16.7L94.7 16.7L94.7 15.6L94.7 14.5L94.7 13.3L94.7 12.2L96.7 12.2L98.7 12.2L100.8 12.2L102.8 12.3L104.8 12.3L106.8 12.3L108.9 12.3L110.9 12.3L111.9 13.2L112.7 14.6L113.7 15.5L114.9 16.0L116.8 17.6L119.5 20.2L121.7 21.9L123.4 22.8L124.5 23.5L125.8 25.5L127.2 28.7L127.2 30.1L127.7 31.5L128.8 33.2L129.8 34.3L131.5 35.2L132.4 36.1L133.6 36.8L134.8 37.1L136.6 37.9L138.8 39.3L140.3 40.0L141.9 39.6L142.5 38.7L143.7 37.8L143.8 36.9L144.2 35.6L145.1 33.6L146.2 32.5L147.5 32.3L148.3 31.9L149.4 31.3L150.4 31.7L152.0 32.0L154.2 32.2L155.4 32.1L156.4 32.3L157.6 32.6L158.3 33.7L160.7 35.4L161.8 36.9L163.3 38.2L164.2 39.3L164.4 40.3L165.2 41.8L166.6 43.9L167.2 45.0L167.6 46.7L168.3 47.6L169.3 48.3L170.3 49.5L171.3 51.3L172.5 52.7L174.0 53.6L174.8 54.5L175.0 56.0L174.9 57.1L175.4 58.3L175.3 59.4L176.7 61.2L177.4 62.4L177.9 64.3L178.5 65.5L179.4 66.0L180.7 66.2L181.7 66.6L182.3 67.2L183.2 67.6L184.2 67.8L185.2 68.2L186.2 68.9L188.0 69.4L190.5 69.6L192.5 70.2L193.9 71.1L194.8 70.9L196.6 70.4L196.4 72.5L195.8 74.1L194.0 77.7L193.2 79.9L191.8 86.1L191.3 90.2L191.2 92.1L190.9 96.9L191.0 100.6L190.4 102.2L190.0 103.8L190.1 104.9L190.7 107.2L190.9 108.9L192.5 111.9L193.5 113.0L194.6 113.8L194.8 115.6L194.2 117.3L194.0 115.4L194.4 114.3L192.5 112.4L191.0 109.7L192.0 114.0L192.7 114.9L193.3 115.7L194.6 119.0L196.1 122.0L196.8 123.8L200.6 128.1L202.9 131.3L203.7 134.3L204.2 135.3L204.5 136.6L206.0 138.0L206.4 138.9L207.2 139.5L207.9 141.0L209.2 141.9L207.8 141.5L208.8 142.5L210.6 143.1L209.7 142.3L211.2 142.8L214.6 143.0L216.2 144.3L218.2 144.8L219.2 146.5L220.5 148.3L221.9 148.3L223.8 148.0L226.7 146.9L227.7 146.4L229.6 145.7L232.6 145.6L233.6 145.8L235.8 145.3L236.9 144.8L237.4 143.9L239.5 143.4L242.0 143.1L243.0 143.0L244.2 142.8L245.0 143.6L244.5 144.4L245.7 145.3L247.6 145.5L249.1 144.6L250.6 143.8L250.6 142.8L249.9 142.2L250.1 141.2L249.0 141.7L251.9 139.6L252.6 139.0L253.5 138.5L255.5 136.5L256.0 132.7L257.7 130.9L257.9 129.7L257.9 127.8L257.9 126.2L257.9 124.4L258.1 122.9L259.1 119.9L260.7 118.8L263.4 117.5L272.7 115.9L273.9 115.5L275.4 114.6L276.5 114.3L278.5 114.3L279.6 113.8L280.7 114.0L282.8 114.5L285.5 115.3L287.6 115.5L288.4 114.9L287.2 114.7L288.0 114.2L289.6 114.1L290.8 115.4L291.6 117.7L292.0 118.5L291.6 120.0L291.2 121.2L290.7 122.1L289.4 123.7L287.9 124.9L286.1 127.7L285.6 129.0L285.7 130.0L286.0 131.0L285.3 131.7L283.6 133.6L284.0 134.5L285.3 134.3L285.9 135.0L285.3 135.8L284.2 136.2L283.9 137.4L284.9 136.8L284.5 139.5L284.0 142.0L283.2 143.4L282.9 145.5L282.6 146.4L282.1 147.3L281.1 145.6L280.2 144.8L280.6 142.7L280.4 141.6L279.6 142.3L279.0 143.6L278.2 144.8L277.3 145.2L275.9 145.5L275.3 147.1L273.9 149.3L273.3 150.4L272.5 150.9L271.1 150.0L270.0 151.0L268.1 151.8L264.8 151.8L260.7 151.8L256.6 151.8L253.2 151.8L253.2 153.8L253.2 155.5L253.2 157.5L251.4 157.5L249.4 157.4L250.2 158.0L251.1 158.9L252.1 160.2L253.4 161.3L254.8 162.1L255.8 162.9L256.5 164.3L257.1 165.3L258.0 165.6L258.5 166.5L258.2 167.4L258.1 168.4L258.2 169.3L255.9 169.3L253.3 169.3L251.0 169.3L249.1 169.3L246.3 169.3L245.6 170.7L244.3 173.0L243.2 175.0L242.2 176.8L243.2 179.3L242.6 180.0L242.5 181.0L242.3 182.4L242.2 183.7L241.8 184.6L239.1 181.6L236.5 178.6L235.5 177.6L234.5 176.9L233.2 175.5L229.7 172.5L228.0 171.1L226.3 169.5L224.8 168.5L223.3 168.0L222.1 167.2L222.8 168.3L223.7 168.5L225.3 169.4L221.2 168.1L219.4 168.0L220.1 166.8L218.6 167.1L217.6 165.8L216.1 166.9L217.7 167.5L216.8 167.9L215.1 168.2L212.0 170.2L209.2 171.1L205.2 173.1L203.4 173.2L202.4 173.5L199.7 172.7L196.2 170.9L191.0 170.3L187.4 167.9L183.9 166.9L181.7 164.7L180.3 164.6L179.5 164.2L176.3 163.4L173.1 162.8L170.1 160.8L168.0 160.2L166.3 159.4L162.5 158.0L161.1 157.2L159.7 156.1L157.5 154.9L156.6 153.8L155.5 153.5L154.1 151.6L153.3 150.8L151.9 150.3L149.9 150.4L146.9 149.6L145.4 149.4L142.5 148.1L138.6 146.7L137.3 145.2L136.3 143.7L134.3 141.7L133.0 140.9L130.9 139.9L129.7 139.1L127.9 138.5L124.8 136.9L123.9 135.6L123.3 134.4L121.6 132.9L119.8 130.2L119.4 129.2L119.0 127.7L118.6 126.8L118.4 125.6L119.3 125.0L120.8 124.9L121.9 124.2L121.2 122.5L119.7 122.2L120.7 120.7L121.5 119.7L122.1 118.8L122.2 117.5L122.1 116.2L122.3 115.1L120.3 113.8L119.4 111.8L118.3 110.1L118.3 106.7L117.0 103.7L115.6 102.2L112.9 99.4L111.4 98.0L109.8 95.5L108.4 93.9L106.4 91.2L105.1 89.8L98.8 85.3L101.0 86.4L101.1 85.1L99.6 85.0L98.3 84.6L97.1 83.8L96.6 83.1L96.5 82.2L94.7 80.3L94.1 79.2L94.9 79.7L95.9 79.8L93.2 78.1L92.4 77.4L90.2 76.2L89.4 74.6L88.4 74.9L87.2 75.2L87.7 74.1L88.5 73.0L87.4 73.6L85.6 74.1L84.6 73.7L83.9 72.7L83.5 69.7L84.2 68.6L85.0 67.6L86.0 67.4L85.5 66.5L85.2 65.5L83.0 62.9L81.2 63.0L79.8 62.3L79.3 61.2L79.0 60.2L78.8 59.2L75.7 58.4L74.8 57.7L73.9 56.8L73.1 55.5L72.8 54.6L72.6 53.5L72.9 52.0L71.2 50.8L69.8 51.1L67.9 50.3L66.4 48.8L64.7 46.2L62.8 45.3L62.2 44.4L61.4 43.5L60.7 42.5L59.4 41.0L58.4 39.8L58.1 38.8L57.8 37.3L57.1 36.8L56.2 35.8L56.0 34.6L54.6 32.8L53.8 31.3L53.0 30.2L52.9 28.7L52.3 27.0L51.1 24.9L50.1 23.5L49.6 22.1L49.8 20.6L49.7 19.7L50.2 18.2L48.9 17.6L46.2 17.1L44.9 16.5L44.8 15.3L43.6 14.4L41.9 13.7L41.4 14.8L40.1 14.9L39.0 14.5L36.4 12.7L35.0 12.2L32.8 11.0L33.7 12.0L34.2 13.5L33.6 14.6L33.3 18.4L34.4 20.4L35.0 22.4L35.1 23.8L35.6 24.9L35.5 27.6L36.3 29.8L37.7 31.0L39.8 32.7L40.9 33.9L43.0 35.6L43.7 36.3L45.6 39.0L46.0 40.7L47.1 40.5L47.5 41.6L48.7 42.0L49.8 44.9L51.0 45.4L51.9 46.5L52.5 47.9L52.4 49.1L52.9 50.0L52.9 51.0L54.7 53.4L56.8 54.8L57.2 56.5L58.1 58.1L58.9 58.5L59.8 59.2L59.7 60.3L60.9 61.6L61.1 63.2L62.1 64.3L61.9 63.1L61.5 61.3L63.8 62.9L64.0 64.2L64.7 64.9L64.7 65.9L65.3 67.4L66.0 68.7L66.0 70.7L66.3 72.1L67.7 74.3L68.7 74.7L68.9 75.8L70.0 78.6L71.3 80.1L71.9 81.3L71.5 83.3L72.2 86.6L73.2 87.9L74.4 88.2L74.9 89.0L75.5 88.0L75.3 86.9L78.0 88.3L79.2 89.7L80.0 90.6L80.9 92.0L81.2 93.4L82.7 94.0L83.6 95.2L83.2 97.9L81.6 99.2L80.8 100.2L79.9 100.8L79.0 101.1L77.4 99.9L76.6 96.6L76.0 95.9L75.6 94.8L74.9 93.9L72.4 92.6L71.2 91.2L70.0 90.3L68.7 88.9L65.2 86.7L63.7 85.6L62.8 84.4L61.7 84.6L61.4 83.7L59.2 81.6L58.7 80.7L58.6 79.6L59.1 76.8L59.3 75.1L59.0 74.2L58.7 72.3L58.2 70.9L56.4 67.9L55.0 67.3L53.8 66.8L50.4 64.2L49.5 62.8L49.2 60.5L48.7 61.4L48.1 62.1L46.7 62.0L45.1 62.8L44.2 62.1L43.7 61.3L42.9 60.3L41.5 60.1L40.4 58.9L39.6 58.6L38.4 58.4L37.3 57.8L36.8 56.2L34.8 54.6L33.5 53.4L32.3 52.6L31.9 51.6L33.8 51.7L36.2 52.2L37.3 52.0L38.7 51.3L38.6 52.3L40.2 53.3L39.8 51.7L40.0 50.8L39.0 50.7L39.7 49.9L40.6 47.8L41.0 45.7L40.1 44.0L38.6 42.7L35.3 39.1L33.4 37.2L32.3 36.2L30.7 35.7L29.4 34.7L27.0 33.2L26.0 32.4L25.3 30.6L24.9 29.2L24.7 27.0L23.1 25.9L22.8 24.4L22.7 22.9L22.4 22.0L20.3 20.3L20.2 18.7L18.8 16.4L17.4 15.0L16.9 13.0L17.3 11.5L15.2 10.0L14.6 8.0L13.5 7.0L12.6 4.7ZM49.2 39.5L48.2 39.0L46.1 36.9L45.3 35.9L45.2 34.3L46.8 35.1L47.2 36.6L48.8 37.0L49.0 38.7ZM59.3 84.5L58.3 83.5L57.9 82.4L57.8 80.5L58.4 77.1L58.0 81.1L58.3 82.0L58.7 83.5L59.3 84.5Z"/>
+<g id="pts"></g>
+</svg>
+<div class="mleg"><span><i class="st st-dis"></i><span data-t="st.dis">Proyecto ejecutivo</span></span><span><i class="st st-obra"></i><span data-t="st.obra">En obra</span></span><span><i class="st st-ter"></i><span data-t="st.ter">Entregado</span></span></div>
+</div>
+<div id="clist"></div>
+</div>
+</div>
+</section>
+
+<style>
+.prg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:start}
+.steps{list-style:none;margin:32px 0 0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding:20px 0}
+.steps h3{font-size:28px;font-weight:400}
+.steps p{margin:0;color:var(--mute)}
+.pfig{margin:0}
+.pfig img{width:100%;background:#fff;border:1px solid var(--line)}
+.pfig figcaption{padding-top:12px;font-size:14px;color:var(--mute)}
+.pfig a{color:var(--ink)}
+@media(max-width:900px){.prg{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:6px}}
+</style>
+
+
+<style>
+.est{background:var(--stone)}
+.estg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;align-items:end}
+.est .lead{font:300 clamp(36px,4.6vw,60px)/1.06 var(--serif);margin:16px 0 24px;color:var(--ink)}
+.est p{max-width:56ch;color:var(--mute);margin:0 0 12px}
+.figs{display:grid;gap:0}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:14px 0}
+.figs dt{font-size:15px;color:var(--mute)}
+.figs dd{margin:0;font:300 64px/1 var(--serif)}
+@media(max-width:860px){.estg{grid-template-columns:1fr}}
+</style>
+<section class="band est" id="estudio" aria-labelledby="est-h">
+<div class="wrap estg">
+<div>
+<div class="idx"><span>03</span><i></i><h2 id="est-h" data-t="idx.est">Estudio</h2></div>
+<p class="lead" data-t="est.lead">Arquitectura a la medida, del primer trazo a la entrega.</p>
+<p data-t="est.p1">Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.</p>
+</div>
+<dl class="figs">
+<div><dt data-t="fig.estados">Estados</dt><dd>6</dd></div>
+<div><dt data-t="fig.proy">Proyectos entregados</dt><dd>50+</dd></div>
+<div><dt data-t="fig.m2">m² diseñados</dt><dd>+65,000</dd></div>
+</dl>
+</div>
+</section>
+
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:64px}
+.cl{list-style:none;padding:0;margin:28px 0 0}
+.cl li{border-top:1px solid var(--line);padding:14px 0}
+.cl span{display:block;font-size:13px;color:var(--mute);letter-spacing:.06em}
+.cl b{font:400 24px/1.3 var(--serif)}
+.cl a{text-decoration:none}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fl{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.fl.w{grid-column:1/-1}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:0;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#fmsg{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.cg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contacto" aria-labelledby="con-h">
+<div class="wrap cg">
+<div>
+<p class="idx"><span>04</span><i></i><span data-t="idx.con">Contacto</span></p><h2 class="sec-h" id="con-h" data-t="con.title">Hablemos de su proyecto</h2>
+<ul class="cl">
+<li><span data-t="con.mail">Correo</span><b><a href="mailto:direccion@h-arquitectura.com">direccion@h-arquitectura.com</a></b></li>
+<li><span data-t="con.tel">Teléfono</span><b><a href="tel:+525530437867">+52 55 3043 78 67</a></b></li>
+<li><span data-t="con.call">Llamada de 20 min</span><b><a href="https://calendar.app.google/Ef1EpSfH5Xx6uj349" target="_blank" rel="noopener" data-t="con.callv">Agendar en línea</a></b></li>
+<li><span data-t="con.ofi">Oficina</span><b>Navío 19, Lomas del Chamizal, CDMX</b></li>
+<li><span>Instagram</span><b><a href="https://www.instagram.com/h.arquitectura__/">@h.arquitectura__</a></b></li>
+</ul>
+</div>
+<form id="form" novalidate>
+<label class="fl"><span data-t="f.nombre">Nombre</span><input id="fn" name="nombre" autocomplete="name" required></label>
+<label class="fl"><span data-t="f.correo">Correo</span><input id="fe" name="correo" type="email" autocomplete="email" required></label>
+<label class="fl"><span data-t="f.tel">Teléfono</span><input id="fp" name="telefono" type="tel" autocomplete="tel"></label>
+<label class="fl"><span data-t="f.tipo">Tipo de proyecto</span><select id="fk" name="tipo"><option value="nueva" data-t="f.o1">Obra nueva</option><option value="interior" data-t="f.o2">Remodelación e interiores</option><option value="desarrollo" data-t="f.o3">Desarrollo inmobiliario</option><option value="otro" data-t="f.o4">Otro</option></select></label>
+<label class="fl w"><span data-t="f.msg">Cuéntenos de su proyecto</span><textarea id="fm" name="mensaje"></textarea></label>
+<button class="btn" type="submit" data-t="f.send">Enviar mensaje</button>
+<p id="fmsg" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+<style>
+.ft{border-top:1px solid var(--line);padding:48px var(--g) 40px}
+.ft .wrap{text-align:center}
+.ftg{display:grid;grid-template-columns:1fr;justify-items:center;gap:28px}
+.ft svg{height:76px;width:auto;color:var(--taupe)}
+.fnav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.fnav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ft p{margin:20px auto 0;font-size:12px;color:var(--mute);max-width:60ch}
+.ft .fnav{justify-content:center;gap:4px 36px}
+.ft .fnav a{font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--txt)}
+.ft .lang{margin:0;justify-content:center}
+.ft .mus{margin:28px auto 0;max-width:60ch}
+@media(max-width:760px){.ft .fnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:100%;max-width:360px}.ft .fnav a{grid-column:span 2;justify-content:center}.ft .fnav a:nth-child(4){grid-column:2/span 2}form .btn{justify-self:stretch;justify-content:center}}
+</style>
+<footer class="ft">
+<div class="wrap">
+<div class="ftg">
+<svg viewBox="0 0 492.54 615.14" role="img" aria-label="H-Arquitectura"><path fill="currentColor" fill-rule="evenodd" d="M187.53 539.51L210.91 515.82L210.91 279.86L234.41 278.43L234.41 237.34L210.92 235.88L210.91 23.78L187.65 0.14L142.04 0.01L140.91 0.71L163.87 24.15L163.87 515.52L140.87 538.8ZM351.18 539.51L328.41 515.89L328.41 23.65L351.41 0.31L305.39 0L281.4 23.38L281.4 235.88L257.91 237.34L257.91 278.74L281.41 279.86L281.41 515.71L304.82 539.51ZM46.89 469.18L70.43 445.88L70.93 279.26L139.62 279.26L140.41 237.34L139.5 236.51L70.41 235.95L70.41 70.99L46.83 47.01L0.89 47.01L23.41 71.53L23.1 446.14L0.39 468.88ZM491.18 469.49L491.91 468.86L468.91 445.88L468.91 70.63L491.66 47.01L445.31 47.01L421.66 70.64L421.65 235.88L352.45 236.5L351.66 278.74L421.66 279.93L421.78 445.76L445.56 469.52ZM113.04 613.69C115.38 612.52 115.91 611.72 115 610.72C114.45 610.12 113.6 610.14 113.04 610.76C112.52 611.33 111.19 611.76 109.91 611.76C108.84 611.76 106.47 610.6 106.27 609.97C106.09 609.41 106.32 609.01 106.81 609.01C107.6 609.01 109.72 607.69 111.11 606.32C113.77 603.71 114.91 600.17 114.4 596.1C113.86 591.75 110.9 588.22 106.54 586.73C104.09 585.9 100.22 585.9 98.04 586.73C92.86 588.7 89.91 592.7 89.91 597.75C89.91 603.69 93.93 608.47 99.87 609.59C101.46 609.9 101.77 610.06 103.13 611.32C106.26 614.21 110.13 615.14 113.04 613.69ZM3.12 609.16C3.32 608.95 3.91 607.79 4.43 606.58C5.05 605.12 5.56 604.28 5.95 604.08C6.71 603.67 16.86 603.63 17.73 604.03C18.14 604.22 18.61 604.96 19.26 606.47C20.57 609.52 20.65 609.6 22.19 609.57C24.03 609.52 24.14 609.3 23.23 607.45C22.28 605.53 21.22 603.24 19.88 600.2C18.33 596.66 17.93 595.78 17.04 593.88C16.59 592.92 15.69 590.93 15.04 589.45C14.39 587.98 13.71 586.65 13.53 586.5C13.35 586.36 12.56 586.27 11.77 586.31L10.35 586.38L9.69 587.66C9.33 588.36 8.84 589.38 8.61 589.91C8.23 590.76 6.82 593.89 5.8 596.14C5.61 596.55 5 597.88 4.43 599.09C3.87 600.3 3.41 601.33 3.41 601.39C3.41 601.45 2.81 602.76 2.07 604.32C0.2 608.26 0 608.89 0.39 609.36C0.78 609.83 2.57 609.7 3.12 609.16ZM50.27 609.52C50.91 609.27 50.91 609.27 50.91 606.17C50.91 603.94 51 603 51.23 602.8C51.6 602.5 57.28 602.37 57.98 602.64C58.22 602.74 59.43 604.26 60.67 606.03C61.91 607.8 63.03 609.3 63.15 609.38C63.48 609.59 65.43 609.74 65.82 609.59C66.63 609.28 66.27 608.64 62.29 603.28C61.49 602.2 61.49 601.56 62.28 601.26C63.29 600.88 65.01 599.14 65.66 597.84C66.17 596.82 66.27 596.28 66.26 594.36C66.25 592.5 66.15 591.88 65.68 590.98C64.53 588.75 62.98 587.6 59.92 586.73C58.57 586.34 57.42 586.26 53.37 586.26C50.66 586.26 48.27 586.33 48.06 586.41C47.7 586.55 47.66 587.79 47.66 597.92L47.66 609.28L48.22 609.5C48.98 609.8 49.5 609.81 50.27 609.52ZM153.01 609.25C156.23 608.25 158.67 605.4 159.05 602.16C159.15 601.32 159.22 597.5 159.21 593.66C159.19 588.22 159.11 586.63 158.86 586.47C158.68 586.35 158.03 586.28 157.41 586.32L156.28 586.38L156.14 594.01C156.06 598.31 155.89 601.97 155.74 602.4C154.68 605.46 152.79 606.81 149.53 606.85C146.35 606.89 144.34 605.45 143.31 602.42C142.98 601.45 142.91 599.98 142.91 594.03C142.91 588.1 142.85 586.77 142.55 586.53C142.36 586.36 141.67 586.26 140.99 586.31L139.78 586.38L139.79 594.76L139.8 603.14L140.64 604.82C141.85 607.28 143.86 608.88 146.54 609.53C148.11 609.91 151.32 609.77 153.01 609.25ZM189.02 609.37C189.36 609.02 189.41 607.64 189.41 597.92C189.41 589.65 189.33 586.78 189.11 586.56C188.72 586.17 186.85 586.17 186.46 586.56C186.24 586.78 186.16 589.68 186.16 598.05C186.16 608.44 186.19 609.25 186.6 609.49C187.26 609.88 188.58 609.81 189.02 609.37ZM223.94 609.35C224.19 609.05 224.26 606.84 224.27 599.4C224.28 592 224.36 589.75 224.61 589.45C224.88 589.13 225.42 589.08 228.03 589.2C231.61 589.35 232.41 589.09 232.41 587.77C232.41 586.24 232.53 586.26 222.51 586.26L213.4 586.26L213.17 586.86C212.93 587.49 213.07 588.42 213.47 588.94C213.64 589.16 214.65 589.23 217.05 589.19C219.28 589.15 220.48 589.23 220.67 589.42C220.88 589.63 220.95 592.44 220.95 599.36C220.94 608.6 220.96 609.02 221.42 609.34C222.1 609.82 223.55 609.82 223.94 609.35ZM272.7 609.2C272.98 608.76 272.96 607.81 272.65 607.24C272.41 606.78 272.06 606.76 266.04 606.76C260.01 606.76 259.66 606.74 259.42 606.28C259.14 605.76 259.06 600.32 259.31 599.66C259.44 599.31 260.16 599.26 264.79 599.26C267.72 599.26 270.3 599.19 270.51 599.11C270.99 598.92 271.07 597.02 270.61 596.56C270.4 596.35 268.77 596.26 264.86 596.26C261.86 596.26 259.4 596.23 259.39 596.2C259.38 596.16 259.32 594.78 259.26 593.13C259.17 590.83 259.23 590.01 259.49 589.65C259.81 589.21 260.21 589.19 265.61 589.24C269.42 589.27 271.56 589.2 271.9 589.02C272.48 588.7 272.62 587.07 272.11 586.56C271.68 586.13 256.64 586.13 256.21 586.56C255.75 587.02 255.78 608.85 256.24 609.3C256.7 609.77 272.41 609.67 272.7 609.2ZM312.36 609.26C314.6 608.56 317.16 606.96 317.16 606.27C317.16 605.81 315.85 604.51 315.39 604.51C315.12 604.51 314.45 604.84 313.89 605.25C312.44 606.3 310.59 606.84 308.54 606.83C302.72 606.77 298.57 601.5 299.91 595.85C300.59 592.98 302.16 591.07 304.9 589.79C306.07 589.24 306.63 589.14 308.54 589.14C311.07 589.14 312.54 589.57 314.05 590.77C314.56 591.18 315.08 591.51 315.2 591.51C315.32 591.51 315.84 591.12 316.35 590.65C317.46 589.62 317.37 589.31 315.58 588.09C309.97 584.28 301.53 586.04 297.98 591.76C296.74 593.76 296.32 595.37 296.35 598C296.4 601.66 297.43 604.11 299.93 606.51C302.94 609.39 308.22 610.56 312.36 609.26ZM349.36 609.31C349.78 608.89 349.82 608.16 349.85 599.27C349.88 593.32 349.99 589.58 350.14 589.43C350.28 589.29 351.94 589.17 353.84 589.15C355.73 589.13 357.43 589.03 357.6 588.92C358 588.68 358.01 586.96 357.61 586.56C357.39 586.34 354.96 586.26 348.25 586.26L339.19 586.26L338.8 586.82C338.28 587.56 338.31 588.16 338.9 588.75C339.35 589.2 339.69 589.24 342.58 589.18C345.38 589.12 345.82 589.17 346.22 589.57C346.65 590 346.67 590.65 346.65 599.57C346.63 608.41 346.66 609.14 347.07 609.44C347.7 609.9 348.84 609.83 349.36 609.31ZM395.54 608.82C397.75 607.69 399.14 606.09 400.03 603.64C400.43 602.56 400.51 601.33 400.6 594.69C400.68 588.87 400.63 586.91 400.4 586.63C400.03 586.17 398.08 586.13 397.71 586.57C397.55 586.77 397.42 589.77 397.36 594.51C397.26 602.91 397.24 603.05 395.63 604.88C394.43 606.24 392.94 606.84 390.77 606.83C387.61 606.81 385.52 605.4 384.6 602.68C384.44 602.22 384.26 598.63 384.18 594.14L384.04 586.38L382.54 586.38L381.04 586.38L380.97 593.76C380.9 601.82 381.01 602.88 382.2 605.25C383.14 607.13 384.66 608.42 386.88 609.2C388.32 609.71 388.89 609.77 391.28 609.68C393.75 609.59 394.19 609.5 395.54 608.82ZM430.02 609.52C430.66 609.27 430.66 609.26 430.66 606.37C430.66 604.78 430.78 603.26 430.92 602.99C431.15 602.55 431.47 602.51 434.52 602.51L437.87 602.51L438.45 603.24C438.77 603.64 439.71 604.95 440.54 606.14C442.97 609.66 442.88 609.58 444.43 609.61C446.41 609.65 446.33 609.22 443.66 605.51C442.43 603.79 441.42 602.19 441.41 601.96C441.41 601.72 441.78 601.36 442.24 601.14C444.62 600.01 446.36 596.7 446.1 593.81C445.8 590.5 443.83 588 440.7 586.97C439.24 586.49 438.36 586.41 433.44 586.32C430.36 586.27 427.75 586.32 427.63 586.44C427.52 586.55 427.41 591.71 427.4 597.89C427.39 608.26 427.42 609.15 427.82 609.44C428.34 609.82 429.14 609.85 430.02 609.52ZM470.86 609.6C471.45 609.44 472.07 608.44 473.07 606.05C474.07 603.64 473.72 603.76 480.01 603.76C483.9 603.77 485.71 603.86 486.13 604.08C486.53 604.28 487.04 605.1 487.65 606.48C488.89 609.31 489.33 609.78 490.63 609.65C492.52 609.46 492.54 609.35 491.06 606.22C489.86 603.65 488.92 601.61 487.98 599.51C487.13 597.62 486.28 595.76 485.13 593.31C484.6 592.17 484.16 591.18 484.16 591.12C484.16 591.05 483.64 589.94 483.01 588.63L481.87 586.26L480.43 586.26C479.37 586.26 478.88 586.38 478.6 586.7C478.25 587.09 475.74 592.44 473.53 597.51C473.08 598.54 471.79 601.41 470.66 603.88C469.53 606.36 468.59 608.61 468.57 608.88C468.54 609.34 468.68 609.42 470.16 609.73C470.23 609.74 470.54 609.68 470.86 609.6ZM100.66 606.73C97.95 606.34 95.18 604.2 93.97 601.57C93.42 600.36 93.32 599.81 93.33 597.87C93.34 595.73 93.4 595.48 94.28 593.81C96.43 589.72 101.08 588 105.59 589.62C107.88 590.45 110.11 592.71 110.81 594.91C111.85 598.19 111.04 601.91 108.81 604.14C108.11 604.83 106.97 605.67 106.28 605.99C104.9 606.65 102.38 606.98 100.66 606.73ZM7.47 601.09C7.02 600.91 7.08 600.5 7.81 598.85C8.17 598.05 8.67 596.93 8.91 596.38C9.15 595.84 9.66 594.72 10.04 593.9C10.41 593.09 10.86 592.02 11.03 591.53C11.67 589.68 12.16 590.24 14.42 595.38C15.58 598.02 15.99 598.95 16.34 599.7C17.04 601.21 16.91 601.26 12.11 601.24C9.73 601.23 7.64 601.16 7.47 601.09ZM475.67 600.9C475.43 600.61 475.58 600.08 476.41 598.21C476.99 596.93 477.63 595.49 477.84 595.01C478.05 594.53 478.43 593.68 478.68 593.14C478.93 592.59 479.25 591.82 479.4 591.43C479.59 590.91 479.8 590.75 480.2 590.81C480.84 590.9 480.73 590.7 482.81 595.51C483.73 597.64 484.65 599.64 484.85 599.95C485.15 600.4 485.16 600.59 484.91 600.89C484.46 601.43 476.12 601.44 475.67 600.9ZM51.17 599.27C50.85 598.68 50.83 590.03 51.14 589.53C51.45 589.04 57.77 589.14 59.58 589.66C61.61 590.25 63.16 592.31 63.16 594.44C63.16 595.88 62 597.94 60.8 598.63C59.56 599.34 58.68 599.48 54.6 599.63C51.66 599.74 51.4 599.71 51.17 599.27ZM431.06 599.28C430.49 598.66 430.47 590.14 431.03 589.52C431.34 589.17 431.9 589.12 434.72 589.19C438.84 589.29 440.21 589.65 441.51 590.98C442.4 591.9 442.48 592.1 442.6 593.74C442.77 596.05 442.26 597.45 440.94 598.36C439.55 599.33 438.66 599.51 434.87 599.62C431.85 599.71 431.41 599.67 431.06 599.28Z"/></svg>
+<nav class="fnav" aria-label="Secciones"><a href="#proyectos" data-t="nav.proyectos">Proyectos</a><a href="#mapa" data-t="nav.mapa">Mapa</a><a href="#estudio" data-t="nav.estudio">Estudio</a><a href="#contacto" data-t="nav.contacto">Contacto</a><a href="https://www.instagram.com/h.arquitectura__/">Instagram</a></nav>
+<div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div>
+<p class="mus"><span data-t="mus.credit">Música: Erik Satie, Gymnopédie n.º 1, por Robin Alciatore (Musopen), dominio público. Claude Debussy, Clair de lune, por Laurens Goedhart, vía Wikimedia Commons, licencia</span> <a href="https://creativecommons.org/licenses/by/3.0/deed.es" target="_blank" rel="noopener license">CC BY 3.0</a>. <span data-t="mus.credit2">Erik Satie, Gnossienne n.º 1, por La Pianista, vía Wikimedia Commons, licencia</span> <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener license">CC BY-SA 3.0</a>.</p>
+<p><span data-t="ft.legal">Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.</span> © 2026 H-Arquitectura</p>
+</div>
+</footer>
+
+<style>
+.ficha{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.fbar{position:sticky;top:0;z-index:3;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--g);background:var(--bg);border-bottom:1px solid var(--line)}
+.fbar .bk{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;font-size:15px;padding:0}
+.fbar .bk svg,.ib svg{width:18px;height:18px}
+.fbar .nm{font:400 22px/1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:1px solid var(--line)}
+.fbar .pn{display:flex;gap:6px}
+.galw{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0;height:clamp(300px,72vh,820px);background:var(--stone);display:flex;align-items:center;justify-content:center}
+.gal img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
+.gal figure.pap{background:#F3EFE8}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;display:grid;place-items:center;background:rgba(243,239,232,.88);color:#1E1B18;border:0}
+.gnav svg{width:20px;height:20px}
+.gnav.l{left:var(--g)}.gnav.r{right:var(--g)}
+.gcap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:14px var(--g) 0;font-size:15px}
+.gcap .n{font-variant-numeric:tabular-nums;color:var(--mute)}
+.gcap .tg{color:var(--mute);font-size:13px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px var(--g) 4px;scrollbar-width:thin}
+.thumbs button{flex:none;padding:0;border:1px solid transparent;background:var(--stone);opacity:.6;transition:opacity .25s}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--ink)}
+.thumbs img{height:56px;width:auto}
+.fb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px;padding-block:clamp(40px,6vw,80px);padding-inline:var(--g);max-width:calc(1240px + 2*var(--g));margin-inline:auto}
+.fb h2{font-size:clamp(46px,6.4vw,88px);margin-top:10px}
+#f-title:focus{outline:none}
+.fb .ln{font:400 clamp(22px,2.2vw,28px)/1.35 var(--serif);margin:22px 0 32px;max-width:34ch}
+.fb h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.dist{list-style:none;margin:0;padding:0}
+.dist li{border-top:1px solid var(--line);padding:13px 0;font:300 15px/1.55 var(--sans);letter-spacing:.01em;color:var(--txt)}
+.fdl{margin:0}
+.fdl div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:16px;border-top:1px solid var(--line);padding:13px 0}
+.fdl dt{color:var(--mute);font-size:14px}
+.fdl dd{margin:0;font-size:15px;line-height:1.5}
+.fdl .big dd{font:300 40px/1 var(--serif)}
+.soon{margin-top:18px;font-size:14px;color:var(--mute)}
+.fs{padding-inline:var(--g);padding-bottom:clamp(40px,6vw,80px);max-width:calc(1240px + 2*var(--g));margin-inline:auto}
+.fs>h3{font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-bottom:18px}
+.cmpc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cmp{position:relative;width:min(100%,calc(78vh * var(--r)));aspect-ratio:var(--r);margin-inline:auto;overflow:hidden;background:var(--stone);--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .nt{clip-path:inset(0 0 0 var(--x))}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#F3EFE8;pointer-events:none}
+.cmp .hd::after{content:'';position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid #F3EFE8;background:rgba(20,17,14,.35)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;min-height:0}
+.cmp .lt{position:absolute;bottom:12px;z-index:1;font-size:13px;padding:3px 8px;background:rgba(20,17,14,.55);color:#F3EFE8;pointer-events:none}
+.plg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.plg.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.plg,.plg.n3{grid-template-columns:1fr;gap:22px}}
+.plg button{display:grid;gap:10px;padding:0;background:none;border:0;text-align:left}
+.plg img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#F3EFE8;border:1px solid var(--line);transition:border-color .4s}
+.plg button:hover img{border-color:var(--mute)}
+.plg span{font:300 14px/1.4 var(--sans);color:var(--mute);letter-spacing:.02em}
+.mat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mat figure{margin:0}
+.mat img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.mat figcaption{font-size:14px;padding-top:8px}
+.nx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;text-decoration:none;background:var(--stone);margin-top:8px}
+.nx img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.nx div{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.nx b{font:300 clamp(36px,4vw,56px)/1 var(--serif)}
+@media(max-width:860px){.gal figure{height:min(58vh,520px)}.fb{grid-template-columns:1fr;gap:40px}.mat{grid-template-columns:repeat(3,minmax(0,1fr))}.nx{grid-template-columns:1fr}.gnav{display:none}.fbar .nm{display:none}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(18,16,13,.97);color:#F3EFE8;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lbt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g)}
+.lbt .ib{border-color:rgba(243,239,232,.3);color:#F3EFE8}
+.lbt .tl{font-size:15px}
+.lbt .ac{display:flex;gap:8px}
+.lbv{overflow:auto;display:grid;place-items:center;padding:0 var(--g)}
+.lbv img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;background:#fff}
+.lbv img.ph2{background:none}
+.lb.z .lbv{place-items:start}
+.lb.z .lbv img{max-width:none;max-height:none;cursor:zoom-out}
+.lbb{display:flex;justify-content:center;gap:10px;padding:12px}
+.lbb .ib{border-color:rgba(243,239,232,.3);color:#F3EFE8}
+</style>
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-title" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SZ={"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-aerea":[2336,1752],"ap-patio":[2336,1752],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-nave":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"saw-f":[2800,747],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador4":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='20261220195335';
+const I={
+ l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ z:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8 11h6M11 8v6"/></svg>',
+ pa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3" height="14"/><rect x="14" y="5" width="3" height="14"/></svg>',
+ pl:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+};
+const T={
+es:{'g.mas':'Ver todos los proyectos','nav.proyectos':'Proyectos','nav.mapa':'Mapa','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar llamada','con.call':'Llamada de 20 min','con.callv':'Agendar en línea','hero.tag':'Bespoke Architecture','hero.ver':'Ver proyecto','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · Del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial. Cada una, a la medida de su lugar y de quien la habita.','f.all':'Todos','f.allt':'Todas','st.dis':'Proyecto ejecutivo','st.obra':'En obra','st.ter':'Entregado','map.title':'Dónde construimos','map.intro':'Obra en seis estados de la República.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'New HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, junto a una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos entregados','con.title':'Hablemos de su proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Cuéntenos de su proyecto','f.send':'Enviar mensaje','f.err':'Indique su nombre y un correo válido.','f.ok':'Su correo se abrió con el mensaje listo. Solo falta enviarlo.','ft.legal':'Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Ubicación','fx.tipo':'Programa','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha técnica','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos en esta categoría.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música','idx.pr':'Obra','idx.map':'Presencia','idx.est':'Estudio','idx.con':'Contacto','mus.credit':'Música: Erik Satie, Gymnopédie n.º 1, por Robin Alciatore (Musopen), dominio público. Claude Debussy, Clair de lune, por Laurens Goedhart, vía Wikimedia Commons, licencia','mus.credit2':'Erik Satie, Gnossienne n.º 1, por La Pianista, vía Wikimedia Commons, licencia','snd.on':'Pausar música','snd.off':'Escuchar música','fig.m2':'m² diseñados'},
+en:{'g.mas':'View all projects','nav.proyectos':'Projects','nav.mapa':'Map','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a call','con.call':'20-minute call','con.callv':'Book online','hero.tag':'Bespoke Architecture','hero.ver':'View project','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · From the roof to the street','seq.a':'View project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work. Each one made to measure for its site and for those who live it.','f.all':'All','f.allt':'All types','st.dis':'Construction documents','st.obra':'Under construction','st.ter':'Delivered','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'View project','proc.title':'How we work','proc.fig':'New HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'An architecture, development and construction studio in Mexico City. Every project begins with its site, its program and its client, and we see it through to handover.','est.p2':'A core team leads design, procurement and construction, alongside a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Delivered projects','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Tell us about your project','f.send':'Send message','f.err':'Please add your name and a valid email.','f.ok':'Your email opened with the message ready. Just press send.','ft.legal':'Illustrative images. Each project may vary in execution.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Location','fx.tipo':'Program','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Project data','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects in this category.','pause':'Pause','play':'Play','slide':'Image','snd':'Music','idx.pr':'Work','idx.map':'Presence','idx.est':'Studio','idx.con':'Contact','mus.credit':'Music: Erik Satie, Gymnopédie No. 1, performed by Robin Alciatore (Musopen), public domain. Claude Debussy, Clair de lune, performed by Laurens Goedhart, via Wikimedia Commons, licensed','mus.credit2':'Erik Satie, Gnossienne No. 1, performed by La Pianista, via Wikimedia Commons, licensed','snd.on':'Pause music','snd.off':'Play music','fig.m2':'m² designed'}
+};
+const STEPS=[
+ [{es:'Imagen',en:'Image'},{es:'Maqueta 3D y renders desde el primer día, para decidir viendo.',en:'A 3D model and renders from day one, so every decision is made by seeing.'}],
+ [{es:'Proyecto ejecutivo',en:'Construction set'},{es:'Un juego de planos por contratista: cada oficio recibe completo lo suyo.',en:'One drawing set per trade: each contractor receives their full scope.'}],
+ [{es:'Concurso',en:'Bidding'},{es:'El mismo paquete a varios proveedores; compramos directo y a tiempo.',en:'The same package to several bidders; we buy direct and on time.'}],
+ [{es:'Obra',en:'Construction'},{es:'Residente propio, medición cada jueves y pago cada viernes por lo ejecutado.',en:'Our own site resident, measured every Thursday and paid every Friday for work done.'}],
+ [{es:'Entrega',en:'Handover'},{es:'Planos finales, garantías y fianzas en un solo paquete.',en:'As-built drawings, warranties and bonds in one package.'}]
+];
+const ST={dis:{es:'Proyecto ejecutivo',en:'Construction documents'},obra:{es:'En obra',en:'Under construction'},ter:{es:'Entregado',en:'Delivered'}};
+const TY={res:{es:'Residencial',en:'Residential'},com:{es:'Comercial',en:'Retail'},ind:{es:'Industrial',en:'Industrial'},cor:{es:'Corporativo',en:'Corporate'},ins:{es:'Institucional',en:'Institutional'}};
+const g=(k,es,en,tg='render',src='img')=>({k,c:{es,en},tg,src});
+const P=[
+{id:'chateau-reforma',n:'Chateau Reforma',z:'Paseo de la Reforma · CDMX',city:'cdmx',ty:'res',st:'dis',
+ tl:{es:'Residencial y usos mixtos',en:'Residential and mixed use'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ cv:'chr-l1',alt:'chr-f1',
+ ln:{es:'Sobre Paseo de la Reforma, la torre nace de un basamento de piedra y se aclara en travertino a medida que sube. Vivienda, comercio, restaurantes y amenidades se reúnen en una sola pieza, serena y vertical.',en:'On Paseo de la Reforma, the tower rises from a stone base and lightens into travertine as it climbs. Residences, retail, restaurants and amenities gather in a single, serene vertical piece.'},
+ sh:{es:'Una torre de piedra y travertino que se eleva sobre Reforma.',en:'A tower of stone and travertine rising over Reforma.'},
+ fx:[[{es:'Niveles',en:'Levels'},'40']],
+ ds:{es:['Basamento de piedra con acceso a doble altura','Lobby de travertino con escalera helicoidal','Alberca, spa, gimnasio y business center','Roof ajardinado con vista a la ciudad'],en:['A stone base with a double-height entrance','A travertine lobby with a helical stair','Pool, spa, gym and business center','A landscaped roof overlooking the city']},
+ gl:[g('chr-l1','Lobby a doble altura','Double-height lobby'),g('chr-l4','Escalera helicoidal','Helical stair'),g('chr-r2','Roof, vista aérea','Roof, aerial view'),g('chr-p3','Alberca techada','Indoor pool'),g('chr-g6','Gimnasio, vista amplia','Gym, wide view'),g('chr-g1','Zona de cardio','Cardio area'),g('chr-g3','Sala de pilates','Pilates studio'),g('chr-g4','Barre y yoga','Barre and yoga studio'),g('chr-r8','Roof ajardinado','Roof garden'),g('chr-f1','La torre sobre Reforma','The tower on Reforma'),g('chr-d1','Fachada de departamentos','Residential façade'),g('chr-e2','Acceso al local comercial','Retail entrance')],
+ pr:[],
+ pl:[['chr-depto04','jpg',{es:'Departamento tipo 04',en:'Typical apartment 04'}],['chr-loc','jpg',{es:'Local comercial, planta baja y mezzanine',en:'Retail unit, ground floor and mezzanine'}],['chr-rest3','jpg',{es:'Restaurante, nivel 3',en:'Restaurant, level 3'}],['chr-rest4','jpg',{es:'Restaurante, nivel 4',en:'Restaurant, level 4'}]]},
+{id:'business-center',n:'Business Center',z:'CDMX',city:'cdmx',ty:'cor',st:'dis',
+ tl:{es:'Business center',en:'Business center'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ cv:'cb-b5',alt:'cb-b4',
+ ln:{es:'Un salón de trabajo compartido, atravesado por la luz de fachada a fachada, reúne a su alrededor las oficinas privadas. Plafón de madera, piso de travertino y cancelería de vidrio: lo justo para trabajar en calma.',en:'A shared workroom, crossed by daylight from façade to façade, gathers the private offices around it. A timber ceiling, travertine floors and glass partitions: just what is needed to work in calm.'},
+ sh:{es:'Oficinas privadas en torno a un salón bañado de luz.',en:'Private offices around a room bathed in light.'},
+ fx:[],
+ ds:{es:['Plafón de madera con luz indirecta','Oficinas privadas tras cancelería de vidrio','Piso de travertino','Salón de trabajo abierto a la luz natural'],en:['Timber ceiling with indirect light','Private offices behind glass partitions','Travertine floors','A workroom open to daylight']},
+ gl:[g('cb-b5','Llegada desde elevadores','Arrival from the elevators'),g('cb-b6','Salón de trabajo','Shared workroom'),g('cb-b4','Estaciones de trabajo','Workstations'),g('cb-b1','Hacia las oficinas privadas','Towards the private offices'),g('cb-b2','Sala de trabajo','Work lounge'),g('cb-b3','Pasillo de oficinas','Office corridor')],pr:[],pl:[]},
+{id:'spa',n:'Spa',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Spa',en:'Spa'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ cv:'spa-s1',alt:'spa-s2',
+ ln:{es:'Un spa compuesto con solo dos materiales, roble y travertino, y una luz baja que guía cada paso. De la recepción a los vestidores, la sala de relajación, el sauna y el vapor, todo invita a bajar el ritmo.',en:'A spa composed in just two materials, oak and travertine, with low light guiding every step. From reception to the changing rooms, the relaxation room, the sauna and the steam room, everything invites a slower pace.'},
+ sh:{es:'Roble, travertino y luz baja: un spa hecho de silencio.',en:'Oak, travertine and low light: a spa made of silence.'},
+ fx:[],
+ ds:{es:['Muros de roble en duela horizontal','Travertino en pisos y muros','Sauna y vapor','Luz indirecta en plafón y zoclo'],en:['Oak walls in horizontal boards','Travertine floors and walls','Sauna and steam room','Indirect light at ceiling and floor']},
+ gl:[g('spa-s1','Recepción y jardín seco','Reception and dry garden'),g('spa-s2','Pasillo de roble','Oak corridor'),g('spa-s9','Sauna y vapor','Sauna and steam room'),g('spa-s5','Sala de relajación','Relaxation room'),g('spa-s4','Tocadores','Vanities'),g('spa-s3','Vestidores','Changing rooms')],pr:[],pl:[]},
+{id:'cafeteria',n:'Cafetería',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Cafetería',en:'Café'},al:{es:'Proyecto arquitectónico y de acabados',en:'Architecture and interior finishes'},
+ cv:'caf-c1',alt:'caf-c5',
+ ln:{es:'Una cafetería a doble altura que se abre por completo a la calle. La barra de ónix retroiluminado brilla frente a un muro de nogal, y una celosía de madera acompaña la subida por la escalera.',en:'A double-height café that opens fully to the street. A backlit onyx bar glows against a walnut wall, and a timber screen accompanies the climb up the stair.'},
+ sh:{es:'Doble altura, ónix y nogal, abierta a la calle.',en:'Double height, onyx and walnut, open to the street.'},
+ fx:[],
+ ds:{es:['Acceso a doble altura desde la banqueta','Barra de ónix retroiluminado','Muro de nogal a doble altura','Celosía de madera hacia la escalera'],en:['A double-height entrance from the sidewalk','Backlit onyx bar','Double-height walnut wall','Timber screen towards the stair']},
+ gl:[g('caf-c1','Barra de ónix','Onyx bar'),g('caf-c5','Hacia la escalera','Towards the stair'),g('caf-c2','Acceso desde la calle','Street entrance')],pr:[],pl:[['caf-pb','jpg',{es:'Planta de la cafetería',en:'Café plan'}]]},
+{id:'cafe-25',n:'Café 25',z:'CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Café y terraza',en:'Café and terrace'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ cv:'c25-a-hd',alt:'c25-e-hd',
+ ln:{es:'En el piso 25 de una torre residencial, el café se prolonga en una terraza bajo pérgola hasta encontrarse con la ciudad. Travertino, cortinas de lino y una barra de piedra verde, entre vegetación que suaviza la altura.',en:'On the 25th floor of a residential tower, the café extends onto a terrace beneath a pergola until it meets the city. Travertine, linen curtains and a green stone bar, among planting that softens the height.'},
+ sh:{es:'Un café en el piso 25, con la ciudad como telón.',en:'A café on the 25th floor, with the city as its backdrop.'},
+ fx:[[{es:'Superficie',en:'Area'},'350 m²']],
+ ds:{es:['Travertino en lajas y piso en espiga','Barra con cubierta de piedra verde','Terraza bajo pérgola','Vegetación tropical y xerófita'],en:['Travertine slabs and herringbone floors','A bar topped in green stone','A terrace beneath a pergola','Tropical and dry-climate planting']},
+ gl:[g('c25-a-hd','Salón','Dining room'),g('c25-e-hd','Terraza','Terrace'),g('c25-c-hd','Barra','Bar'),g('c25-g-hd','Salas bajo pérgola','Lounges beneath the pergola'),g('c25-b-hd','Salón hacia la barra','Dining room towards the bar'),g('c25-f-hd','Pérgola y vista','Pergola and view'),g('c25-d-hd','Salón y terraza','Dining room and terrace')],pr:[],pl:[]},
+{id:'eidos',n:'Eidos',z:'CDMX',city:'cdmx',ty:'com',st:'ter',
+ tl:{es:'Concept store',en:'Concept store'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ cv:'eid-a',alt:'eid-b',
+ ln:{es:'Una tienda de moda pensada como una galería íntima. Muros de cal, nichos en arco y un domo de luz ovalado ordenan el salón, y el probador se vuelve un pequeño escenario.',en:'A fashion store conceived as an intimate gallery. Lime walls, arched niches and an oval light dome order the room, and the fitting room becomes a small stage.'},
+ sh:{es:'Cal, arcos y luz cenital para una tienda de autor.',en:'Lime, arches and overhead light for a signature store.'},
+ fx:[],
+ ds:{es:['Domo de luz ovalado sobre el salón','Nichos en arco iluminados','Probador con tarima y cortina de lino','Piso de madera en espiga'],en:['An oval light dome over the room','Lit arched niches','A fitting room with a dais and linen curtain','Herringbone timber floors']},
+ gl:[g('eid-a','Fachada','Shopfront'),g('eid-b','Salón de venta','Shop floor'),g('eid-c','Corte de la tienda','Section through the store')],pr:[],pl:[]},
+{id:'elevia-202',n:'Elevia 202',z:'CDMX',city:'cdmx',ty:'res',st:'ter',
+ tl:{es:'Interiorismo residencial',en:'Residential interiors'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ cv:'e202-s-hd',alt:'e202-c-hd',
+ ln:{es:'Un departamento que se recorre de punta a punta sin interrupciones, de la sala a la terraza. Madera oscura, piedra y concreto construyen un interior cálido y sobrio, con la luz natural como último acabado.',en:'An apartment that flows end to end without interruption, from the living room to the terrace. Dark timber, stone and concrete build a warm, sober interior, with daylight as the final finish.'},
+ sh:{es:'Madera oscura y piedra en un interior sin interrupciones.',en:'Dark timber and stone in an uninterrupted interior.'},
+ fx:[],
+ ds:{es:['Sala, comedor y family en un solo espacio','Lambrín de madera oscura con plafón lineal','Muro de piedra con repisas iluminadas','Terraza abierta a toda la fachada'],en:['Living, dining and family room as one space','Dark timber paneling with a linear ceiling','A stone wall with lit shelving','A terrace open along the whole façade']},
+ gl:[g('e202-s-hd','Sala','Living room'),g('e202-c-hd','Comedor','Dining room'),g('e202-f-hd','Family room','Family room'),g('e202-t-hd','Terraza','Terrace')],pr:[],pl:[['e202-pl','jpg',{es:'Planta del departamento',en:'Apartment plan'}]]},
+{id:'conjunto-cuernavaca',n:'Conjunto Cuernavaca',z:'Cuernavaca · Morelos',city:'cue',ty:'res',st:'dis',
+ tl:{es:'Conjunto residencial',en:'Residential community'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ cv:'cue-ac-hd',alt:'cue-pal-hd',
+ ln:{es:'Un conjunto de casas de dos niveles que mira hacia adentro, hacia un jardín central entre palmas. Alberca, palapa y gimnasio al centro; casas de piedra y concreto que se abren al clima de Cuernavaca.',en:'A community of two-storey houses that looks inward, towards a central garden among palms. Pool, palapa and gym at its heart; stone and concrete houses that open to the Cuernavaca climate.'},
+ sh:{es:'Casas de piedra en torno a un jardín con alberca.',en:'Stone houses around a garden and pool.'},
+ fx:[],
+ ds:{es:['Alberca y palapa al centro del conjunto','Casas de piedra y concreto con terraza al jardín','Estancia y comedor abiertos al exterior','Gimnasio con vista a la alberca'],en:['Pool and palapa at the heart of the community','Stone and concrete houses with garden terraces','Living and dining open to the outdoors','A gym overlooking the pool']},
+ gl:[g('cue-ac-hd','Áreas comunes','Shared grounds'),g('cue-gym-hd','Alberca desde el gimnasio','Pool from the gym'),g('cue-pal-hd','Palapa','Palapa'),g('cue-fac-hd','Fachada al jardín','Garden façade'),g('cue-acc-hd','Estancia','Living room'),g('cue-com-hd','Comedor','Dining room'),g('cue-rec-hd','Recámara principal','Main bedroom')],pr:[],pl:[['cue-pl','jpg',{es:'Plantas de la casa tipo',en:'Typical house plans'}]]},
+{id:'casita-prado',n:'Casita Prado',z:'Lomas · CDMX',city:'cdmx',ty:'com',st:'dis',
+ tl:{es:'Cafetería y patio de locales',en:'Café and courtyard of shops'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ cv:'lcb-d5',alt:'lcb-d1',
+ ln:{es:'Una casa conservada en Lomas vuelve a la vida como cafetería, con terraza, pasillo de agua y un patio de locales. Lo nuevo, en cal, cantera, travertino y madera, se coloca a su lado sin tocarla.',en:'A preserved house in Lomas returns to life as a café, with a terrace, a water walk and a courtyard of shops. The new, in lime, cantera stone, travertine and timber, sits beside it without touching it.'},
+ sh:{es:'Una casa conservada que vuelve a la vida como cafetería.',en:'A preserved house brought back to life as a café.'},
+ fx:[[{es:'Locales comerciales',en:'Retail units'},'4']],
+ ds:{es:['La casa existente, restaurada y sin alterar','Barra de ónix bajo un olivo','Celosía de madera y muros de travertino','Pasillo con espejo de agua'],en:['The existing house, restored and unaltered','An onyx bar beneath an olive tree','Timber screens and travertine walls','A passage along a reflecting pool']},
+ gl:[g('lcb-d10','Terraza y pasillo de agua','Terrace and water walk'),g('lcb-d1','Fachada a la calle','Street façade'),g('lcb-d6','Barra de ónix bajo el olivo','Onyx bar beneath the olive tree'),g('lcb-d5','Pasillo de agua','Water walk'),g('lcb-d4','Terraza','Terrace'),g('lcb-d8','Patio de locales','Courtyard of shops'),g('lcb-d7','Baños','Washrooms')],
+ pr:[],
+ pl:[['lcb-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['lcb-arq03','png',{es:'Fachada de la casa',en:'House elevation'}],['lcb-arq04','png',{es:'Alzado a la calle',en:'Street elevation'}]]},
+{id:'navio-17',n:'Navío 17',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'obra',
+ tl:{es:'Edificio corporativo',en:'Corporate building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ cv:'n17-r3c',alt:'n17-r5c',fp:'50% 30%',
+ ln:{es:'Placas de travertino y un volumen de vidrio de piso a azotea dan a este edificio corporativo una presencia firme y ligera a la vez. En cada nivel, un balcón ajardinado acerca el verde de Lomas a la oficina.',en:'Travertine panels and a glass volume from ground to roof give this corporate building a presence at once solid and light. On every level, a planted balcony brings the green of Lomas into the office.'},
+ sh:{es:'Travertino, vidrio y un jardín en cada nivel.',en:'Travertine, glass and a garden on every level.'},
+ fx:[[{es:'Superficie',en:'Area'},'1,500 m²']],
+ ds:{es:['Volumen de vidrio a todo lo alto de la fachada','Balcones con jardinera','Roof con barandal de cristal','Lobby en travertino con luz indirecta'],en:['A full-height glass volume','Planted balconies','A rooftop with glass balustrade','A travertine lobby with indirect light']},
+ gl:[g('n17-r3c','Fachada principal','Main façade'),g('n17-cc','Balcones y travertino','Balconies and travertine'),g('n17-r5c','Acceso','Entrance'),g('n17-r4b','Fachada lateral','Side façade'),g('n17-r6b','Lobby','Lobby'),g('n17-r1b','Estancia del lobby','Lobby lounge')],
+ pr:[],
+ pl:[['n17-fac1','png',{es:'Fachada principal',en:'Main elevation'}],['n17-fac2','png',{es:'Fachada lateral',en:'Side elevation'}],['n17-fac3','png',{es:'Fachada posterior',en:'Rear elevation'}]]},
+{id:'plaza-hermosillo',n:'Plaza Hermosillo',z:'Hermosillo · Sonora',city:'hmo',ty:'com',st:'obra',
+ tl:{es:'Plaza comercial y torre de oficinas',en:'Retail plaza and office tower'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ cv:'hmo-esquina4',alt:'hmo-calle5',
+ ln:{es:'Una plaza comercial en dos niveles, abierta y sombreada entre palmas, pensada para el clima de Sonora. Sobre ella se eleva una torre de oficinas y consultorios en vidrio, anclada por muros de travertino.',en:'A two-level retail plaza, open and shaded among palms, designed for the Sonoran climate. Above it rises a glass tower of offices and medical suites, anchored by travertine walls.'},
+ sh:{es:'Una plaza a la sombra y una torre de vidrio en Sonora.',en:'A shaded plaza and a glass tower in Sonora.'},
+ fx:[[{es:'Superficie',en:'Area'},'8,500 m²']],
+ ds:{es:['Muros y columnas de travertino','Plaza abierta y sombreada entre palmas','Torre de vidrio de ocho niveles','Terrazas ajardinadas sobre la plaza'],en:['Travertine walls and columns','An open, shaded plaza among palms','An eight-level glass tower','Planted terraces above the plaza']},
+ gl:[g('hmo-calle5','El conjunto desde la calle','The complex from the street'),g('hmo-llegada5','Llegada a la plaza y la torre','Arrival at the plaza and tower'),g('hmo-esquina4','Esquina con escalera y espejo de agua','Corner with stair and reflecting pool'),g('hmo-andador4','Andador bajo el árbol','Walkway beneath the tree'),g('hmo-plaza4','Plaza hacia la torre','Plaza towards the tower'),g('hmo-c4','Plaza bajo los árboles','Plaza beneath the trees'),g('hmo-central4','Plaza central','Central plaza')],
+ pr:[],
+ pl:[['hmo-arq11','jpg',{es:'Fachada norte',en:'North elevation'}],['hmo-arq12','jpg',{es:'Fachada oriente',en:'East elevation'}],['hmo-arq12p','jpg',{es:'Fachada poniente',en:'West elevation'}]]},
+{id:'alta-park',n:'Alta Park',z:'Cancún · Quintana Roo',city:'cun',ty:'ind',st:'ter',
+ tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Desarrollo y construcción',en:'Development and construction'},
+ cv:'ap-portada',alt:'ap-aerea',
+ ln:{es:'Seis naves industriales en Cancún, desarrolladas y construidas por el estudio de principio a fin. Muros de concreto colados en sitio, andenes equipados y oficinas en mezzanine: arquitectura industrial hecha con el mismo cuidado.',en:'Six industrial warehouses in Cancún, developed and built by the studio from start to finish. Site-cast concrete walls, equipped loading docks and mezzanine offices: industrial architecture made with the same care.'},
+ sh:{es:'Seis naves en Cancún, de la idea a la obra terminada.',en:'Six warehouses in Cancún, from first idea to completion.'},
+ fx:[[{es:'Naves',en:'Warehouses'},'6'],[{es:'Superficie',en:'Area'},'17,500 m²']],
+ ds:{es:['Muros de concreto colados en sitio','Andenes con sellos y rampas niveladoras','Oficinas en mezzanine en cada nave','Subestación eléctrica propia'],en:['Site-cast concrete walls','Loading docks with seals and levelers','Mezzanine offices in every warehouse','A dedicated electrical substation']},
+ gl:[g('ap-portada','Andenes y patio de maniobras','Loading docks and truck yard'),g('ap-int','Interior de nave con mezzanines','Warehouse interior with mezzanines'),g('ap-acceso','Acceso principal','Main entrance'),g('ap-aerea','Vista aérea del parque','Aerial view of the park'),g('ap-patio','Patio de maniobras hacia el acceso','Yard towards the entrance'),g('ap-andenes','Andenes y oficinas','Loading docks and offices'),g('ap-ofi','Oficinas y acceso peatonal','Offices and pedestrian entrance'),g('ap-nave','Interior de nave','Warehouse interior'),g('ap-col','Estructura y red contra incendio','Structure and fire protection')],
+ pr:[],
+ pl:[['apc-arq04','png',{es:'Fachadas',en:'Elevations'}],['apc-arq01','png',{es:'Planta de conjunto',en:'Site plan'}],['apc-ac06','png',{es:'Arco de acceso',en:'Entrance arch'}]]},
+{id:'corporativo-lomas',n:'Corporativo Lomas',z:'Lomas · CDMX',city:'cdmx',ty:['com','cor'],st:'dis',
+ tl:{es:'Comercio y oficinas',en:'Retail and offices'},al:{es:'Desarrollo y construcción',en:'Development and construction'},
+ cv:'prd-e1-hd',alt:'prd-e4-hd',
+ ln:{es:'Cuatro niveles de comercio y oficinas definidos por losas de canto redondeado, vidrio de piso a techo y jardineras que suavizan cada borde. Una cafetería recibe en la calle y una terraza corona el edificio.',en:'Four levels of retail and offices defined by round-edged slabs, floor-to-ceiling glass and planters that soften every edge. A café welcomes at street level and a terrace crowns the building.'},
+ sh:{es:'Losas suaves, vidrio y jardineras en cuatro niveles.',en:'Soft-edged slabs, glass and planters on four levels.'},
+ fx:[[{es:'Superficie rentable',en:'Leasable area'},'750 m²']],
+ ds:{es:['Losas de canto redondeado en voladizo','Vidrio de piso a techo','Jardineras en todos los niveles','Núcleo de travertino con escalera flotada'],en:['Cantilevered round-edged slabs','Floor-to-ceiling glass','Planters on every level','A travertine core with a floating stair']},
+ gl:[g('prd-e1-hd','Fachada','Façade'),g('prd-e4-hd','Desde la calle','From the street'),g('prd-e3-hd','Terrazas y jardineras','Terraces and planters'),g('prd-e6-hd','Cafetería en planta baja','Street-level café'),g('prd-e2-hd','Oficinas y terraza','Offices and terrace'),g('prd-e7-hd','Pasillo abierto','Open-air walkway'),g('prd-e5-hd','Pasaje de acceso','Entrance passage'),g('prd-e8-hd','Vestíbulo','Lobby')],
+ pr:[],pl:[]},
+{id:'h-arquitectura-hq',n:'New HQ',z:'CDMX',city:'cdmx',ty:'cor',st:'obra',
+ tl:{es:'Estudio de arquitectura',en:'Architecture studio'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ cv:'nhq-r6',alt:'hq-t04',
+ ln:{es:'La sede de H-Arquitectura reúne taller, dirección y sala de juntas en un solo espacio abierto a la terraza. Travertino, roble claro y latón, con la luz del día recorriendo la mesa de trabajo.',en:'The H-Arquitectura headquarters brings studio, director’s office and meeting room into a single space open to the terrace. Travertine, pale oak and brass, with daylight running along the work table.'},
+ sh:{es:'La casa del estudio, en travertino, roble y latón.',en:'The studio’s home, in travertine, oak and brass.'},
+ fx:[[{es:'Superficie',en:'Area'},'53 m²']],
+ ds:{es:['Piso de travertino','Carpintería de roble claro','Detalles en latón','Cortina continua a lo largo del cancel'],en:['Travertine floors','Pale oak joinery','Brass details','A continuous curtain along the glazing']},
+ gl:[g('nhq-r6','Dirección hacia la terraza','Director’s office towards the terrace'),g('nhq-r5','Mesa de juntas','Meeting table'),g('hq-t03','Taller a lo largo de la mesa','Studio along the table'),g('nhq-r7','Dirección','Director’s office'),g('hq-t04','Taller hacia el acceso','Studio towards the entrance'),g('hq-t02','Taller hacia Dirección','Studio towards the director’s office')],
+ pr:[],
+ mt:[['travertino',{es:'Travertino claro',en:'Light travertine'}],['onix',{es:'Ónix verde',en:'Green onyx'}],['roble',{es:'Roble claro',en:'Light oak'}],['laton',{es:'Latón cepillado',en:'Brushed brass'}],['boucle',{es:'Bouclé hueso',en:'Bone bouclé'}],['limewash',{es:'Cal hueso',en:'Bone limewash'}]],
+ pl:[['nhq-mob01','jpg',{es:'Planta de mobiliario',en:'Furniture plan'}],['nhq-car09','jpg',{es:'Carpintería del taller',en:'Studio joinery'}],['nhq-car10','jpg',{es:'Carpintería de Dirección',en:'Director’s office joinery'}]]},
+{id:'fuentes-360',n:'Fuentes 360',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'obra',
+ tl:{es:'Casa unifamiliar',en:'Private house'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ cv:'fue-esc',alt:'fue-f',
+ ln:{es:'Una casa en Tecamachalco que se resguarda tras un jardín elevado de pastos, olivos y cactáceas. El concreto aparente apenas se deja ver, y una escalera entre muros conduce, sin prisa, al acceso.',en:'A house in Tecamachalco that shelters behind a raised garden of grasses, olive trees and cacti. The exposed concrete is barely revealed, and a stair between walls leads, unhurried, to the entrance.'},
+ sh:{es:'Una casa de concreto que se resguarda tras un jardín.',en:'A concrete house sheltered behind a garden.'},
+ fx:[[{es:'Superficie',en:'Area'},'1,200 m²']],
+ ds:{es:['Fachada de concreto aparente con portón continuo','Jardín elevado sobre el acceso','Escalera exterior entre muros de concreto','Azotea con cactáceas bajo un alero ligero'],en:['An exposed-concrete façade with a continuous gate','A raised garden above the entrance','An outdoor stair between concrete walls','A cactus roof under a light eave']},
+ gl:[g('fue-esc','Escalera de acceso','Entrance stair'),g('fue-f','Fachada y jardín elevado','Façade and raised garden'),g('fue-s-hd','Estancia a doble altura','Double-height living room'),g('fue-c-hd','Comedor','Dining room'),g('fue-rg-hd','Roof garden bajo pérgola','Roof garden beneath the pergola'),g('fue-r-hd','Recámara principal','Main bedroom')],pr:[],pl:[['fue-pl1','jpg',{es:'Planta primer nivel',en:'First floor plan'}],['fue-pl2','jpg',{es:'Segundo nivel y roof garden',en:'Second floor and roof garden'}]]},
+{id:'corporativo-argos',n:'Corporativo Argos',z:'Cuautitlán · Edo. de México',city:'cdmx',ty:'cor',st:'ter',
+ tl:{es:'Oficinas corporativas',en:'Corporate offices'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ cv:'arg-ffc',alt:'arg-of-hd',
+ ln:{es:'Oficinas corporativas en Cuautitlán: un volumen claro en retícula y un cubo de vidrio oscuro a doble altura que anuncia el acceso. Dentro, las áreas de trabajo se abren en torno a un espacio común.',en:'Corporate offices in Cuautitlán: a pale gridded volume and a double-height dark glass cube announcing the entrance. Inside, the workspaces open around a shared lounge.'},
+ sh:{es:'Una retícula clara y un cubo de vidrio oscuro que da la bienvenida.',en:'A pale grid and a dark glass cube that welcomes.'},
+ fx:[[{es:'Superficie',en:'Area'},'1,340 m²']],
+ ds:{es:['Acceso de vidrio oscuro a doble altura','Jardineras corridas en fachada','Retícula de paneles claros','Oficinas abiertas con área de estar'],en:['A double-height dark glass entrance','Continuous planters along the façade','A grid of pale panels','Open offices with a lounge']},
+ gl:[g('arg-ffc','Fachada','Façade'),g('arg-of-hd','Oficinas','Offices'),g('arg-fc','Acceso de vidrio','Glass entrance'),g('arg-ofi','Área de trabajo','Workspace'),g('arg-pat','Patio de acceso','Entrance courtyard')],pr:[],pl:[['arg-pb','jpg',{es:'Planta baja',en:'Ground floor plan'}]]},
+{id:'argos-ii',n:'Argos II',z:'Monterrey · Nuevo León',city:'mty',ty:'ind',st:'ter',
+ tl:{es:'Nave industrial',en:'Industrial building'},al:{es:'Proyecto y construcción',en:'Design and construction'},
+ cv:'ag2-vol',alt:'ag2-alm',
+ ln:{es:'Una nave industrial en Monterrey, proyectada y construida por el estudio. Más de cien metros de frente ordenados por louvers corridos, con rampas integradas a la fachada.',en:'An industrial building in Monterrey, designed and built by the studio. Over one hundred meters of frontage ordered by continuous louvers, with ramps built into the façade.'},
+ sh:{es:'Más de cien metros de fachada industrial, en orden.',en:'Over one hundred meters of industrial façade, in order.'},
+ fx:[[{es:'Superficie',en:'Area'},'8,900 m²']],
+ ds:{es:['Louvers corridos a todo lo largo de la fachada','Rodapié de block','Rampas de acceso integradas a la fachada'],en:['Continuous louvers along the façade','A block base','Access ramps built into the façade']},
+ gl:[g('ag2-vol','Volado de oficinas sobre los andenes','Office volume cantilevered over the loading docks'),g('ag2-alm','Almacén','Warehouse'),g('ag2-az','Estacionamiento en azotea','Rooftop parking'),g('ag2-f','Fachadas lateral y posterior','Side and rear elevations'),g('ag2-l','Fachada lateral','Side elevation')],pr:[],pl:[]},
+{id:'armada-18',n:'Armada 18',z:'Lomas · CDMX',city:'cdmx',ty:'cor',st:'obra',
+ tl:{es:'Oficinas y locales',en:'Offices and retail'},al:{es:'Proyecto, desarrollo y construcción',en:'Design, development and construction'},
+ cv:'arm-f1',alt:'arm-f2',
+ ln:{es:'Oficinas y locales en Lomas, organizados en torno a un eje vertical de travertino. A sus lados, fachadas de vidrio y terrazas de madera en voladizo; abajo, un basamento de piedra y un árbol que recibe.',en:'Offices and shops in Lomas, organized around a vertical travertine spine. On either side, glass façades and cantilevered timber terraces; below, a stone base and a tree to welcome.'},
+ sh:{es:'Un eje de travertino entre vidrio y madera.',en:'A travertine spine between glass and timber.'},
+ fx:[[{es:'Superficie',en:'Area'},'4,000 m²']],
+ ds:{es:['Eje vertical de travertino','Terrazas en voladizo con plafón de madera','Basamento de piedra con un árbol en el acceso'],en:['A vertical travertine spine','Cantilevered terraces with timber soffits','A stone base with a tree at the entrance']},
+ gl:[g('arm-f1','Fachada principal desde la calle','Main façade from the street'),g('arm-f2','Fachada en escorzo','Façade at an angle'),g('arm-lob','Lobby y recepción','Lobby and reception'),g('arm-roof','Roof garden hacia la ciudad','Roof garden towards the city')],pr:[],pl:[['arm-fpr','jpg',{es:'Fachada principal',en:'Main elevation'}],['arm-fl','jpg',{es:'Fachada lateral',en:'Side elevation'}],['arm-co','jpg',{es:'Corte',en:'Section'}]]},
+{id:'fuente-del-rey',n:'Fuente del Rey 69',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'ter',
+ tl:{es:'Casas unifamiliares',en:'Private houses'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ cv:'fdr-f',alt:'fdr-f',
+ ln:{es:'Casas en Tecamachalco donde un volumen oscuro vuela sobre el jardín y lo cubre con una azotea verde. Travertino y concreto aparente, con una terraza que vive entre la sombra y el pasto.',en:'Houses in Tecamachalco where a dark volume cantilevers over the garden, sheltering it with a green roof. Travertine and exposed concrete, with a terrace that lives between shade and lawn.'},
+ sh:{es:'Travertino, concreto y un volumen que flota sobre el jardín.',en:'Travertine, concrete and a volume floating over the garden.'},
+ fx:[[{es:'Casas',en:'Houses'},'2'],[{es:'Superficie',en:'Area'},'1,265 m²']],
+ ds:{es:['Volumen oscuro en voladizo con azotea verde','Terraza cubierta abierta al jardín','Travertino y concreto aparente'],en:['A dark cantilevered volume with a green roof','A covered terrace open to the garden','Travertine and exposed concrete']},
+ gl:[g('fdr-f','Fachada al jardín','Garden façade'),g('fdr-l','Volúmenes hacia el jardín','Volumes towards the garden'),g('fdr-s','Estancia a doble altura','Double-height living room'),g('fdr-cb','Comedor abierto al jardín','Dining room open to the garden')],pr:[],pl:[['fdr-pl1','jpg',{es:'Planta de conjunto, primer nivel',en:'Site plan, first floor'}],['fdr-fj','jpg',{es:'Fachada al jardín',en:'Garden elevation'}],['fdr-fa','jpg',{es:'Fachada de acceso',en:'Entrance elevation'}],['fdr-co','jpg',{es:'Corte longitudinal',en:'Longitudinal section'}]]},
+{id:'guanajuato-198',n:'Guanajuato 198',z:'Roma Norte · CDMX',city:'cdmx',ty:'res',st:'ter',
+ tl:{es:'Edificio de departamentos',en:'Apartment building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ cv:'gto-fb',alt:'gto-p',
+ ln:{es:'Un edificio de departamentos en la Roma Norte, ordenado por una torre central de concreto aparente. Balcones en voladizo se asoman a la calle y un roof jardín remata el conjunto.',en:'An apartment building in Roma Norte, ordered by a central tower of exposed concrete. Cantilevered balconies lean towards the street and a roof garden completes the whole.'},
+ sh:{es:'Departamentos en concreto aparente en la Roma Norte.',en:'Apartments in exposed concrete in Roma Norte.'},
+ fx:[[{es:'Departamentos',en:'Apartments'},'8']],
+ ds:{es:['Torre de concreto aparente al centro de la fachada','Balcones en voladizo con barandal de cristal','Roof jardín'],en:['An exposed-concrete tower at the center of the façade','Cantilevered balconies with glass balustrades','A roof garden']},
+ gl:[g('gto-fb','Fachada','Façade'),g('gto-pa-hd','Patio con muros verdes','Courtyard with green walls'),g('gto-lib','Estancia y cocina','Living room and kitchen'),g('gto-p','Planta tipo','Typical floor plan')],pr:[],pl:[['gto-pt','jpg',{es:'Planta tipo',en:'Typical floor plan'}],['gto-pr','jpg',{es:'Roof garden y terrazas',en:'Roof garden and terraces'}]]},
+{id:'iguala-xix',n:'Iguala XIX',z:'Roma Sur · CDMX',city:'cdmx',ty:'res',st:'ter',
+ tl:{es:'Edificio de departamentos',en:'Apartment building'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
+ cv:'igu-f5',alt:'igu-pa',
+ ln:{es:'Un edificio de seis departamentos en la Roma Sur que se ordena alrededor de un patio con muro verde. Afuera, un solo volumen de travertino con balcones volados de plafón de madera y una jardinera ligera que desborda vegetación.',en:'A six-apartment building in Roma Sur ordered around a courtyard with a green wall. Outside, a single travertine volume with cantilevered timber-soffit balconies and a light planter spilling greenery.'},
+ sh:{es:'Seis departamentos en travertino alrededor de un patio verde.',en:'Six apartments in travertine around a green courtyard.'},
+ fx:[[{es:'Departamentos',en:'Apartments'},'6']],
+ ds:{es:['Patio interior con muro verde','Balcones volados con plafón de madera','Fachada continua de travertino','Roof garden'],en:['An inner courtyard with a green wall','Cantilevered balconies with timber soffits','A continuous travertine façade','A roof garden']},
+ gl:[g('igu-f5','Fachada','Façade'),g('igu-pa','Patio con muro verde','Courtyard with green wall')],pr:[],pl:[['igu-pb','jpg',{es:'Planta baja',en:'Ground floor plan'}],['igu-pt','jpg',{es:'Planta tipo',en:'Typical floor plan'}]]},
+{id:'bodega-victoria',n:'Bodega Victoria',z:'Bondojito · CDMX',city:'cdmx',ty:'ind',st:'ter',
+ tl:{es:'Bodega industrial',en:'Industrial warehouse'},al:{es:'Proyecto y construcción',en:'Design and construction'},
+ cv:'vic-fr',alt:'vic-lar',
+ ln:{es:'Una bodega en Bondojito resuelta con un solo claro de estructura metálica, sin columnas al centro. Domos corridos en la cubierta llenan de luz natural la nave, entre muros blancos y cortinas metálicas a la calle.',en:'A warehouse in Bondojito spanned by a single steel structure, with no columns at its centre. Continuous skylights fill the hall with daylight, between white walls and steel roller doors to the street.'},
+ sh:{es:'Un solo claro de acero bajo domos de luz natural.',en:'A single steel span beneath natural-light skylights.'},
+ fx:[],
+ ds:{es:['Claro libre de estructura metálica','Domos corridos de luz natural','Cortinas metálicas a la calle'],en:['A clear span in steel','Continuous skylights','Steel roller doors to the street']},
+ gl:[g('vic-fr','Fachada','Façade'),g('vic-lar','Nave a lo largo','The hall end to end'),g('vic-dom','Estructura y domos','Structure and skylights')],pr:[],pl:[]},
+{id:'navio-19',n:'Navío XIX',z:'Lomas del Chamizal · CDMX',city:'cdmx',ty:'cor',st:'ter',
+ tl:{es:'Edificio de oficinas',en:'Office building'},al:{es:'Proyecto, desarrollo y construcción',en:'Design, development and construction'},
+ cv:'n19-c',alt:'n19-c',
+ ln:{es:'Oficinas en Lomas del Chamizal donde un muro cortina de cuatro niveles convive con un cuerpo de madera y balcones. Una terraza en la azotea abre el edificio al cielo.',en:'Offices in Lomas del Chamizal where a four-level curtain wall sits beside a timber volume with balconies. A roof terrace opens the building to the sky.'},
+ sh:{es:'Un muro de vidrio junto a un cuerpo de madera.',en:'A glass wall beside a timber volume.'},
+ fx:[[{es:'Superficie',en:'Area'},'990 m²']],
+ ds:{es:['Muro cortina de piso a azotea','Cuerpo de madera con balcones','Terraza en la azotea'],en:['A curtain wall from ground to roof','A timber volume with balconies','A roof terrace']},
+ gl:[g('n19-c','Balcones de madera','Timber balconies')],pr:[],pl:[]},
+{id:'sawe-park',n:'Sawe Park',z:'Cuautitlán · Edo. de México',city:'cdmx',ty:'ind',st:'ter',
+ tl:{es:'Parque industrial',en:'Industrial park'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ cv:'saw-esq',alt:'saw-acc',
+ ln:{es:'Un parque industrial en Cuautitlán que recibe con pórticos de travertino y madera. Detrás, naves de fachada blanca en retícula y andenes corridos, claros y eficientes.',en:'An industrial park in Cuautitlán that welcomes with porticoes of travertine and timber. Behind them, white gridded warehouses and continuous loading docks, clear and efficient.'},
+ sh:{es:'Naves industriales con un acceso de travertino y madera.',en:'Industrial warehouses with an entrance of travertine and timber.'},
+ fx:[[{es:'Naves',en:'Warehouses'},'6'],[{es:'Superficie',en:'Area'},'22,800 m²']],
+ ds:{es:['Acceso con pórticos de travertino y madera','Fachada de paneles en dos tonos','Andenes corridos'],en:['An entrance of travertine and timber porticoes','Two-tone panel façades','Continuous loading docks']},
+ gl:[g('saw-esq','Esquina de la nave','Warehouse corner'),g('saw-acc','Acceso','Entrance'),g('saw-c','Andenes','Loading docks'),g('saw-pas','Patio de maniobras','Yard between warehouses'),g('saw-f','Fachada','Façade'),g('saw-and','Fachada de andenes','Loading dock façade'),g('saw-ofi','Bloque de oficinas','Office block'),g('saw-lat','Fachada lateral con palmeras','Side façade with palms'),g('saw-int','Interior de nave','Warehouse interior')],pr:[],pl:[['saw-conj','jpg',{es:'Planta de conjunto',en:'Site plan'}],['saw-fa','jpg',{es:'Fachadas de naves',en:'Warehouse elevations'}]]},
+{id:'midrash',n:'Midrash',z:'Cuernavaca · Morelos',city:'cue',ty:'ins',st:'ter',
+ tl:{es:'Espacio comunitario',en:'Community space'},al:{es:'Proyecto ejecutivo y construcción',en:'Construction documents and construction'},
+ cv:'mid-s1',alt:'mid-s2',
+ ln:{es:'Una sala de estudio y espacio comunitario en Cuernavaca, hecha de materiales cálidos y nobles. Ladrillo de barro, un plafón de listones de madera y un muro dorado bañado de luz acompañan la lectura.',en:'A study hall and community space in Cuernavaca, made of warm, honest materials. Clay brick, a timber-slat ceiling and a golden wall washed in light accompany the reading.'},
+ sh:{es:'Ladrillo, madera y un muro dorado para el estudio.',en:'Brick, timber and a golden wall for study.'},
+ fx:[],
+ ds:{es:['Muros de ladrillo de barro en vertical','Plafón de listones de madera','Muro dorado con luz rasante'],en:['Clay brick laid vertically','A timber-slat ceiling','A golden wall with grazing light']},
+ gl:[g('mid-s1','Sala de estudio','Study hall'),g('mid-s2','Sala y bimá','Hall and bimah'),g('mid-v','Vestíbulo','Foyer')],pr:[],pl:[['mid-pl','jpg',{es:'Planta de la sala',en:'Hall plan'}]]},
+{id:'tulum',n:'Residencial Tulum',z:'Tulum · Quintana Roo',city:'tul',ty:'res',st:'ter',
+ tl:{es:'Interiorismo residencial',en:'Residential interiors'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ cv:'tul-ib',alt:'tul-ib',
+ ln:{es:'Interiorismo de un departamento en Tulum que se abre por completo a un patio de selva. Concreto, travertino y luz indirecta, con la vegetación nativa como paisaje interior.',en:'Interiors for an apartment in Tulum that opens fully onto a jungle courtyard. Concrete, travertine and indirect light, with native planting as the inner landscape.'},
+ sh:{es:'Un departamento en Tulum, abierto a un patio de selva.',en:'An apartment in Tulum, open to a jungle courtyard.'},
+ fx:[[{es:'Superficie',en:'Area'},'125 m²']],
+ ds:{es:['Ventanales de piso a techo hacia el patio','Muro de travertino con luz indirecta','Patio con vegetación nativa'],en:['Floor-to-ceiling glazing onto the courtyard','A travertine wall with indirect light','A courtyard of native planting']},
+ gl:[g('tul-ib','Estancia hacia el patio','Living room towards the courtyard')],pr:[],pl:[]},
+{id:'obrero-mundial',n:'Obrero Mundial 601',z:'Narvarte · CDMX',city:'cdmx',ty:'res',st:'ter',
+ tl:{es:'Vivienda y local comercial',en:'Housing and retail'},al:{es:'Proyecto arquitectónico',en:'Architecture'},
+ cv:'obm-c3',alt:'obm-c3',
+ ln:{es:'Un edificio residencial de esquina en la Narvarte, con un café en planta baja que da vida a la calle. Arriba, travertino y celosías de bronce, con balcones ajardinados en cada nivel.',en:'A residential corner building in Narvarte, with a street-level café that brings the corner to life. Above, travertine and bronze louvres, with planted balconies on every level.'},
+ sh:{es:'Vivienda en esquina con un café que da vida a la calle.',en:'Corner housing with a café that enlivens the street.'},
+ fx:[[{es:'Departamentos',en:'Apartments'},'9'],[{es:'Local comercial',en:'Retail unit'},'1']],
+ ds:{es:['Café en la esquina, abierto a la calle','Travertino y celosías de bronce','Balcones con jardinera'],en:['A corner café open to the street','Travertine and bronze louvres','Planted balconies']},
+ gl:[g('obm-c3','Café en la esquina','Corner café')],pr:[],pl:[]},
+{id:'atrium',n:'Atrium',z:'CDMX',city:'cdmx',ty:'res',st:'ter',
+ tl:{es:'Interiorismo residencial',en:'Residential interiors'},al:{es:'Proyecto de interiores',en:'Interior design'},
+ cv:'atr-s',alt:'atr-s',
+ ln:{es:'Una estancia y un comedor que se leen como un solo espacio, envueltos en madera en celosía. Un muro de piedra verde y la luz natural completan un interior cálido y preciso.',en:'A living and dining room that read as one space, wrapped in slatted timber. A green stone wall and daylight complete a warm, precise interior.'},
+ sh:{es:'Madera en celosía y piedra verde, a la luz del día.',en:'Slatted timber and green stone, in daylight.'},
+ fx:[],
+ ds:{es:['Estancia y comedor continuos','Lambrín de madera en celosía','Muro de piedra verde'],en:['Continuous living and dining','Slatted timber paneling','A green stone wall']},
+ gl:[g('atr-s','Estancia y comedor','Living and dining')],pr:[],pl:[]}
+];
+const ORD=['chateau-reforma','casita-prado','h-arquitectura-hq','plaza-hermosillo','corporativo-lomas','conjunto-cuernavaca','spa','fuentes-360','cafe-25','navio-17','business-center','cafeteria','eidos','elevia-202','alta-park','sawe-park','bodega-victoria','corporativo-argos','obrero-mundial','navio-19','fuente-del-rey','guanajuato-198','iguala-xix','midrash','armada-18','tulum','atrium','argos-ii'];
+P.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+const CITY={
+ cdmx:{n:{es:'Valle de México',en:'Mexico City area'},x:178.3,y:135.7,lx:-8,ly:-2,a:'end'},
+ cue:{n:{es:'Cuernavaca',en:'Cuernavaca'},x:177.4,y:140.8,lx:-6,ly:12,a:'end'},
+ hmo:{n:{es:'Hermosillo',en:'Hermosillo'},x:69.4,y:39.3,lx:7,ly:2,a:'start'},
+ cun:{n:{es:'Cancún',en:'Cancún'},x:291.3,y:118.4,lx:-7,ly:-6,a:'end'},
+ tul:{n:{es:'Tulum',en:'Tulum'},x:285.6,y:127.9,lx:-7,ly:11,a:'end'},
+ mty:{n:{es:'Monterrey',en:'Monterrey'},x:167.4,y:73.1,lx:7,ly:2,a:'start'}
+};
+const OTH=[];
+const HS=[['lcb-d5','casita-prado'],['hmo-andador4','plaza-hermosillo'],['chr-l1','chateau-reforma','fit'],['prd-e4-hd','corporativo-lomas'],['nhq-r5','h-arquitectura-hq'],['fue-esc','fuentes-360']];
+
+let lang='es';try{lang=localStorage.getItem('h-lang')||'es'}catch(e){}
+const t=k=>(T[lang][k]??T.es[k]??k);
+const L=o=>o==null?'':typeof o==='string'?o:(o[lang]??o.es);
+const src=(k,d='img')=>`${d}/${k}.jpg`;
+const th=(k,d='img')=>`${d}/${k}-t.jpg`;
+const ss=k=>{const w=wh(k)[0];return w>1700?`${th(k)} 720w, img/${k}-m.jpg 1600w, ${src(k)} ${w}w`:`${th(k)} 720w, ${src(k)} ${w}w`};
+const wh=k=>SZ[k]||[1800,1200];
+const tagT=tg=>t({render:'tag.render',foto:'tag.foto',plano:'tag.plano',mues:'tag.mues'}[tg]);
+const stI=s=>`<i class="st st-${s}"></i>`;
+let fs='all',ft='all',last='proyectos';
+
+/* hero */
+const slides=$('#slides'),dots=$('#dots'),hl=$('#hlink');
+slides.innerHTML=HS.map(([k,,f],i)=>`<div class="slide${i?'':' on'}${f?' fit':''}"><img ${i?'data-':''}src="${src(k)}" ${i?'data-':''}srcset="${ss(k)}" sizes="(max-width:760px) ${f?'100vw':i?'115vh':'60vh'}, 92vw" alt="" ${i?'':'fetchpriority="high"'}></div>`).join('');
+addEventListener('load',()=>setTimeout(()=>{const im=$$('.slide img')[0];if(im)im.sizes='(max-width:760px) 115vh, 92vw'},300));
+const hLoad=j=>{const im=$$('.slide img')[(j+HS.length)%HS.length];if(im&&im.dataset.src){im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}};
+addEventListener('load',()=>setTimeout(()=>hLoad(1),1200));
+let hi=0,paused=RM.matches,timer=null;
+function drawDots(){dots.innerHTML=HS.map((_,i)=>`<button type="button" aria-label="${t('slide')} ${i+1}" aria-current="${i===hi}"></button>`).join('')+`<button type="button" class="pp" aria-label="${paused?t('play'):t('pause')}">${paused?I.pl:I.pa}</button>`}
+function heroCap(){const p=P.find(x=>x.id===HS[hi][1]);hl.textContent=`${p.n} · ${p.z}`;hl.href='#'+p.id;const hg=$('#hgo');if(hg){hg.href='#'+p.id;hg.setAttribute('aria-label',`${t('hero.ver')}: ${p.n}`)}}
+function show(i){hi=(i+HS.length)%HS.length;hLoad(hi);hLoad(hi+1);$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===hi));heroCap();drawDots()}
+function run(){clearInterval(timer);if(document.readyState!=='complete'){addEventListener('load',run,{once:true});return}if(!paused)timer=setInterval(()=>show(hi+1),6500)}
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('pp')){paused=!paused;drawDots();run();return}show([...dots.children].indexOf(b));run()});
+hl.addEventListener('click',()=>{last=''});
+RM.addEventListener?.('change',()=>{paused=RM.matches;drawDots();run()});
+
+
+/* música: Satie, Gymnopédie n.º 1; Debussy, Clair de lune; Satie, Gnossienne n.º 1; en ciclo, con entrada y salida suaves */
+const SND=(()=>{
+ const W='https://upload.wikimedia.org/wikipedia/commons/transcoded/';
+ const TR=[
+  {u:W+'9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg.mp3',n:'Erik Satie · Gymnopédie n.º 1'},
+  {u:W+'b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3',n:'Claude Debussy · Clair de lune'},
+  {u:W+'9/91/Satie_-_Gnossienne_1.ogg/Satie_-_Gnossienne_1.ogg.mp3',n:'Erik Satie · Gnossienne n.º 1'}];
+ const V=.5;let a=null,on=false,ti=Math.floor(Math.random()*3),fr=0,gap=0,fails=0;
+ const fade=(to,ms,done)=>{cancelAnimationFrame(fr);if(!a)return;const v0=a.volume,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/ms);try{a.volume=v0+(to-v0)*k}catch(e){}if(k<1)fr=requestAnimationFrame(st);else done&&done()};fr=requestAnimationFrame(st)};
+ const load=()=>{a.src=TR[ti].u;sb&&(sb.title=TR[ti].n)};
+ const play=()=>{if(!a)return Promise.resolve();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const pr=a.play();return pr&&pr.catch?pr.catch(()=>{}):Promise.resolve()};
+ function mk(){a=new Audio();a.preload='none';a.setAttribute('playsinline','');a.volume=0;
+  a.addEventListener('playing',()=>{fails=0;if(on)fade(V,2600)});
+  a.addEventListener('ended',()=>{ti=(ti+1)%TR.length;load();clearTimeout(gap);gap=setTimeout(()=>{if(on){a.volume=0;play()}},2400)});
+  a.addEventListener('error',()=>{if(!on||++fails>TR.length)return;ti=(ti+1)%TR.length;load();play()});
+  load()}
+ function start(){if(!a)mk();on=true;a.volume=0;play();return true}
+ function stop(){on=false;clearTimeout(gap);if(!a)return;fade(0,900,()=>{if(!on)a.pause()})}
+ document.addEventListener('visibilitychange',()=>{if(!a)return;if(document.hidden)a.pause();else if(on)play()});
+ return {start,stop,get on(){return on},get running(){return !!a&&!a.paused},resume(){if(on)return play()}};
+})();
+
+const sb=$('#snd');
+function sndSet(v){if(v){if(!SND.start())return}else SND.stop();sb.classList.toggle('on',v);sb.setAttribute('aria-pressed',v);sb.setAttribute('aria-label',t(v?'snd.on':'snd.off'));try{localStorage.setItem('h-snd',v?'on':'off')}catch(e){}}
+sb.addEventListener('click',()=>{if(SND.on&&!SND.running){SND.resume();return}sndSet(!SND.on)});
+let sndPref='on';try{sndPref=localStorage.getItem('h-snd')||'on'}catch(e){}
+if(sndPref!=='off'){const EV=['touchend','click','keydown'];const rm=()=>EV.forEach(k=>document.removeEventListener(k,go,true));const go=e=>{if(e.target.closest&&e.target.closest('#snd'))return;if(!SND.on)sndSet(true);else SND.resume();setTimeout(()=>{if(SND.running)rm()},400)};EV.forEach(k=>document.addEventListener(k,go,true))}
+
+/* aparición suave de secciones y tarjetas */
+const RVIO=('IntersectionObserver' in window)&&!RM.matches?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');RVIO.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+function rv(els){if(!RVIO)return;const vh=innerHeight;els.forEach((el,i)=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){el.classList.add('in');return}el.classList.add('rv');if(el.classList.contains('card'))el.style.setProperty('--d',i%3);RVIO.observe(el)})}
+addEventListener('load',()=>rv($$('.phd, .est .wrap > *, .mapb .wrap > *:not(.phd), #contacto .wrap > *, .seq .wrap > *, .ft .wrap > *:not(:last-child)')));
+/* header */
+const hdr=$('#hdr');
+hdr.classList.add('solid');
+$$('a[href="#top"]').forEach(a=>a.addEventListener('click',()=>window.hIntro&&hIntro()));
+const mb=$('#mb'),sheet=$('#sheet');
+mb.addEventListener('click',()=>{const o=sheet.hidden;sheet.hidden=!o;mb.setAttribute('aria-expanded',o);if(o)hdr.classList.add('solid')});
+sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.hidden=true;mb.setAttribute('aria-expanded',false)}});
+
+/* projects */
+const grid=$('#grid');
+function filters(){
+ const n=f=>P.filter(f).length;
+ $('#fst').innerHTML=[['all',t('f.all'),P.length],...['dis','obra','ter'].map(s=>[s,L(ST[s]),n(p=>p.st===s)])].map(([v,l,c])=>`<button type="button" class="chip" data-s="${v}" aria-pressed="${fs===v}">${v==='all'?'':stI(v)}${l} <small>${c}</small></button>`).join('');
+ $('#fty').innerHTML=[['all',t('f.allt')],...Object.keys(TY).map(k=>[k,L(TY[k])])].map(([v,l])=>`<button type="button" class="chip" data-y="${v}" aria-pressed="${ft===v}">${l}</button>`).join('');
+}
+let showAll=false;
+function cards(){
+ const all=P.filter(p=>(fs==='all'||p.st===fs)&&(ft==='all'||[].concat(p.ty).includes(ft)));
+ const lim=!showAll&&fs==='all'&&ft==='all',full=all.length,ls=lim?all.slice(0,12):all;
+ const rr=k=>{const [w,h]=wh(k);return Math.min(1.6,Math.max(.66,w/h)).toFixed(3)};
+ const tg=p=>(p.gl.find(x=>x.k===p.cv)||p.gl[0]).tg;
+ grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.sh||p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
+ requestAnimationFrame(()=>window.rv&&rv($$('#grid .card')));
+ const gm=$('#gmore');gm.hidden=!(lim&&full>ls.length);$('#gmb').textContent=`${t('g.mas')} (${full})`;
+ span();
+}
+function span(){}
+addEventListener('resize',()=>{clearTimeout(span.t);span.t=setTimeout(span,120)});
+
+$('#fst').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){fs=b.dataset.s;filters();cards()}});
+$('#fty').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){ft=b.dataset.y;filters();cards()}});
+grid.addEventListener('click',e=>{if(e.target.closest('.card'))last='proyectos'});
+$('#gmb').addEventListener('click',()=>{showAll=true;cards()});
+
+/* map */
+let sel='cdmx',selP='chateau-reforma';
+function mapDraw(){
+ $('#pts').innerHTML=OTH.map(([n,x,y])=>`<g class="po"><circle cx="${x}" cy="${y}" r="1.6"/></g>`).join('')+
+ Object.entries(CITY).map(([k,c])=>`<g class="pt${k===sel?' sel':''}" data-c="${k}" tabindex="0" role="button" aria-label="${L(c.n)}"><circle class="r" cx="${c.x}" cy="${c.y}" r="6"/><circle class="d" cx="${c.x}" cy="${c.y}" r="3"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.a}">${L(c.n)}</text></g>`).join('');
+ const p=P.find(x=>x.id===selP);
+ $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>`<div class="city"><h3>${L(c.n)}</h3><div class="ps">${P.filter(x=>x.city===k).map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===selP}"><span class="nm">${x.n}</span>${x.st?`<span class="sl">${stI(x.st)}<em>${L(ST[x.st])}</em></span>`:''}</button>`).join('')}</div></div>`).join('')+
+ (OTH.length?`<div class="city"><h3>${t('map.otras')}</h3><p style="margin:0;color:var(--mute)">${OTH.map(o=>o[0]).join(' · ')}</p></div>`:'')+
+ `<a class="prev" href="#${p.id}"><img src="${th(p.cv)}" alt=""><div><b>${p.n}</b><span>${p.z} · ${t('map.ver')} →</span></div></a>`;
+}
+function pick(c,pid){sel=c;selP=pid||P.find(x=>x.city===c).id;mapDraw()}
+$('#pts').addEventListener('click',e=>{const g2=e.target.closest('.pt');if(g2)pick(g2.dataset.c)});
+$('#pts').addEventListener('keydown',e=>{const g2=e.target.closest('.pt');if(g2&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g2.dataset.c)}});
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){const p=P.find(x=>x.id===b.dataset.p);pick(p.city,p.id)}if(e.target.closest('.prev'))last='mapa'});
+
+/* steps */
+function steps(){const el=$('#steps');if(!el)return;el.innerHTML=STEPS.map(([h,p])=>`<li><h3>${L(h)}</h3><p>${L(p)}</p></li>`).join('')}
+
+/* ficha */
+const fx=$('#ficha');let cur=null,gio=null;
+function openF(p){
+ cur=p;const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
+ const gl=p.gl;
+ fx.innerHTML=`<div class="fbar"><button type="button" class="bk" data-a="close">${I.l}<span>${t('fx.back')}</span></button><span class="nm">${p.n}</span><span class="pn"><a class="ib" href="#${pv.id}" aria-label="${t('fx.prev')}: ${pv.n}">${I.l}</a><a class="ib" href="#${nx.id}" aria-label="${t('fx.nextp')}: ${nx.n}">${I.r}</a></span></div>
+ <div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}" data-i="${j}"><img src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}" ${j>1?'loading="lazy"':''}></figure>`).join('')}</div>
+ ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
+ <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
+ ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
+ <div class="fb"><div><p class="lbl">${p.z}</p><h2 id="f-title" tabindex="-1">${p.n}</h2><p class="ln">${L(p.ln)}</p>${p.ds?`<h3>${t('fx.dist')}</h3><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+ <div><h3>${t('fx.ficha')}</h3><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z.replace(' · ',' ·\u00a0')}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${L(p.tl)}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
+ ${p.pr.length?`<section class="fs"><h3>${t('fx.cmp')}</h3>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
+  ${p.pl.length?`<section class="fs"><h3>${t('fx.planos')}</h3><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
+  ${p.mt&&p.mt.length?`<section class="fs"><h3>${t('fx.mat')}</h3><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.jpg" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
+  <section class="fs"><a class="nx" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
+ if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
+ fx.scrollTop=0;
+ if(p.pr.length)cmp(0);
+ const gal=$('#gal');
+ gio?.disconnect();
+ gio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)gsel(+e.target.dataset.i)},{root:gal,threshold:.6});
+ gal.querySelectorAll('figure').forEach(f=>gio.observe(f));
+ $('#f-title').focus({preventScroll:true});
+}
+let gi=0;
+function gsel(j){const gl=cur.gl;gi=j;$('#gn').textContent=`${String(j+1).padStart(2,'0')} / ${String(gl.length).padStart(2,'0')}`;{const gc=$('#gc');if(gc.textContent!==L(gl[j].c)){gc.classList.remove('sw');void gc.offsetWidth;gc.textContent=L(gl[j].c);gc.classList.add('sw')}}$('#gt').textContent=tagT(gl[j].tg);$$('#ths button').forEach((b,k)=>b.setAttribute('aria-current',k===j))}
+function ggo(j){const gal=$('#gal'),n=cur.gl.length;j=(j+n)%n;gal.children[j].scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest',inline:'center'})}
+function cmp(j){
+ const [a,b,n]=cur.pr[j],[w,h]=wh(a);
+ $('#cmpw').innerHTML=`<div class="cmp" style="--r:${(w/h).toFixed(4)}"><img src="${src(a)}" alt="${L(n)} · ${t('dia')}"><img class="nt" src="${src(b)}" alt="${L(n)} · ${t('noche')}"><span class="hd"></span><span class="lt" style="left:12px">${t('dia')}</span><span class="lt" style="right:12px">${t('noche')}</span><input type="range" min="0" max="100" value="50" aria-label="${t('dia')} / ${t('noche')}"></div>`;
+ $$('#cmpc .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===j));
+}
+function closeF(go=true){
+ if(fx.hidden)return;gio?.disconnect();fx.hidden=true;fx.innerHTML='';cur=null;document.documentElement.style.overflow='';
+ if(go){if(fromPage){fromPage=false;history.back()}else{history.replaceState(null,'',(PID?'/':location.pathname)+location.search+(last?'#'+last:''));const el=last&&document.getElementById(last);if(el)el.scrollIntoView({behavior:'auto'})}}
+}
+fx.addEventListener('click',e=>{
+ const pa=e.target.closest('a[href^="#"]');if(pa){const id=pa.getAttribute('href').slice(1);if(P.some(x=>x.id===id)){e.preventDefault();history.replaceState(null,'','#'+id);route();return}}
+ const a=e.target.closest('[data-a]');
+ if(a){const v=a.dataset.a;if(v==='close')closeF();if(v==='gp')ggo(gi-1);if(v==='gn')ggo(gi+1);return}
+ const tb=e.target.closest('#ths button');if(tb){ggo(+tb.dataset.j);return}
+ const ck=e.target.closest('#cmpc .chip');if(ck){cmp(+ck.dataset.k);return}
+ const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');lbOpen(cur.gl.map(x=>({s:src(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'})),+f.dataset.i);return}
+ const pb=e.target.closest('[data-pl]');if(pb){lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl);return}
+});
+fx.addEventListener('input',e=>{if(e.target.matches('.cmp input'))e.target.closest('.cmp').style.setProperty('--x',e.target.value+'%')});
+fx.addEventListener('keydown',e=>{if(e.target.id==='gal'){if(e.key==='ArrowRight'){e.preventDefault();ggo(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();ggo(gi-1)}}});
+
+/* lightbox */
+const lb=$('#lb');let LL=[],li=0,lret=null;
+function lbDraw(){const x=LL[li];lb.classList.remove('z');lb.innerHTML=`<div class="lbt"><span class="tl">${x.c}${LL.length>1?` · ${li+1} / ${LL.length}`:''}</span><span class="ac"><button type="button" class="ib" data-b="z" aria-label="${t('lb.zoom')}">${I.z}</button><button type="button" class="ib" data-b="x" aria-label="${t('lb.close')}">${I.x}</button></span></div><div class="lbv"><img class="${x.pap?'':'ph2'}" src="${x.s}" alt="${x.c}"></div><div class="lbb">${LL.length>1?`<button type="button" class="ib" data-b="p" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="ib" data-b="n" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>`}
+function lbOpen(list,i){LL=list;li=i;lret=document.activeElement;lb.hidden=false;lbDraw();lb.querySelector('[data-b=x]').focus()}
+function lbClose(){lb.hidden=true;lb.innerHTML='';lret?.focus?.()}
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-b]');const v=b?.dataset.b;if(v==='x')lbClose();else if(v==='p'){li=(li-1+LL.length)%LL.length;lbDraw()}else if(v==='n'){li=(li+1)%LL.length;lbDraw()}else if(v==='z'||e.target.matches('.lbv img'))lb.classList.toggle('z')});
+addEventListener('keydown',e=>{
+ if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight'&&LL.length>1){li=(li+1)%LL.length;lbDraw()}if(e.key==='ArrowLeft'&&LL.length>1){li=(li-1+LL.length)%LL.length;lbDraw()}return}
+ if(!fx.hidden&&e.key==='Escape')closeF();
+});
+
+/* form */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const ok=$('#fn').value.trim()&&/^\S+@\S+\.\S+$/.test($('#fe').value.trim());if(ok){const k=$('#fk'),tp=k.options[k.selectedIndex].text,b=[$('#fn').value.trim(),$('#fe').value.trim(),$('#fp').value.trim(),tp,'',$('#fm').value.trim()].join('\n');location.href='mailto:direccion@h-arquitectura.com?subject='+encodeURIComponent('Contacto web · '+tp)+'&body='+encodeURIComponent(b)}$('#fmsg').textContent=ok?t('f.ok'):t('f.err')});
+$('#form').addEventListener('input',()=>{$('#fmsg').textContent=''});
+
+let seqLang=()=>{};
+/* recorrido de Chateau */
+const SEQ=[['rc-1',{es:'Roof',en:'Roof'}],['rc-2',{es:'Alberca',en:'Pool'}],['rc-gym',{es:'Gimnasio',en:'Gym'}],['rc-4',{es:'Departamentos',en:'Residences'}],['rc-5',{es:'Vestíbulo de elevadores',en:'Elevator lobby'}],['rc-6',{es:'Lobby',en:'Lobby'}],['rc-acc',{es:'Acceso',en:'Entrance'}]];
+(()=>{
+ const sec=$('#recorrido'),fr=$('#seqf'),tt=$('#seqt'),bar=$('#seqb');if(!sec)return;
+ sec.style.setProperty('--n',SEQ.length);
+ fr.innerHTML=SEQ.map(([k],i)=>`<picture><source media="(max-aspect-ratio: 4/5)" data-srcset="img/${k}-m.jpg"><img data-src="img/${k}.jpg" alt="" class="${i?'':'on0'}"></picture>`).join('');
+ const ims=[...fr.querySelectorAll('img')],sources=[...fr.querySelectorAll('source')];let loaded=false,cur=-1,raf=0;
+ const lf=i=>{const im=ims[i];if(!im||!im.dataset.src||document.readyState!=='complete')return;const sc=sources[i];if(sc)sc.srcset=sc.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src};
+ const load=()=>{if(loaded)return;loaded=true;ims.forEach((_,i)=>lf(i))};
+ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))lf(0)},{rootMargin:'40% 0px'}).observe(sec);addEventListener('load',()=>{if(sec.getBoundingClientRect().top<innerHeight*1.4){lf(0);lf(1)}draw()});
+ const bars=()=>{bar.innerHTML=SEQ.map(([,n],i)=>`<li class="${i===cur?'on':''}"><span>${L(n)}</span></li>`).join('')};
+ const sm=x=>x<0?0:x>1?1:x*x*(3-2*x);const PT=matchMedia('(max-aspect-ratio: 4/5)');
+ function draw(){raf=0;
+  const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot))),f=p*(SEQ.length-1);
+  const k=Math.floor(f),u=f-k,mix=sm((u-.3)/.4);if(r.top<innerHeight){lf(k);lf(k+1);lf(k+2)}
+  ims.forEach((im,i)=>{let o=i===k?1-mix:i===k+1?mix:0;if(k>=SEQ.length-1)o=i===SEQ.length-1?1:0;
+   im.style.opacity=o;const near=i===k||i===k+1;im.style.visibility=near||o>0?'visible':'hidden';im.style.willChange=near?'opacity,transform':'auto';
+   if(PT.matches)im.style.transform='';else if(!RM.matches){const lp=Math.min(1,Math.max(0,f-i+.5));im.style.transform=`translate3d(0,${(.5-lp)*3}%,0) scale(${1.07-.05*lp})`}});
+  const a=Math.round(f);if(a!==cur){cur=a;tt.style.opacity=0;setTimeout(()=>{tt.textContent=L(SEQ[cur][1]);tt.style.opacity=1},180);bars()}
+ }
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
+ addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(draw)});
+ seqLang=()=>{tt.textContent=L(SEQ[Math.max(0,cur)][1]);bars()};
+ draw();
+})();
+
+/* language */
+function applyLang(){
+ document.documentElement.lang=lang;
+ $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $$('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ filters();cards();mapDraw();steps();heroCap();drawDots();seqLang();
+ if(cur){const s=gi;openF(cur);if(s)ggo(s)}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;try{localStorage.setItem('h-lang',lang)}catch(x){}applyLang()}});
+
+/* routing */
+let fromPage=false;
+/* cada proyecto tiene su dirección propia (/chateau-reforma/) para Google y WhatsApp */
+const PID=(()=>{const m=location.pathname.match(/^\/([a-z0-9-]+)\/?$/);return m&&P.some(x=>x.id===m[1])?m[1]:''})();
+function route(e){const id=location.hash.slice(1)||(PID&&new RegExp('^/'+PID+'/?$').test(location.pathname)?PID:'');const p=P.find(x=>x.id===id);if(p){if(e&&fx.hidden)fromPage=true;openF(p)}else{fromPage=false;closeF(false)}}
+addEventListener('hashchange',route);
+/* ligas a secciones: se desplaza sin agregar pasos al historial */
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest('a[href^="#"]');if(!a||fx.contains(a))return;const id=a.getAttribute('href').slice(1);if(P.some(x=>x.id===id))return;const el=id==='top'?null:document.getElementById(id);if(id!=='top'&&!el)return;e.preventDefault();const bh=RM.matches?'auto':'smooth';if(el)el.scrollIntoView({behavior:bh,block:'start'});else scrollTo({top:0,behavior:bh});history.replaceState(null,'',location.pathname+location.search+(el?'#'+id:''))});
+/* al recargar, siempre a la página principal, arriba */
+try{const nt=performance.getEntriesByType('navigation')[0];if(nt&&nt.type==='reload'){if('scrollRestoration' in history)history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true})}}catch(x){}
+/* versión: si el navegador guardó una copia vieja de la página, trae la nueva */
+(()=>{if(!/(^|\.)h-arquitectura\.com$/.test(location.hostname))return;const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)}
+fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===VER)return;const k='h-ver-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(x){return}location.replace((PID?'/':location.pathname)+'?v='+encodeURIComponent(j.v)+(location.hash||(PID?'#'+PID:'')))}).catch(()=>{})})();
+addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Proyecto:p.n,Zona:p.z,Tipología:L(p.tl),Estatus:L(ST[p.st]),Alcance:L(p.al),Liga:'#'+p.id}))));
+applyLang();run();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
