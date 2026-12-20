@@ -751,11 +751,13 @@ let fs='all',ft='all',last='proyectos';
 
 /* hero */
 const slides=$('#slides'),dots=$('#dots'),hl=$('#hlink');
-slides.innerHTML=HS.map(([k],i)=>`<div class="slide${i?'':' on'}"><img src="${src(k)}" srcset="${ss(k)}" sizes="(max-width:760px) 115vh, 92vw" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
+slides.innerHTML=HS.map(([k],i)=>`<div class="slide${i?'':' on'}"><img ${i?'data-':''}src="${src(k)}" ${i?'data-':''}srcset="${ss(k)}" sizes="(max-width:760px) 115vh, 92vw" alt="" ${i?'':'fetchpriority="high"'}></div>`).join('');
+const hLoad=j=>{const im=$$('.slide img')[(j+HS.length)%HS.length];if(im&&im.dataset.src){im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src}};
+addEventListener('load',()=>setTimeout(()=>hLoad(1),1200));
 let hi=0,paused=RM.matches,timer=null;
 function drawDots(){dots.innerHTML=HS.map((_,i)=>`<button type="button" aria-label="${t('slide')} ${i+1}" aria-current="${i===hi}"></button>`).join('')+`<button type="button" class="pp" aria-label="${paused?t('play'):t('pause')}">${paused?I.pl:I.pa}</button>`}
 function heroCap(){const p=P.find(x=>x.id===HS[hi][1]);hl.textContent=`${p.n} · ${p.z}`;hl.href='#'+p.id;const hg=$('#hgo');if(hg){hg.href='#'+p.id;hg.setAttribute('aria-label',`${t('hero.ver')}: ${p.n}`)}}
-function show(i){hi=(i+HS.length)%HS.length;$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===hi));heroCap();drawDots()}
+function show(i){hi=(i+HS.length)%HS.length;hLoad(hi);hLoad(hi+1);$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===hi));heroCap();drawDots()}
 function run(){clearInterval(timer);if(!paused)timer=setInterval(()=>show(hi+1),6500)}
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('pp')){paused=!paused;drawDots();run();return}show([...dots.children].indexOf(b));run()});
 hl.addEventListener('click',()=>{last=''});
@@ -916,14 +918,15 @@ const SEQ=[['seq-1',{es:'Roof',en:'Roof'}],['seq-2',{es:'Alberca',en:'Pool'}],['
  sec.style.setProperty('--n',SEQ.length);
  fr.innerHTML=SEQ.map(([k],i)=>`<picture><source media="(max-aspect-ratio: 4/5)" data-srcset="img/${k}-v.jpg"><img data-src="img/${k}.jpg" alt="" class="${i?'':'on0'}"></picture>`).join('');
  const ims=[...fr.querySelectorAll('img')],sources=[...fr.querySelectorAll('source')];let loaded=false,cur=-1,raf=0;
- const load=()=>{if(loaded)return;loaded=true;sources.forEach(x=>{x.srcset=x.dataset.srcset});ims.forEach(im=>{im.src=im.dataset.src})};
- new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150% 0px'}).observe(sec);
+ const lf=i=>{const im=ims[i];if(!im||!im.dataset.src)return;const sc=sources[i];if(sc)sc.srcset=sc.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src};
+ const load=()=>{if(loaded)return;loaded=true;ims.forEach((_,i)=>lf(i))};
+ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lf(0);lf(1)}},{rootMargin:'120% 0px'}).observe(sec);
  const bars=()=>{bar.innerHTML=SEQ.map(([,n],i)=>`<li class="${i===cur?'on':''}"><span>${L(n)}</span></li>`).join('')};
  const sm=x=>x<0?0:x>1?1:x*x*(3-2*x);
  function draw(){raf=0;
   const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;
   const p=Math.min(1,Math.max(0,-r.top/Math.max(1,tot))),f=p*(SEQ.length-1);
-  const k=Math.floor(f),u=f-k,mix=sm((u-.3)/.4);
+  const k=Math.floor(f),u=f-k,mix=sm((u-.3)/.4);if(r.top<innerHeight){lf(k);lf(k+1);lf(k+2)}
   ims.forEach((im,i)=>{let o=i===k?1-mix:i===k+1?mix:0;if(k>=SEQ.length-1)o=i===SEQ.length-1?1:0;
    im.style.opacity=o;
    if(!RM.matches){const lp=Math.min(1,Math.max(0,f-i+.5));im.style.transform=`translate3d(0,${(.5-lp)*3}%,0) scale(${1.07-.05*lp})`}});
