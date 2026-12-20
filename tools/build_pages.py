@@ -65,3 +65,25 @@ urls=[SITE+'/']+[f'{SITE}/{i}/' for i in ORD]
 xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n'
 open(os.path.join(ROOT,'sitemap.xml'),'w').write(xml)
 print(f'{len(ORD)} paginas de proyecto, og y sitemap listos')
+
+# Versiones WebP (la web las usa; mismas medidas, ~30 % menos peso). Se generan solas para cada .jpg
+# de img/ y planos/ que no tenga su .webp al día, y se borran las .webp que ya no tengan .jpg.
+# og/ e img/og.jpg se quedan en JPG porque WhatsApp y redes los leen mejor.
+def _webp(d):
+    from concurrent.futures import ProcessPoolExecutor
+    folder=os.path.join(ROOT,d); todo=[]
+    for f in os.listdir(folder):
+        if f.endswith('.webp') and not os.path.exists(os.path.join(folder,f[:-5]+'.jpg')):
+            os.remove(os.path.join(folder,f))
+        if not f.endswith('.jpg') or f=='og.jpg': continue
+        j=os.path.join(folder,f); w=j[:-4]+'.webp'
+        if not os.path.exists(w) or os.path.getmtime(w)<os.path.getmtime(j): todo.append((j,w))
+    with ProcessPoolExecutor() as ex: list(ex.map(_one_webp,todo))
+    return len(todo)
+def _one_webp(a):
+    j,w=a; im=Image.open(j); im.load()
+    im.save(w,'WEBP',quality=80 if j.endswith('-t.jpg') else 85,method=4)
+if __name__=='__main__':
+    nw=sum(_webp(d) for d in ('img','planos'))
+    print(f'{nw} imagenes WebP nuevas o actualizadas')
+
