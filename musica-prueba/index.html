@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Música · H-Arquitectura</title>
+<link rel="icon" href="/img/logo-hm.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Inter';font-weight:300;font-display:swap;src:url(/fonts/inter-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:300;font-display:swap;src:url(/fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
+:root{color-scheme:light;--bg:#F3EFE8;--ink:#1E1B18;--txt:#4A443E;--mute:#6E655B;--line:#E4DDD2;--taupe:#6B6157}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:300 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:640px;margin:0 auto;padding:56px 22px 64px}
+.k{font:400 11px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe)}
+h1{font:300 40px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin:14px 0 10px}
+.lead{color:var(--mute);margin-bottom:34px}
+.it{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.it:last-child{border-bottom:1px solid var(--line)}
+.n{font:400 11px/1 Inter;letter-spacing:.18em;color:var(--taupe);margin-bottom:8px}
+.t{font:300 24px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
+.m{font-size:13px;color:var(--mute);margin-top:4px}
+.p{width:52px;height:52px;border-radius:50%;border:1px solid var(--taupe);background:none;color:var(--taupe);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.p svg{width:16px;height:16px}
+.p .pa{display:none}.on .p{background:var(--taupe);color:var(--bg)}.on .p .pl{display:none}.on .p .pa{display:block}
+.bar{height:1px;background:var(--line);margin-top:12px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--taupe)}
+.cr{font-size:11px;color:var(--mute);margin-top:30px;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="w">
+<p class="k">H-Arquitectura · Música</p>
+<h1>Escoge la música de la página</h1>
+<p class="lead">Cinco piezas más luminosas que las de hoy. Escucha unos segundos de cada una y dime cuál te gusta.</p>
+<div id="l"></div>
+<p class="cr">Grabaciones libres de Wikimedia Commons: Kimiko Ishizaka (CC0), Patrizia Prati (CC BY-SA 4.0), Martha Goldstein y Musopen (dominio público).</p>
+</main>
+<script>
+const W='https://upload.wikimedia.org/wikipedia/commons/';
+const L=[
+ {t:'Bach · Aria',m:'Variaciones Goldberg. Serena y luminosa.',u:W+'5/59/Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations%2C_BWV_988_%28Piano%29_-_01_Aria.mp3'},
+ {t:'Debussy · Arabesque n.º 1',m:'Fluida, clara, con movimiento.',u:W+'transcoded/0/0f/Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg/Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg.mp3'},
+ {t:'Chopin · Nocturno op. 9 n.º 2',m:'Romántico y elegante.',u:W+'transcoded/5/5c/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg/Frederic_Chopin_-_Nocturne_Eb_major_Opus_9%2C_number_2.ogg.mp3'},
+ {t:'Bach · Preludio en do mayor',m:'Ordenado y tranquilo, como una retícula.',u:W+'transcoded/b/b6/Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier%2C_Book_1_-_01_Prelude_No._1_in_C_major%2C_BWV_846.ogg/Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier%2C_Book_1_-_01_Prelude_No._1_in_C_major%2C_BWV_846.ogg.mp3'},
+ {t:'Schumann · Träumerei',m:'Íntima y cálida.',u:W+'transcoded/0/06/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg/Robert_Schumann_-_scenes_from_childhood%2C_op._15_-_vii._dreaming.ogg.mp3'}];
+const PL='<svg class="pl" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor"/></svg>';
+const l=document.getElementById('l');let cur=null;
+L.forEach((x,i)=>{const d=document.createElement('div');d.className='it';
+ d.innerHTML=`<button class="p" type="button" aria-label="Escuchar ${x.t}">${PL}</button><div><p class="n">${String(i+1).padStart(2,'0')}</p><p class="t">${x.t}</p><p class="m">${x.m}</p><div class="bar"><i></i></div></div>`;
+ const a=new Audio();a.preload='none';a.src=x.u;a.setAttribute('playsinline','');x.a=a;x.d=d;
+ a.addEventListener('timeupdate',()=>{if(a.duration)d.querySelector('.bar i').style.width=(a.currentTime/a.duration*100)+'%'});
+ a.addEventListener('pause',()=>d.classList.remove('on'));a.addEventListener('play',()=>d.classList.add('on'));
+ d.querySelector('.p').addEventListener('click',()=>{if(!a.paused){a.pause();return}if(cur&&cur!==a)cur.pause();cur=a;a.play().catch(()=>{})});
+ l.appendChild(d)});
+</script>
+</body>
+</html>
