@@ -14,7 +14,7 @@ NOINDEX='<meta name="robots" content="noindex, nofollow">\n'
 if NOINDEX in s or NOINDEX.strip() in s:
     s=s.replace(NOINDEX,'').replace(NOINDEX.strip(),'')
     open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(s)
-# Portadas del carrusel (HS): recorte vertical -cel para el celular (mismos pixeles del original, centrado, 4:5)
+# Portadas del carrusel (HS): recorte vertical -cel para el celular (mismos pixeles del original, centrado, 4:5, maximo 1200 px de ancho: un iPhone a 3x no pide mas)
 # y precarga de la primera portada: -m en la compu (link id="lcp") y -cel en el celular (link id="lcpc").
 _hs=re.search(r"const HS=(\[.*?\]);",s)
 if _hs:
@@ -24,7 +24,9 @@ if _hs:
         _src=os.path.join(ROOT,'img',_e[0]+'.jpg'); _dst=os.path.join(ROOT,'img',_e[0]+'-cel.jpg')
         if os.path.isfile(_src) and (not os.path.isfile(_dst) or os.path.getmtime(_dst)<os.path.getmtime(_src)):
             _im=Image.open(_src).convert('RGB'); _W,_H=_im.size; _w=min(_W,round(_H*0.8)); _x=(_W-_w)//2
-            _im.crop((_x,0,_x+_w,_H)).save(_dst,quality=90,subsampling=0)
+            _c=_im.crop((_x,0,_x+_w,_H))
+            if _c.size[0]>1200: _c=_c.resize((1200,round(_c.size[1]*1200/_c.size[0])),Image.LANCZOS)
+            _c.save(_dst,quality=90,subsampling=0)
     _k=_HS[0][0]; _fit=len(_HS[0])>2 and _HS[0][2]=='fit'
     _w=Image.open(os.path.join(ROOT,'img',_k+'.jpg')).size[0]
     _pc=f'img/{_k}{"-m" if _w>1700 else ""}.webp'
@@ -102,7 +104,7 @@ def _webp(d):
     return len(todo)
 def _one_webp(a):
     j,w=a; im=Image.open(j); im.load()
-    im.save(w,'WEBP',quality=80 if j.endswith('-t.jpg') else 85,method=4)
+    im.save(w,'WEBP',quality=80 if j.endswith(('-t.jpg','-cel.jpg')) else 85,method=4)
 if __name__=='__main__':
     nw=sum(_webp(d) for d in ('img','planos'))
     print(f'{nw} imagenes WebP nuevas o actualizadas')
