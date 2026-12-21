@@ -281,8 +281,9 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 
 <style>
 .mapb{background:var(--stone)}
-.mapg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:start}
+.mapg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;align-items:start}
 .mapsvg{width:100%;height:auto;overflow:visible}
+@media(min-width:861px){.mapg>div:first-child{position:sticky;top:110px}}
 .mapsvg .mx{fill:var(--bg);stroke:var(--line);stroke-width:.5}
 .pt{cursor:pointer}
 .pt circle.d{fill:var(--ink)}
@@ -291,20 +292,21 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 .pt text{font:400 7px var(--sans);fill:var(--ink)}
 .po circle{fill:var(--mute)}
 .po text{font:400 5.2px var(--sans);fill:var(--mute)}
-.ctab{display:flex;flex-wrap:wrap;gap:0 22px}
-.ctab button{min-height:36px;padding:0;background:none;border:0;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);cursor:pointer}
-.ctab button sup{font-size:9px;letter-spacing:0;margin-left:4px}
-.ctab button:hover,.ctab button[aria-pressed=true]{color:var(--ink)}
-.ctab button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.cps{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 26px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-.cps button{display:inline-flex;align-items:baseline;min-height:40px;padding:0;background:none;border:0;font:400 20px/1.3 var(--serif);color:var(--mute);cursor:pointer;text-align:left}
-.cps button:hover .nm,.cps button[aria-pressed=true] .nm{color:var(--ink)}
-.cps button[aria-pressed=true] .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-@media(max-width:760px){.ctab{gap:0 18px}.cps{gap:0 18px;margin-top:14px}.cps button{font-size:18px;min-height:36px}}
-.prev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-top:20px;padding:14px;background:var(--bg);text-decoration:none}
-.prev img{width:120px;height:80px;object-fit:cover}
-.prev b{display:block;font:400 26px/1.1 var(--serif)}
-.prev span{font-size:14px;color:var(--mute)}
+.city{border-bottom:1px solid var(--line)}
+.city:first-child{border-top:1px solid var(--line)}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:18px;align-items:center;width:100%;min-height:62px;padding:0;background:none;border:0;text-align:left;color:var(--ink);cursor:pointer}
+.ch .cn{font:400 24px/1.2 var(--serif)}
+.ch .cc{font:400 12px/1 var(--sans);letter-spacing:.08em;color:var(--mute)}
+.ch i{position:relative;width:14px;height:14px}
+.ch i::before,.ch i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor}
+.ch i::after{transform:rotate(90deg);transition:transform .3s}
+.city.open .ch i::after{transform:none}
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;padding:0 0 20px;animation:psIn .45s ease}
+.ps a{display:flex;align-items:center;min-height:42px;border-top:1px solid var(--line);font:400 18px/1.25 var(--serif);color:var(--mute);text-decoration:none}
+.ps a:hover{color:var(--ink)}
+@keyframes psIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ps{animation:none}}
+@media(max-width:760px){.ch{min-height:56px}.ch .cn{font-size:22px}.ps{gap:0 18px}.ps a{font-size:16px;min-height:40px}}
 @media(max-width:860px){.mapg{grid-template-columns:1fr;gap:12px}}
 </style>
 <section class="band mapb" id="mapa" aria-labelledby="map-h">
@@ -525,7 +527,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612210026';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612210042';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -915,19 +917,16 @@ grid.addEventListener('click',e=>{if(e.target.closest('.card'))last='proyectos'}
 $('#gmb').addEventListener('click',()=>{showAll=true;cards()});
 
 /* map */
-let sel='cdmx',selP='chateau-reforma';
+let sel=null;
 function mapDraw(){
  $('#pts').innerHTML=OTH.map(([n,x,y])=>`<g class="po"><circle cx="${x}" cy="${y}" r="1.6"/></g>`).join('')+
  Object.entries(CITY).map(([k,c])=>`<g class="pt${k===sel?' sel':''}" data-c="${k}" tabindex="0" role="button" aria-label="${L(c.n)}"><circle class="r" cx="${c.x}" cy="${c.y}" r="6"/><circle class="d" cx="${c.x}" cy="${c.y}" r="3"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.a}">${L(c.n)}</text></g>`).join('');
- const p=P.find(x=>x.id===selP);
- $('#clist').innerHTML=`<div class="ctab" role="group" aria-label="${t('map.title')}">${Object.entries(CITY).map(([k,c])=>`<button type="button" data-c="${k}" aria-pressed="${k===sel}"><span>${L(c.n)}</span><sup>${P.filter(x=>x.city===k).length}</sup></button>`).join('')}</div>`+
- `<div class="cps">${P.filter(x=>x.city===sel).map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${x.id===selP}"><span class="nm">${x.n}</span></button>`).join('')}</div>`+
- `<a class="prev" href="#${p.id}"><img src="${th(p.cv)}" alt=""><div><b>${p.n}</b><span>${p.z} · ${t('map.ver')} →</span></div></a>`;
+ $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>{const ps=P.filter(x=>x.city===k),o=k===sel;return `<div class="city${o?' open':''}"><button type="button" class="ch" data-c="${k}" aria-expanded="${o}"><span class="cn">${L(c.n)}</span><span class="cc">${ps.length}</span><i aria-hidden="true"></i></button>${o?`<div class="ps">${ps.map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div>`:''}</div>`}).join('');
 }
-function pick(c,pid){sel=c;selP=pid||P.find(x=>x.city===c).id;mapDraw()}
+function pick(c,tog){sel=tog&&sel===c?null:c;mapDraw()}
 $('#pts').addEventListener('click',e=>{const g2=e.target.closest('.pt');if(g2)pick(g2.dataset.c)});
 $('#pts').addEventListener('keydown',e=>{const g2=e.target.closest('.pt');if(g2&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g2.dataset.c)}});
-$('#clist').addEventListener('click',e=>{const cb=e.target.closest('[data-c]');if(cb){pick(cb.dataset.c);return}const b=e.target.closest('[data-p]');if(b){const p=P.find(x=>x.id===b.dataset.p);pick(p.city,p.id)}if(e.target.closest('.prev'))last='mapa'});
+$('#clist').addEventListener('click',e=>{const cb=e.target.closest('.ch');if(cb){pick(cb.dataset.c,1);return}if(e.target.closest('.ps a'))last='mapa'});
 
 /* steps */
 function steps(){const el=$('#steps');if(!el)return;el.innerHTML=STEPS.map(([h,p])=>`<li><h3>${L(h)}</h3><p>${L(p)}</p></li>`).join('')}
