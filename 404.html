@@ -458,9 +458,10 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .ib{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:1px solid var(--line)}
 .fbar .pn{display:flex;gap:6px}
 .galw{position:relative}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0;height:clamp(300px,72vh,820px);background:var(--stone);display:flex;align-items:center;justify-content:center}
+.gal{position:relative;height:clamp(300px,72vh,820px);outline-offset:-2px}
+.gal figure{position:absolute;inset:0;margin:0;background:var(--stone);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+.gal figure.on{opacity:1;pointer-events:auto;z-index:1}
+.gal.man figure{transition-duration:.7s}
 .gal img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-in}
 .gal figure.pap{background:#F3EFE8}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;display:grid;place-items:center;background:rgba(243,239,232,.88);color:var(--ink);border:0}
@@ -511,7 +512,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .nx img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
 .nx div{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:center;gap:10px}
 .nx b{font:300 clamp(36px,4vw,56px)/1 var(--serif)}
-@media(max-width:860px){.gal figure{height:min(58vh,520px)}.fb{grid-template-columns:1fr;gap:40px}.mat{grid-template-columns:repeat(3,minmax(0,1fr))}.nx{grid-template-columns:1fr}.gnav{display:none}.fbar .nm{display:none}}
+@media(max-width:860px){.gal{height:min(58vh,520px)}.fb{grid-template-columns:1fr;gap:40px}.mat{grid-template-columns:repeat(3,minmax(0,1fr))}.nx{grid-template-columns:1fr}.gnav{display:none}.fbar .nm{display:none}}
 .lb{position:fixed;inset:0;z-index:60;background:rgba(18,16,13,.97);color:#F3EFE8;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .lbt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--g)}
 .lbt .ib{border-color:rgba(243,239,232,.3);color:#F3EFE8}
@@ -532,7 +533,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"gal-sal":[2496,1664],"gal-com":[2474,1664],"gal-est":[2474,1664],"gal-rec2":[2474,1664],"gal-rec1":[2474,1664],"til-pas":[2576,1932],"til-pri":[2576,1932],"til-sal":[2576,1932],"til-cir":[2576,1932],"til-ofi":[2576,1932],"til-acc":[2576,1932],"mid-f1":[2576,1932],"mid-f2":[2576,1932],"mid-f3":[2576,1932],"mid-f4":[1520,652],"mid-f5":[1600,848],"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612221228';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612221313';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -971,7 +972,7 @@ function openF(p){
  cur=p;lastP=p.n;pgv('/'+p.id+'/',p.n+' · H-Arquitectura');const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
  const gl=p.gl;
  fx.innerHTML=`<div class="fbar"><button type="button" class="bk" data-a="close">${I.l}<span>${t('fx.back')}</span></button><span class="nm">${p.n}</span><span class="pn"><a class="ib" href="#${pv.id}" aria-label="${t('fx.prev')}: ${pv.n}">${I.l}</a><a class="ib" href="#${nx.id}" aria-label="${t('fx.nextp')}: ${nx.n}">${I.r}</a></span></div>
- <div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}" data-i="${j}"><img src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}" ${j>1?'loading="lazy"':''}></figure>`).join('')}</div>
+ <div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}${j?'':' on'}" data-i="${j}"><img ${j>1?'data-':''}src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${j>1?'data-':''}${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}"></figure>`).join('')}</div>
  ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
@@ -984,22 +985,27 @@ function openF(p){
  if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
  fx.scrollTop=0;
  if(p.pr.length)cmp(0);
- const gal=$('#gal');
- gio?.disconnect();
- gio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)gsel(+e.target.dataset.i)},{root:gal,threshold:.6});
- gal.querySelectorAll('figure').forEach(f=>gio.observe(f));
+ const gal=$('#gal');gi=0;
+ /* deslizar con el dedo, como en la portada */
+ let gx=null,gy=0;gal.addEventListener('touchstart',e=>{const q=e.changedTouches[0];gx=q.clientX;gy=q.clientY},{passive:true});
+ gal.addEventListener('touchend',e=>{if(gx===null)return;const q=e.changedTouches[0],dx=q.clientX-gx,dy=q.clientY-gy;gx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)ggo(gi+(dx<0?1:-1))},{passive:true});
+ grun();
  $('#f-title').focus({preventScroll:true});
 }
-let gi=0;
+let gi=0,gT=null;
 function gsel(j){const gl=cur.gl;gi=j;$('#gn').textContent=`${String(j+1).padStart(2,'0')} / ${String(gl.length).padStart(2,'0')}`;{const gc=$('#gc');if(gc.textContent!==L(gl[j].c)){gc.classList.remove('sw');void gc.offsetWidth;gc.textContent=L(gl[j].c);gc.classList.add('sw')}}$('#gt').textContent=tagT(gl[j].tg);$$('#ths button').forEach((b,k)=>b.setAttribute('aria-current',k===j))}
-function ggo(j){const gal=$('#gal'),n=cur.gl.length;j=(j+n)%n;gal.children[j].scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest',inline:'center'})}
+/* la galería de cada proyecto corre igual que la portada: cambia sola cada 6.5 s con fundido de 1.6 s; a mano, fundido de 0.7 s y el conteo vuelve a empezar */
+function gLoad(j){const g=$('#gal'),n=cur.gl.length,im=g&&g.children[(j+n)%n]?.querySelector('img');if(im&&im.dataset.src){if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src;delete im.dataset.src;delete im.dataset.srcset}}
+function gshow(j,manual){const g=$('#gal');if(!g||!cur)return;const n=cur.gl.length;j=(j+n)%n;gi=j;gLoad(j);gLoad(j+1);if(manual){g.classList.add('man');clearTimeout(gshow.t);gshow.t=setTimeout(()=>g.classList.remove('man'),900)}[...g.children].forEach((f,k)=>f.classList.toggle('on',k===j));gsel(j)}
+function grun(){clearInterval(gT);if(!cur||cur.gl.length<2||RM.matches)return;gT=setInterval(()=>{if(fx.hidden||!lb.hidden||document.hidden)return;const g=$('#gal');if(!g)return;const r=g.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;gshow(gi+1)},6500)}
+function ggo(j){gshow(j,true);grun()}
 function cmp(j){
  const [a,b,n]=cur.pr[j],[w,h]=wh(a);
  $('#cmpw').innerHTML=`<div class="cmp" style="--r:${(w/h).toFixed(4)}"><img src="${src(a)}" alt="${L(n)} · ${t('dia')}"><img class="nt" src="${src(b)}" alt="${L(n)} · ${t('noche')}"><span class="hd"></span><span class="lt" style="left:12px">${t('dia')}</span><span class="lt" style="right:12px">${t('noche')}</span><input type="range" min="0" max="100" value="50" aria-label="${t('dia')} / ${t('noche')}"></div>`;
  $$('#cmpc .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===j));
 }
 function closeF(go=true){
- if(fx.hidden)return;gio?.disconnect();fx.hidden=true;fx.innerHTML='';cur=null;pgv('/','H-Arquitectura');document.documentElement.style.overflow='';
+ if(fx.hidden)return;gio?.disconnect();clearInterval(gT);fx.hidden=true;fx.innerHTML='';cur=null;pgv('/','H-Arquitectura');document.documentElement.style.overflow='';
  if(go){if(fromPage){fromPage=false;history.back()}else{history.replaceState(null,'',(PID?'/':location.pathname)+location.search+(last?'#'+last:''));const el=last&&document.getElementById(last);if(el)el.scrollIntoView({behavior:'auto'})}}
 }
 fx.addEventListener('click',e=>{
@@ -1012,7 +1018,6 @@ fx.addEventListener('click',e=>{
  const pb=e.target.closest('[data-pl]');if(pb){lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl);return}
 });
 fx.addEventListener('input',e=>{if(e.target.matches('.cmp input'))e.target.closest('.cmp').style.setProperty('--x',e.target.value+'%')});
-fx.addEventListener('keydown',e=>{if(e.target.id==='gal'){if(e.key==='ArrowRight'){e.preventDefault();ggo(gi+1)}if(e.key==='ArrowLeft'){e.preventDefault();ggo(gi-1)}}});
 
 /* lightbox */
 const lb=$('#lb');let LL=[],li=0,lret=null;
@@ -1022,7 +1027,15 @@ function lbClose(){lb.hidden=true;lb.innerHTML='';lret?.focus?.()}
 lb.addEventListener('click',e=>{const b=e.target.closest('[data-b]');const v=b?.dataset.b;if(v==='x')lbClose();else if(v==='p'){li=(li-1+LL.length)%LL.length;lbDraw()}else if(v==='n'){li=(li+1)%LL.length;lbDraw()}else if(v==='z'||e.target.matches('.lbv img'))lb.classList.toggle('z')});
 addEventListener('keydown',e=>{
  if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight'&&LL.length>1){li=(li+1)%LL.length;lbDraw()}if(e.key==='ArrowLeft'&&LL.length>1){li=(li-1+LL.length)%LL.length;lbDraw()}return}
- if(!fx.hidden&&e.key==='Escape')closeF();
+ if(fx.hidden)return;
+ if(e.key==='Escape'){closeF();return}
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ const tg=e.target;if(tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable]'))return;
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&cur&&cur.gl.length>1){e.preventDefault();ggo(gi+(e.key==='ArrowRight'?1:-1));return}
+ if(e.key===' '&&tg&&tg.closest&&tg.closest('button,a'))return;
+ const h=fx.clientHeight,st={ArrowDown:72,ArrowUp:-72,PageDown:h*.85,PageUp:-h*.85,' ':(e.shiftKey?-1:1)*h*.85,Home:-1e7,End:1e7}[e.key];
+ if(st===undefined)return;
+ e.preventDefault();fx.scrollBy({top:st,behavior:(RM.matches||e.key.startsWith('Arrow'))?'auto':'smooth'});
 });
 
 /* form */
