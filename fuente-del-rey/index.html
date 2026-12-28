@@ -351,7 +351,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 .pt text.co{font:400 4.4px var(--sans);fill:var(--mute);letter-spacing:.06em;opacity:0;transition:opacity .35s ease}
 .pt.hv text.co,.pt.sel text.co{opacity:1}
 /* coordenadas en el pie */
-.ft .coo{margin:-12px 0 0;font:300 11px var(--sans);letter-spacing:.22em;color:var(--mute)}
+.ft .coo{margin:-12px 0 0;padding-left:.22em;font:300 11px var(--sans);letter-spacing:.22em;color:var(--mute)}
 .figs dd{font-variant-numeric:tabular-nums}
 </style>
 <section class="band" id="proyectos" aria-labelledby="pr-h">
@@ -516,7 +516,8 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 22px}
 .fnav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .ft p{margin:20px auto 0;font-size:12px;color:var(--mute);max-width:60ch}
-.ft .fnav{justify-content:center;gap:4px 36px}
+.ft .fnav{display:grid;grid-template-columns:repeat(5,132px);justify-content:center;gap:4px 0}
+.ft .fnav a{justify-content:center;padding-left:.2em}
 .ft .fnav a{font:400 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--txt)}
 .ft .lang{margin:0;justify-content:center}
 .ft .mus{margin:28px auto 0;max-width:60ch}
@@ -624,6 +625,16 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .mk.rt>div{grid-column:2}
 .mk p{margin:12px 0 0;font:300 clamp(26px,2.6vw,38px)/1.18 var(--serif);color:var(--ink);max-width:22ch;text-wrap:balance}
 @media(max-width:760px){.mk{grid-template-columns:1fr;gap:28px}.mk>div,.mk.two>div:nth-of-type(2),.mk.rt>div{grid-column:1}}
+
+/* rendimiento: nada se anima detrás de la ficha ni fuera de pantalla */
+html.fxo .slide.on img,html.hoff .slide.on img{animation-play-state:paused}
+html.fxo .pt .pl,html.moff .pt .pl{animation-play-state:paused}
+html.fxo .snd i b{animation-play-state:paused}
+html.fxo .hero,html.fxo .mapb{visibility:hidden}
+/* visor: café oscuro como el recorrido, entra con fundido */
+.lb{background:#2D2620}
+.lb:not([hidden]){animation:lbIn .28s ease both}
+@keyframes lbIn{from{opacity:0}}
 </style>
 <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-title" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden></div>
@@ -632,7 +643,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"gal-sal":[2496,1664],"gal-com":[2474,1664],"gal-est":[2474,1664],"gal-rec2":[2474,1664],"gal-rec1":[2474,1664],"til-pas":[2576,1932],"til-pri":[2576,1932],"til-sal":[2576,1932],"til-cir":[2576,1932],"til-ofi":[2576,1932],"til-acc":[2576,1932],"mid-f1":[2576,1932],"mid-f2":[2576,1932],"mid-f3":[2576,1932],"mid-f4":[1520,652],"mid-f5":[1600,848],"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272155';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272204';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -971,7 +982,10 @@ let hi=0,paused=RM.matches,timer=null;
 function drawDots(){if($('.hnav.hprev'))navLbl();dots.innerHTML=HS.map((_,i)=>`<button type="button" aria-label="${t('slide')} ${i+1}" aria-current="${i===hi}"></button>`).join('')+`<button type="button" class="pp" aria-label="${paused?t('play'):t('pause')}">${paused?I.pl:I.pa}</button>`}
 function heroCap(){const p=P.find(x=>x.id===HS[hi][1]);hl.textContent=`${p.n} · ${p.z}`;hl.href='#'+p.id;const hg=$('#hgo');if(hg){hg.href='#'+p.id;hg.setAttribute('aria-label',`${t('hero.ver')}: ${p.n}`)}}
 function show(i){hi=(i+HS.length)%HS.length;hLoad(hi);hLoad(hi+1);$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===hi));heroCap();drawDots()}
-function run(){clearInterval(timer);if(document.readyState!=='complete'){addEventListener('load',run,{once:true});return}if(!paused)timer=setInterval(()=>show(hi+1),6500)}
+/* la portada no cambia de foto si la ficha está abierta, si la portada está fuera de pantalla o si la pestaña está oculta */
+let hOff=false;
+function run(){clearInterval(timer);if(document.readyState!=='complete'){addEventListener('load',run,{once:true});return}if(!paused)timer=setInterval(()=>{if(hOff||document.hidden||!$('#ficha').hidden)return;show(hi+1)},6500)}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{hOff=!es[0].isIntersecting;document.documentElement.classList.toggle('hoff',hOff)}).observe($('.hero'));
 const man=()=>{slides.classList.add('man');clearTimeout(man.t);man.t=setTimeout(()=>slides.classList.remove('man'),900)};
 const hgoTo=d=>{man();show(hi+d);run()};
 dots.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('pp')){paused=!paused;drawDots();run();return}man();show([...dots.children].indexOf(b));run()});
@@ -1063,7 +1077,7 @@ function cards(){
  const lim=!showAll&&fs==='all'&&ft==='all',full=all.length,ls=lim?all.slice(0,12):all;
  const rr=k=>{const [w,h]=wh(k);return Math.min(1.6,Math.max(.66,w/h)).toFixed(3)};
  const tg=p=>(p.gl.find(x=>x.k===p.cv)||p.gl[0]).tg;
- grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph" data-cur="v"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.sh||p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
+ grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph" data-cur="v"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy" decoding="async">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy" decoding="async">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.sh||p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
  requestAnimationFrame(()=>window.rv&&rv($$('#grid .card')));
  const gm=$('#gmore');gm.hidden=!(lim&&full>ls.length);$('#gmb').textContent=t('g.mas');
  span();
@@ -1093,6 +1107,7 @@ function mapDraw(){
  Object.entries(CITY).map(([k,c],i)=>`<g class="pt${k===sel?' sel':''}" data-c="${k}" tabindex="0" role="button" aria-label="${L(c.n)}"><circle class="pl" cx="${c.x}" cy="${c.y}" r="3" style="--dl:${(i*.55).toFixed(2)}s"/><circle class="r" cx="${c.x}" cy="${c.y}" r="6"/><circle class="d" cx="${c.x}" cy="${c.y}" r="3"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.a}">${L(c.n)}</text><text class="co" x="${c.x+c.lx}" y="${c.y+c.ly+6.2}" text-anchor="${c.a}">${geoT(k)}</text></g>`).join('');
  $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>{const ps=P.filter(x=>x.city===k),o=k===sel;return `<div class="city${o?' open':''}"><button type="button" class="ch" data-c="${k}" aria-expanded="${o}"><span class="cn">${L(c.n)}</span><span class="cc">${ps.length}</span><i aria-hidden="true"></i></button>${o?`<div class="ps">${ps.map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div>`:''}</div>`}).join('');
 }
+if('IntersectionObserver' in window)new IntersectionObserver(es=>document.documentElement.classList.toggle('moff',!es[0].isIntersecting)).observe($('#mapa'));
 function pick(c,tog){sel=tog&&sel===c?null:c;mapDraw();$('#pts').classList.toggle('has',!!sel)}
 function mHv(k){$$('#pts .pt').forEach(g=>g.classList.toggle('hv',g.dataset.c===k));$$('#clist .city').forEach(c=>c.classList.toggle('hv',c.querySelector('.ch').dataset.c===k))}
 if(FINE.matches){$('#pts').addEventListener('pointerover',e=>{const g=e.target.closest('.pt');mHv(g?g.dataset.c:null)});$('#pts').addEventListener('pointerleave',()=>mHv(null));$('#clist').addEventListener('pointerover',e=>{const c=e.target.closest('.city');mHv(c?c.querySelector('.ch').dataset.c:null)});$('#clist').addEventListener('pointerleave',()=>mHv(null))}
@@ -1109,7 +1124,7 @@ function openF(p){
  cur=p;lastP=p.n;pgv('/'+p.id+'/',p.n+' · H-Arquitectura');const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
  const gl=p.gl,mc=gl.map((x,j)=>[x,j]).filter(([x,j])=>j&&x.src!=='planos'&&x.tg!=='plano'&&!MNX.has(x.k)).slice(0,3),mono=mc.length>=2&&p.ds&&L(p.ds).length?mc:null;
  fx.innerHTML=`<div class="fbar"><button type="button" class="bk" data-a="close">${I.l}<span>${t('fx.back')}</span></button><span class="nm">${p.n}</span><span class="pn"><a class="ib" href="#${pv.id}" aria-label="${t('fx.prev')}: ${pv.n}">${I.l}</a><a class="ib" href="#${nx.id}" aria-label="${t('fx.nextp')}: ${nx.n}">${I.r}</a></span></div>
- <div class="galw"><div class="gal" id="gal" data-cur="a" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}${j?'':' on'}" data-i="${j}"><img ${j>1?'data-':''}src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${j>1?'data-':''}${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}"></figure>`).join('')}</div>
+ <div class="galw"><div class="gal" id="gal" data-cur="a" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}${j?'':' on'}" data-i="${j}"><img decoding="async" ${j?'data-':''}src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${j?'data-':''}${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}"></figure>`).join('')}</div>
  ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
@@ -1120,7 +1135,7 @@ function openF(p){
   ${p.pl.length?`<section class="fs"><h2>${t('fx.planos')}</h2><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}" data-cur="a"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
   ${p.mt&&p.mt.length?`<section class="fs"><h2>${t('fx.mat')}</h2><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.${EXT}" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
   <section class="fs"><a class="nx" data-cur="v" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
- if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
+ if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden';clearTimeout(closeF.t);closeF.t=setTimeout(()=>{if(!fx.hidden)document.documentElement.classList.add('fxo')},700)}
  fx.scrollTop=0;
  if(vtSrc){const im=$('#gal figure img');if(im){im.dataset.hs=im.getAttribute('srcset')||'';im.dataset.hsrc=im.getAttribute('src');im.removeAttribute('srcset');im.src=vtSrc;im.style.viewTransitionName='hx'}}
  requestAnimationFrame(()=>{if(!window.rv)return;rv($$('#ficha .mf, #ficha .plg button, #ficha .mat figure, #ficha .nx').map(el=>(el.classList.add('rvp'),el)));rv($$('#ficha .mk>div'))});
@@ -1129,14 +1144,14 @@ function openF(p){
  /* deslizar con el dedo, como en la portada */
  let gx=null,gy=0;gal.addEventListener('touchstart',e=>{const q=e.changedTouches[0];gx=q.clientX;gy=q.clientY},{passive:true});
  gal.addEventListener('touchend',e=>{if(gx===null)return;const q=e.changedTouches[0],dx=q.clientX-gx,dy=q.clientY-gy;gx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)ggo(gi+(dx<0?1:-1))},{passive:true});
- grun();
+ grun();clearTimeout(gLoad.t);gLoad.t=setTimeout(()=>{if(cur===p)gLoad(1)},1300);
  $('#f-title').focus({preventScroll:true});
 }
 /* fuera de la monografía: tomas con lamas finas que hacen moiré a todo lo ancho (siguen en la galería) */
 const MNX=new Set(['chr-p1','chr-p2','chr-p3']);
 /* monografía: bajo la ficha, 2 o 3 fotos grandes (a sangre cuando la foto da para ello, sin recortar ni ampliar de más) alternadas con las claves del proyecto, como un libro */
 function monoH(p,mc){const ds=L(p.ds),m=mc.length,c=ds.length,gs=[];let k=0;for(let i=0;i<m;i++){const n=Math.floor(c/m)+(i<c%m?1:0);gs.push(ds.slice(k,k+n).map((x,q)=>[k+q,x]));k+=n}
- return `<section class="mono">${mc.map(([x,j],i)=>{const [w,h]=wh(x.k);return `<figure class="mf" data-mi="${j}" data-cur="a" style="--r:${(w/h).toFixed(4)};--w:${Math.round(w/1.8)}px"><img src="${src(x.k)}" srcset="${ss(x.k)}" sizes="100vw" width="${w}" height="${h}" alt="${L(x.c)}" loading="lazy"></figure>`+(gs[i].length?`<div class="mk${gs[i].length>1?' two':(i%2?' rt':'')}">${i?'':`<h2>${t('fx.dist')}</h2>`}${gs[i].map(([n,x])=>`<div><span class="lbl">${String(n+1).padStart(2,'0')}</span><p>${x}</p></div>`).join('')}</div>`:'')}).join('')}</section>`}
+ return `<section class="mono">${mc.map(([x,j],i)=>{const [w,h]=wh(x.k);return `<figure class="mf" data-mi="${j}" data-cur="a" style="--r:${(w/h).toFixed(4)};--w:${Math.round(w/1.8)}px"><img decoding="async" src="${src(x.k)}" srcset="${ss(x.k)}" sizes="100vw" width="${w}" height="${h}" alt="${L(x.c)}" loading="lazy"></figure>`+(gs[i].length?`<div class="mk${gs[i].length>1?' two':(i%2?' rt':'')}">${i?'':`<h2>${t('fx.dist')}</h2>`}${gs[i].map(([n,x])=>`<div><span class="lbl">${String(n+1).padStart(2,'0')}</span><p>${x}</p></div>`).join('')}</div>`:'')}).join('')}</section>`}
 let gi=0,gT=null;
 function gsel(j){const gl=cur.gl;gi=j;$('#gn').textContent=`${String(j+1).padStart(2,'0')} / ${String(gl.length).padStart(2,'0')}`;{const gc=$('#gc');if(gc.textContent!==L(gl[j].c)){gc.classList.remove('sw');void gc.offsetWidth;gc.textContent=L(gl[j].c);gc.classList.add('sw')}}$('#gt').textContent=tagT(gl[j].tg);$$('#ths button').forEach((b,k)=>b.setAttribute('aria-current',k===j))}
 /* la galería de cada proyecto corre igual que la portada: cambia sola cada 6.5 s con fundido de 1.6 s; a mano, fundido de 0.7 s y el conteo vuelve a empezar */
@@ -1155,13 +1170,13 @@ function vtRun(fn,img){
  if(!VT){fn();return}
  if(img&&img.complete&&img.naturalWidth){img.style.viewTransitionName='hx';vtSrc=img.currentSrc||img.src||''}else img=null;
  fx.classList.add('vt');
- const done=()=>{fx.classList.remove('vt');const im=$('#gal figure img');if(im){im.style.viewTransitionName='';if('hsrc' in im.dataset){if(im.dataset.hs)im.srcset=im.dataset.hs;im.src=im.dataset.hsrc;delete im.dataset.hs;delete im.dataset.hsrc}}vtSrc='';if(img)img.style.viewTransitionName='';ipv.classList.remove('on')};
+ const done=()=>{fx.classList.remove('vt');const im=$('#gal figure img');if(im){im.style.viewTransitionName='';if('hsrc' in im.dataset){const hs=im.dataset.hs,hsrc=im.dataset.hsrc;delete im.dataset.hs;delete im.dataset.hsrc;const q=new Image();q.decoding='async';q.sizes=im.sizes||'';if(hs)q.srcset=hs;q.src=hsrc;const put=()=>{if(!im.isConnected)return;if(hs)im.srcset=hs;im.src=hsrc};(q.decode?q.decode():Promise.reject()).then(put,put)}}vtSrc='';if(img)img.style.viewTransitionName='';ipv.classList.remove('on')};
  let tr;try{tr=document.startViewTransition(async()=>{if(img)img.style.viewTransitionName='';fn();const im=vtSrc&&$('#gal figure img');if(im){try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,350))])}catch(x){}}})}catch(x){done();fn();return}
  tr.finished.then(done,done);
 }
 function goP(id,img){vtRun(()=>{location.hash=id;route({})},img)}
 function closeF(go=true){
- if(fx.hidden)return;gio?.disconnect();clearInterval(gT);fx.hidden=true;fx.innerHTML='';cur=null;pgv('/','H-Arquitectura');document.documentElement.style.overflow='';
+ if(fx.hidden)return;clearTimeout(closeF.t);document.documentElement.classList.remove('fxo');gio?.disconnect();clearInterval(gT);fx.hidden=true;fx.innerHTML='';cur=null;pgv('/','H-Arquitectura');document.documentElement.style.overflow='';
  if(go){if(fromPage){fromPage=false;history.back()}else{history.replaceState(null,'',(PID?'/':location.pathname)+location.search+(last?'#'+last:''));const el=last&&document.getElementById(last);if(el)el.scrollIntoView({behavior:'auto'})}}
 }
 fx.addEventListener('click',e=>{
@@ -1170,18 +1185,21 @@ fx.addEventListener('click',e=>{
  if(a){const v=a.dataset.a;if(v==='close')vtRun(()=>closeF());if(v==='gp')ggo(gi-1);if(v==='gn')ggo(gi+1);return}
  const tb=e.target.closest('#ths button');if(tb){ggo(+tb.dataset.j);return}
  const ck=e.target.closest('#cmpc .chip');if(ck){cmp(+ck.dataset.k);return}
- const mfg=e.target.closest('.mf');if(mfg){lbOpen(cur.gl.map(x=>({s:src(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'})),+mfg.dataset.mi);return}
- const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');lbOpen(cur.gl.map(x=>({s:src(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'})),+f.dataset.i);return}
- const pb=e.target.closest('[data-pl]');if(pb){lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl);return}
+ const mfg=e.target.closest('.mf');if(mfg){lbOpen(lbG(),+mfg.dataset.mi,mfg.querySelector('img').currentSrc);return}
+ const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');lbOpen(lbG(),+f.dataset.i,gim.currentSrc);return}
+ const pb=e.target.closest('[data-pl]');if(pb){lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),ss:`${th(k,'planos')} 720w, ${src(k,'planos')} 2400w`,ph:th(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl,pb.querySelector('img').currentSrc);return}
 });
 fx.addEventListener('input',e=>{if(e.target.matches('.cmp input'))e.target.closest('.cmp').style.setProperty('--x',e.target.value+'%')});
 
 /* lightbox */
 const lb=$('#lb');let LL=[],li=0,lret=null;
-function lbDraw(){const x=LL[li];lb.classList.remove('z');lb.innerHTML=`<div class="lbt"><span class="tl">${x.c}${LL.length>1?` · ${li+1} / ${LL.length}`:''}</span><span class="ac"><button type="button" class="ib" data-b="z" aria-label="${t('lb.zoom')}">${I.z}</button><button type="button" class="ib" data-b="x" aria-label="${t('lb.close')}">${I.x}</button></span></div><div class="lbv"><img class="${x.pap?'':'ph2'}" src="${x.s}" alt="${x.c}"></div><div class="lbb">${LL.length>1?`<button type="button" class="ib" data-b="p" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="ib" data-b="n" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>`}
-function lbOpen(list,i){LL=list;li=i;lret=document.activeElement;lb.hidden=false;lbDraw();lb.querySelector('[data-b=x]').focus()}
+function lbDraw(now){const x=LL[li];lb.classList.remove('z');lb.innerHTML=`<div class="lbt"><span class="tl">${x.c}${LL.length>1?` · ${li+1} / ${LL.length}`:''}</span><span class="ac"><button type="button" class="ib" data-b="z" aria-label="${t('lb.zoom')}">${I.z}</button><button type="button" class="ib" data-b="x" aria-label="${t('lb.close')}">${I.x}</button></span></div><div class="lbv"><img class="${x.pap?'':'ph2'}" src="${lbC[x.s]||now||x.ph||x.s}" alt="${x.c}"></div><div class="lbb">${LL.length>1?`<button type="button" class="ib" data-b="p" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="ib" data-b="n" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>`;const im=lb.querySelector('.lbv img'),me=li;if(x.ss||x.s!==im.getAttribute('src'))lbHi(x,u=>{if(li===me&&im.isConnected&&!lb.classList.contains('z')&&u!==im.currentSrc)im.src=u});if(LL.length>1){lbHi(LL[(li+1)%LL.length]);lbHi(LL[(li-1+LL.length)%LL.length])}}
+const lbG=()=>cur.gl.map(x=>({s:src(x.k,x.src),ss:x.src==='planos'?`${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w`:ss(x.k),ph:th(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'}));
+/* la foto de alta se carga y decodifica aparte; mientras, se ve la que ya estaba en pantalla o su miniatura */
+const lbC={};const lbHi=(x,cb)=>{if(lbC[x.s]){cb&&cb(lbC[x.s]);return}const q=new Image();q.decoding='async';q.sizes='100vw';if(x.ss)q.srcset=x.ss;q.src=x.s;const ok=()=>{lbC[x.s]=q.currentSrc||x.s;cb&&cb(lbC[x.s])};(q.decode?q.decode():Promise.reject()).then(ok,()=>{q.complete&&q.naturalWidth?ok():q.onload=ok})};
+function lbOpen(list,i,now){LL=list;li=i;lret=document.activeElement;lb.hidden=false;lbDraw(now);lb.querySelector('[data-b=x]').focus()}
 function lbClose(){lb.hidden=true;lb.innerHTML='';lret?.focus?.()}
-lb.addEventListener('click',e=>{const b=e.target.closest('[data-b]');const v=b?.dataset.b;if(v==='x')lbClose();else if(v==='p'){li=(li-1+LL.length)%LL.length;lbDraw()}else if(v==='n'){li=(li+1)%LL.length;lbDraw()}else if(v==='z'||e.target.matches('.lbv img'))lb.classList.toggle('z')});
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-b]');const v=b?.dataset.b;if(v==='x')lbClose();else if(v==='p'){li=(li-1+LL.length)%LL.length;lbDraw()}else if(v==='n'){li=(li+1)%LL.length;lbDraw()}else if(v==='z'||e.target.matches('.lbv img')){const z=lb.classList.toggle('z');const im=lb.querySelector('.lbv img');if(z&&im&&LL[li]&&!im.src.endsWith(LL[li].s))im.src=LL[li].s}});
 addEventListener('keydown',e=>{
  if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight'&&LL.length>1){li=(li+1)%LL.length;lbDraw()}if(e.key==='ArrowLeft'&&LL.length>1){li=(li-1+LL.length)%LL.length;lbDraw()}return}
  if(fx.hidden)return;
@@ -1271,7 +1289,7 @@ if(FINE.matches){
  cZoom();
  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button||cZ)return;const k=document.createElement('i');k.className='clk';k.setAttribute('aria-hidden','true');k.style.translate=`${e.clientX}px ${e.clientY}px`;document.body.appendChild(k);setTimeout(()=>k.remove(),650)},{passive:true});
  addEventListener('blur',()=>cu.classList.remove('on'));
- const cRe=()=>cUpd(document.elementFromPoint(cx,cy));
+ const cRe=()=>{if(fx.classList.contains('vt'))return;cUpd(document.elementFromPoint(cx,cy))};
  document.addEventListener('click',()=>{setTimeout(cRe,60);setTimeout(cRe,950)},true);
  addEventListener('keydown',()=>setTimeout(cRe,60));
  let cS=0;addEventListener('scroll',()=>{if(cS)return;cS=requestAnimationFrame(()=>{cS=0;cRe()})},{capture:true,passive:true});
