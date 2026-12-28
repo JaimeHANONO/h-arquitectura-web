@@ -200,7 +200,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 .sheet{position:fixed;inset:72px 0 auto;z-index:19;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:8px var(--g) 24px;display:grid}
 .sheet a{font:300 34px/1.5 var(--serif);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}
 .sheet .lang{margin:16px 0 0}
-@media(max-width:900px){.nav{display:none}.mb{display:flex}.logo span{display:none}}
+@media(max-width:900px){.nav{display:none}.mb{display:flex}.logo span{display:none}.mct{display:inline-flex}}
 </style>
 <header class="hdr solid" id="hdr">
 <a class="logo" href="#top" aria-label="H-Arquitectura, inicio"><svg viewBox="0 0 492.54 539.51" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M187.53 539.51L210.91 515.82L210.91 279.86L234.41 278.43L234.41 237.34L210.92 235.88L210.91 23.78L187.65 0.14L142.04 0.01L140.91 0.71L163.87 24.15L163.87 515.52L140.87 538.8ZM351.18 539.51L328.41 515.89L328.41 23.65L351.41 0.31L305.39 0L281.4 23.38L281.4 235.88L257.91 237.34L257.91 278.74L281.41 279.86L281.41 515.71L304.82 539.51ZM46.89 469.18L70.43 445.88L70.93 279.26L139.62 279.26L140.41 237.34L139.5 236.51L70.41 235.95L70.41 70.99L46.83 47.01L0.89 47.01L23.41 71.53L23.1 446.14L0.39 468.88ZM491.18 469.49L491.91 468.86L468.91 445.88L468.91 70.63L491.66 47.01L445.31 47.01L421.66 70.64L421.65 235.88L352.45 236.5L351.66 278.74L421.66 279.93L421.78 445.76L445.56 469.52Z"/></svg></a>
@@ -213,6 +213,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 <div class="lang" role="group" aria-label="Idioma"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 <a class="btn" href="#contacto" data-t="nav.contacto">Contacto</a>
 </nav>
+<a class="mct" href="#contacto" data-t="nav.contacto">Contacto</a>
 <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
 </header>
 <div class="sheet" id="sheet" hidden>
@@ -300,14 +301,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 .seq-bar li::after{width:14px}.seq-bar li.on::after{width:34px}
 }
 </style>
-<section class="seq" id="recorrido" aria-label="Chateau Reforma">
-<div class="seq-in">
-<div class="seq-f" id="seqf"></div>
-<div class="seq-sh"></div>
-<div class="seq-cap"><span class="seq-k" data-t="seq.k">Chateau Reforma · Del roof a la calle</span><h2 class="seq-t" id="seqt">Roof</h2><a class="seq-a" href="#chateau-reforma" data-t="seq.a">Ver proyecto</a></div>
-<ol class="seq-bar" id="seqb" aria-hidden="true"></ol>
-</div>
-</section>
+
 
 <style>
 .phd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-bottom:40px}
@@ -366,6 +360,14 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 <div class="vw" id="vw" role="group" aria-label="Vista"><button type="button" data-v="g" data-t="vw.g" aria-pressed="true">Cuadrícula</button><button type="button" data-v="i" data-t="vw.i" aria-pressed="false">Índice</button></div>
 <div class="grid" id="grid"></div>
 <div class="gmore" id="gmore" hidden><button type="button" id="gmb"></button></div>
+</div>
+</section>
+<section class="seq" id="recorrido" aria-label="Chateau Reforma">
+<div class="seq-in">
+<div class="seq-f" id="seqf"></div>
+<div class="seq-sh"></div>
+<div class="seq-cap"><span class="seq-k" data-t="seq.k">Chateau Reforma · Del roof a la calle</span><h2 class="seq-t" id="seqt">Roof</h2><a class="seq-a" href="#chateau-reforma" data-t="seq.a">Ver proyecto</a></div>
+<ol class="seq-bar" id="seqb" aria-hidden="true"></ol>
 </div>
 </section>
 
@@ -490,7 +492,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 <div>
 <p class="idx"><span>04</span><i></i><span data-t="idx.con">Contacto</span></p><h2 class="sec-h" id="con-h" data-t="con.title">Hablemos de tu proyecto</h2>
 <p class="clead" data-t="con.lead">Escríbenos o agenda una llamada de 20 minutos.</p>
-<a class="btn ccal" href="https://calendar.app.google/Ef1EpSfH5Xx6uj349" target="_blank" rel="noopener" data-t="cta.cita">Agendar llamada</a>
+<div class="cbt"><a class="btn ccal" href="https://calendar.app.google/Ef1EpSfH5Xx6uj349" target="_blank" rel="noopener" data-t="cta.cita">Agendar llamada</a><a class="btn cwa" href="https://wa.me/522811551541" target="_blank" rel="noopener" data-wa="c">WhatsApp</a></div>
 <p class="cmail"><a href="mailto:direccion@h-arquitectura.com">direccion@h-arquitectura.com</a></p>
 <p class="cloc">Bosques de las Lomas, CDMX</p>
 </div>
@@ -658,6 +660,25 @@ html.fxo .hero,html.fxo .mapb{visibility:hidden}
 #zn:has(.hv) .zp:not(.hv){opacity:.4}
 #zn .zp{transition:opacity .3s}
 #zn .zp{cursor:default}
+
+/* contacto visible en el cel */
+.mct{display:none;align-items:center;height:34px;padding:0 12px;margin-right:2px;border:1px solid currentColor;color:inherit;font:400 12px/1 var(--sans);letter-spacing:.08em;text-decoration:none}
+@media(max-width:900px){.mct{display:inline-flex}}
+/* contacto: dos botones del mismo tamaño */
+.cbt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.cbt .btn{margin:0;min-height:46px;padding:0 22px}
+.cbt .cwa{background:transparent;color:var(--ink);border-color:var(--ink)}
+@media(max-width:760px){.cbt .btn{flex:1 1 0;justify-content:center}}
+/* invitación al final de cada proyecto */
+.fcta{padding-top:clamp(24px,4vw,48px)}
+.fcta .lbl{border-top:1px solid var(--line);padding-top:16px;margin:0}
+.fcta .ctt{margin:18px 0 26px;font:300 clamp(30px,3.4vw,46px)/1.12 var(--serif);color:var(--ink);max-width:20ch;text-wrap:balance}
+.fcta .ctb{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.fcta .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fcta .ctl{font-size:15px;color:var(--txt);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+@media(max-width:760px){.fcta .ctb{flex-direction:column;align-items:stretch}.fcta .btn{justify-content:center}.fcta .ctl{align-self:center}}
+/* portada en el cel: «Ver proyecto» siempre dentro de la primera pantalla */
+@media(max-width:760px){.hfr{height:max(300px,calc(100svh - 340px))}}
 </style>
 <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-title" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden></div>
@@ -666,7 +687,7 @@ html.fxo .hero,html.fxo .mapb{visibility:hidden}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"gal-sal":[2496,1664],"gal-com":[2474,1664],"gal-est":[2474,1664],"gal-rec2":[2474,1664],"gal-rec1":[2474,1664],"til-pas":[2576,1932],"til-pri":[2576,1932],"til-sal":[2576,1932],"til-cir":[2576,1932],"til-ofi":[2576,1932],"til-acc":[2576,1932],"mid-f1":[2576,1932],"mid-f2":[2576,1932],"mid-f3":[2576,1932],"mid-f4":[1520,652],"mid-f5":[1600,848],"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272234';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272249';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -676,8 +697,8 @@ const I={
  pl:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 };
 const T={
-es:{'g.mas':'Ver todos los proyectos','ft.coo':'19°24′ N · 99°15′ O','vw':'Vista','vw.g':'Cuadrícula','vw.i':'Índice','cur.v':'Ver','cur.a':'Ampliar','nav.proyectos':'Proyectos','nav.mapa':'Mapa','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar llamada','con.call':'Llamada de 20 min','con.callv':'Agendar en línea','hero.tag':'Bespoke Architecture','hero.ver':'Ver proyecto','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · Del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial. Cada una, a la medida de su lugar y de quien la habita.','f.all':'Todos','f.allt':'Todas','st.dis':'Proyecto ejecutivo','st.obra':'En obra','st.ter':'Entregado','map.title':'Dónde construimos','map.intro':'Obra en seis estados de la República.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'New HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, junto a una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos entregados','con.title':'Hablemos de tu proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Cuéntanos de tu proyecto','f.send':'Enviar mensaje','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Gracias. Ya recibimos tu mensaje y muy pronto nos pondremos en contacto contigo.','f.okmail':'Tu correo se abrió con el mensaje listo. Solo falta enviarlo.','f.sending':'Enviando…','ft.legal':'Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Ubicación','fx.tipo':'Programa','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha técnica','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos en esta categoría.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música','idx.pr':'Obra','idx.map':'Presencia','idx.est':'Estudio','idx.con':'Contacto','mus.credit':'Música: Bach, Preludio en do mayor y Aria de las Variaciones Goldberg, por Kimiko Ishizaka (CC0); Chopin, Nocturno op. 9 n.º 2, por Martha Goldstein, y Schumann, Träumerei (Musopen), dominio público.','mus.credit2':'Debussy, Arabesque n.º 1, por Patrizia Prati, vía Wikimedia Commons, licencia','snd.on':'Pausar música','snd.off':'Escuchar música','fig.m2':'m² diseñados','fx.anio':'Año','est.dh':'Desarrollo','est.dp':'Diseñamos, desarrollamos y construimos, del terreno a la entrega. Desde 2015 coinvertimos con nuestros socios en los desarrollos, con capital o en metros cuadrados.','con.lead':'Escríbenos o agenda una llamada de 20 minutos.','ft.priv':'Aviso de privacidad'},
-en:{'g.mas':'View all projects','ft.coo':'19°24′ N · 99°15′ W','vw':'View','vw.g':'Grid','vw.i':'Index','cur.v':'View','cur.a':'Enlarge','nav.proyectos':'Projects','nav.mapa':'Map','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a call','con.call':'20-minute call','con.callv':'Book online','hero.tag':'Bespoke Architecture','hero.ver':'View project','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · From the roof to the street','seq.a':'View project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work. Each one made to measure for its site and for those who live it.','f.all':'All','f.allt':'All types','st.dis':'Construction documents','st.obra':'Under construction','st.ter':'Delivered','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'View project','proc.title':'How we work','proc.fig':'New HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'An architecture, development and construction studio in Mexico City. Every project begins with its site, its program and its client, and we see it through to handover.','est.p2':'A core team leads design, procurement and construction, alongside a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Delivered projects','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Tell us about your project','f.send':'Send message','f.err':'Please add your name and a valid email.','f.ok':'Thank you. We have received your message and will reply shortly.','f.okmail':'Your email opened with the message ready. Just press send.','f.sending':'Sending…','ft.legal':'Illustrative images. Each project may vary in execution.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Location','fx.tipo':'Program','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Project data','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects in this category.','pause':'Pause','play':'Play','slide':'Image','snd':'Music','idx.pr':'Work','idx.map':'Presence','idx.est':'Studio','idx.con':'Contact','mus.credit':'Music: Bach, Prelude in C major and Aria from the Goldberg Variations, performed by Kimiko Ishizaka (CC0); Chopin, Nocturne Op. 9 No. 2, performed by Martha Goldstein, and Schumann, Träumerei (Musopen), public domain.','mus.credit2':'Debussy, Arabesque No. 1, performed by Patrizia Prati, via Wikimedia Commons, licensed','snd.on':'Pause music','snd.off':'Play music','fig.m2':'m² designed','ft.priv':'Privacy notice','con.lead':'Write to us or book a 20-minute call.','fx.anio':'Year','est.dh':'Development','est.dp':'We design, develop and build, from the site to handover. Since 2015 we have co-invested with our partners in our developments, with capital or in square metres.'}
+es:{'cta.lbl':'Tu proyecto','cta.t':'Si lo quieres, lo hacemos a tu medida.','cta.wa':'Escríbenos por WhatsApp','cta.o':'o agenda una llamada','wa.p':'Hola, vi el proyecto {p} en la web de H-Arquitectura y me gustaría algo así. ¿Platicamos?','wa.c':'Hola, vi la web de H-Arquitectura y me gustaría platicar de un proyecto.','g.mas':'Ver todos los proyectos','ft.coo':'19°24′ N · 99°15′ O','vw':'Vista','vw.g':'Cuadrícula','vw.i':'Índice','cur.v':'Ver','cur.a':'Ampliar','nav.proyectos':'Proyectos','nav.mapa':'Mapa','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar llamada','con.call':'Llamada de 20 min','con.callv':'Agendar en línea','hero.tag':'Bespoke Architecture','hero.ver':'Ver proyecto','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · Del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial. Cada una, a la medida de su lugar y de quien la habita.','f.all':'Todos','f.allt':'Todas','st.dis':'Proyecto ejecutivo','st.obra':'En obra','st.ter':'Entregado','map.title':'Dónde construimos','map.intro':'Obra en seis estados de la República.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'New HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, junto a una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos entregados','con.title':'Hablemos de tu proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Cuéntanos de tu proyecto','f.send':'Enviar mensaje','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Gracias. Ya recibimos tu mensaje y muy pronto nos pondremos en contacto contigo.','f.okmail':'Tu correo se abrió con el mensaje listo. Solo falta enviarlo.','f.sending':'Enviando…','ft.legal':'Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Ubicación','fx.tipo':'Programa','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha técnica','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos en esta categoría.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música','idx.pr':'Obra','idx.map':'Presencia','idx.est':'Estudio','idx.con':'Contacto','mus.credit':'Música: Bach, Preludio en do mayor y Aria de las Variaciones Goldberg, por Kimiko Ishizaka (CC0); Chopin, Nocturno op. 9 n.º 2, por Martha Goldstein, y Schumann, Träumerei (Musopen), dominio público.','mus.credit2':'Debussy, Arabesque n.º 1, por Patrizia Prati, vía Wikimedia Commons, licencia','snd.on':'Pausar música','snd.off':'Escuchar música','fig.m2':'m² diseñados','fx.anio':'Año','est.dh':'Desarrollo','est.dp':'Diseñamos, desarrollamos y construimos, del terreno a la entrega. Desde 2015 coinvertimos con nuestros socios en los desarrollos, con capital o en metros cuadrados.','con.lead':'Escríbenos o agenda una llamada de 20 minutos.','ft.priv':'Aviso de privacidad'},
+en:{'cta.lbl':'Your project','cta.t':'If you want it, we make it to measure.','cta.wa':'Message us on WhatsApp','cta.o':'or book a call','wa.p':'Hi, I saw the {p} project on the H-Arquitectura website and I would love something like it. Can we talk?','wa.c':'Hi, I saw the H-Arquitectura website and I would like to talk about a project.','g.mas':'View all projects','ft.coo':'19°24′ N · 99°15′ W','vw':'View','vw.g':'Grid','vw.i':'Index','cur.v':'View','cur.a':'Enlarge','nav.proyectos':'Projects','nav.mapa':'Map','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a call','con.call':'20-minute call','con.callv':'Book online','hero.tag':'Bespoke Architecture','hero.ver':'View project','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · From the roof to the street','seq.a':'View project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work. Each one made to measure for its site and for those who live it.','f.all':'All','f.allt':'All types','st.dis':'Construction documents','st.obra':'Under construction','st.ter':'Delivered','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'View project','proc.title':'How we work','proc.fig':'New HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'An architecture, development and construction studio in Mexico City. Every project begins with its site, its program and its client, and we see it through to handover.','est.p2':'A core team leads design, procurement and construction, alongside a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Delivered projects','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Tell us about your project','f.send':'Send message','f.err':'Please add your name and a valid email.','f.ok':'Thank you. We have received your message and will reply shortly.','f.okmail':'Your email opened with the message ready. Just press send.','f.sending':'Sending…','ft.legal':'Illustrative images. Each project may vary in execution.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Location','fx.tipo':'Program','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Project data','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects in this category.','pause':'Pause','play':'Play','slide':'Image','snd':'Music','idx.pr':'Work','idx.map':'Presence','idx.est':'Studio','idx.con':'Contact','mus.credit':'Music: Bach, Prelude in C major and Aria from the Goldberg Variations, performed by Kimiko Ishizaka (CC0); Chopin, Nocturne Op. 9 No. 2, performed by Martha Goldstein, and Schumann, Träumerei (Musopen), public domain.','mus.credit2':'Debussy, Arabesque No. 1, performed by Patrizia Prati, via Wikimedia Commons, licensed','snd.on':'Pause music','snd.off':'Play music','fig.m2':'m² designed','ft.priv':'Privacy notice','con.lead':'Write to us or book a 20-minute call.','fx.anio':'Year','est.dh':'Development','est.dp':'We design, develop and build, from the site to handover. Since 2015 we have co-invested with our partners in our developments, with capital or in square metres.'}
 };
 const STEPS=[
  [{es:'Imagen',en:'Image'},{es:'Maqueta 3D y renders desde el primer día, para decidir viendo.',en:'A 3D model and renders from day one, so every decision is made by seeing.'}],
@@ -972,15 +993,20 @@ const HS=[['lcb-d5','casita-prado'],['hmo-andador5','plaza-hermosillo'],['chr-l1
 const navLang=()=>{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'es']).map(x=>String(x).toLowerCase());let i=ls.findIndex(x=>x.startsWith('es')),j=ls.findIndex(x=>x.startsWith('en'));if(i<0)i=1e3;if(j<0)j=1e3;return i<=j&&i<1e3?'es':'en'};
 let lang='es';try{lang=localStorage.getItem('h-lang')||navLang()}catch(e){lang=navLang()}
 // Estadísticas (Google Analytics 4): solo en h-arquitectura.com. Sin publicidad ni señales de Google.
+/* WhatsApp de H-Arquitectura (lo atiende Clara) */
+const WA='522811551541';const waURL=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 const GA_ID='G-L9LH47WKV5';let lastP='';
-const gaOn=!!GA_ID&&/(^|\.)h-arquitectura\.com$/.test(location.hostname);
+/* visitas internas: abrir una vez h-arquitectura.com/?interno=1 en cada aparato del equipo y ese aparato ya no cuenta (?interno=0 lo regresa) */
+let INT=false;try{const u=new URL(location.href),q=u.searchParams.get('interno');if(q==='1')localStorage.setItem('h-int','1');if(q==='0')localStorage.removeItem('h-int');if(q!==null){u.searchParams.delete('interno');history.replaceState(null,'',u.pathname+u.search+u.hash)}INT=localStorage.getItem('h-int')==='1'}catch(e){}
+const gaOn=!INT&&!!GA_ID&&/(^|\.)h-arquitectura\.com$/.test(location.hostname);
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 if(gaOn){const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(sc);
  gtag('js',new Date());gtag('config',GA_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false})}
 const track=(ev,o)=>{if(gaOn)gtag('event',ev,Object.assign({idioma:lang},o||{}))};
 let lastPV='';const pgv=(path,title)=>{if(!gaOn||path===lastPV)return;lastPV=path;gtag('event','page_view',{page_location:location.origin+path,page_path:path,page_title:title||document.title})};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
- if(h.includes('calendar.app.google'))track('agendar_llamada');else if(h.startsWith('mailto:'))track('correo');else if(h.includes('instagram.com'))track('instagram')},true);
+ if(a.dataset.wa){const pn=cur?cur.n:'';a.href=waURL(a.dataset.wa==='p'&&pn?t('wa.p').replace('{p}',pn):t('wa.c'));track('whatsapp',{origen:a.dataset.wa==='p'?'proyecto':'contacto',proyecto:cur?cur.id:''});return}
+ if(h.includes('calendar.app.google'))track('agendar_llamada',{origen:a.closest('#ficha')?'proyecto':'contacto',proyecto:cur?cur.id:''});else if(h.startsWith('mailto:'))track('correo');else if(h.includes('instagram.com'))track('instagram')},true);
 const t=k=>(T[lang][k]??T.es[k]??k);
 const L=o=>o==null?'':typeof o==='string'?o:(o[lang]??o.es);
 const EXT='webp';
@@ -1065,6 +1091,8 @@ addEventListener('load',()=>rv($$('.phd, .est .wrap > *, .mapb .wrap > *:not(.ph
   const step=now=>{const k=Math.min(1,(now-t0)/1500),e=1-Math.pow(1-k,3);dds.forEach((d,i)=>{const p=parts(fin[i]);if(p)d.textContent=Math.round(p[0]*e).toLocaleString('en-US')+p[1]});if(k<1)requestAnimationFrame(step);else dds.forEach((d,i)=>d.textContent=fin[i])};
   requestAnimationFrame(step)},{threshold:.4});
  const r=fg.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;dds.forEach((d,i)=>{const p=parts(fin[i]);if(p)d.textContent='0'+p[1]});io.observe(fg)})();
+/* hasta dónde bajan: cada sección de la página cuenta una vez por visita */
+if('IntersectionObserver' in window){const sIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){track('seccion',{seccion:e.target.id});sIO.unobserve(e.target)}},{rootMargin:'0px 0px -40% 0px'});['proyectos','recorrido','mapa','estudio','contacto'].forEach(id=>{const el=document.getElementById(id);if(el)sIO.observe(el)})}
 /* header */
 const hdr=$('#hdr');
 hdr.classList.add('solid');
@@ -1114,7 +1142,7 @@ grid.addEventListener('click',e=>{if(e.target.closest('.card'))last='proyectos'}
 /* al pasar por una tarjeta o renglón se adelanta la primera foto de su galería, para que la ficha abra directo en ella */
 const preG={};const preF=e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const p=P.find(x=>x.id===a.getAttribute('href').slice(1));if(!p||preG[p.id])return;const g0=p.gl[0];new Image().src=th(g0.k,g0.src);if(g0.src==='planos')return;const q=new Image();q.decoding='async';q.sizes='(max-width:760px) 100vw, 86vw';q.srcset=ss(g0.k);q.src=src(g0.k);preG[p.id]=q;q.decode&&q.decode().catch(()=>{})};grid.addEventListener('pointerover',preF);grid.addEventListener('touchstart',preF,{passive:true});
 $('#gmb').addEventListener('click',()=>{showAll=true;cards()});
-$('#vw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;VW=b.dataset.v;try{sessionStorage.setItem('h-vw',VW)}catch(x){}cards()});
+$('#vw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;VW=b.dataset.v;try{sessionStorage.setItem('h-vw',VW)}catch(x){}if(VW==='i')track('vista_indice');cards()});
 IXMQ.addEventListener&&IXMQ.addEventListener('change',()=>cards());
 /* foto flotante del índice: sigue al mouse con un retraso suave */
 const ipv=document.createElement('div');ipv.className='ipv';ipv.setAttribute('aria-hidden','true');ipv.innerHTML='<img alt="">';document.body.appendChild(ipv);
@@ -1133,7 +1161,7 @@ function mapDraw(){
  $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>{const ps=P.filter(x=>x.city===k),o=k===sel;return `<div class="city${o?' open':''}"><button type="button" class="ch" data-c="${k}" aria-expanded="${o}"><span class="cn">${L(c.n)}</span><span class="cc">${ps.length}</span><i aria-hidden="true"></i></button>${o?`<div class="ps">${ps.map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div>`:''}</div>`}).join('');
 }
 if('IntersectionObserver' in window)new IntersectionObserver(es=>document.documentElement.classList.toggle('moff',!es[0].isIntersecting)).observe($('#mapa'));
-function pick(c,tog){sel=tog&&sel===c?null:c;mapDraw();$('#pts').classList.toggle('has',!!sel);mZoom(sel==='cdmx')}
+function pick(c,tog){sel=tog&&sel===c?null:c;if(sel)track('mapa_ciudad',{ciudad:sel});mapDraw();$('#pts').classList.toggle('has',!!sel);mZoom(sel==='cdmx')}
 /* mapa que se acerca: al abrir Valle de México, el mapa se acerca a la zona y aparecen las colonias donde hay obra (solo zona, nunca dirección) */
 const ZN={'Paseo de la Reforma':[19.427,-99.163],'Interlomas':[19.397,-99.282],'Lomas':[19.424,-99.215],'Lomas del Chamizal':[19.389,-99.247],'Tecamachalco':[19.418,-99.252],'Cuautitlán':[19.668,-99.177],'Roma Norte':[19.418,-99.162],'Roma Sur':[19.405,-99.161],'Bondojito':[19.468,-99.112],'Narvarte':[19.393,-99.151],'Insurgentes Mixcoac':[19.374,-99.184],'Polanco':[19.433,-99.196]};
 const mgx=o=>178.3+(o+99.13)*9.2,mgy=a=>135.7-(a-19.43)*10;
@@ -1165,7 +1193,10 @@ function steps(){const el=$('#steps');if(!el)return;el.innerHTML=STEPS.map(([h,p
 
 /* ficha */
 const fx=$('#ficha');let cur=null,gio=null;
-function openF(p){
+/* de dónde se abre cada proyecto: tarjeta, índice, portada, mapa, recorrido, siguiente, flechas o liga directa */
+let oFrom='',oT=0;document.addEventListener('click',e=>{const el=e.target;if(!el.closest)return;const o=el.closest('.card')?'tarjeta':el.closest('.ir')?'indice':el.closest('.hero')?'portada':el.closest('#clist')?'mapa':el.closest('#recorrido')?'recorrido':el.closest('.nx')?'siguiente':el.closest('.fbar .pn')?'flechas':'';if(o){oFrom=o;oT=Date.now()}},true);
+let fSeen=null;
+function openF(p){track('abrir_proyecto',{proyecto:p.id,origen:(Date.now()-oT<4000&&oFrom)||'liga'});oFrom='';
  cur=p;lastP=p.n;pgv('/'+p.id+'/',p.n+' · H-Arquitectura');const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
  const gl=p.gl,mc=gl.map((x,j)=>[x,j]).filter(([x,j])=>j&&x.src!=='planos'&&x.tg!=='plano'&&!MNX.has(x.k)).slice(0,3),mono=mc.length>=2&&p.ds&&L(p.ds).length?mc:null;
  fx.innerHTML=`<div class="fbar"><button type="button" class="bk" data-a="close">${I.l}<span>${t('fx.back')}</span></button><span class="nm">${p.n}</span><span class="pn"><a class="ib" href="#${pv.id}" aria-label="${t('fx.prev')}: ${pv.n}">${I.l}</a><a class="ib" href="#${nx.id}" aria-label="${t('fx.nextp')}: ${nx.n}">${I.r}</a></span></div>
@@ -1179,6 +1210,7 @@ function openF(p){
  ${p.pr.length?`<section class="fs"><h2>${t('fx.cmp')}</h2>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
   ${p.pl.length?`<section class="fs"><h2>${t('fx.planos')}</h2><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}" data-cur="a"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
   ${p.mt&&p.mt.length?`<section class="fs"><h2>${t('fx.mat')}</h2><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.${EXT}" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
+  <section class="fs fcta" id="fcta"><p class="lbl">${t('cta.lbl')}</p><p class="ctt">${t('cta.t')}</p><div class="ctb"><a class="btn" href="https://wa.me/${WA}" target="_blank" rel="noopener" data-wa="p">${t('cta.wa')}</a><a class="ctl" href="https://calendar.app.google/Ef1EpSfH5Xx6uj349" target="_blank" rel="noopener">${t('cta.o')}</a></div></section>
   <section class="fs"><a class="nx" data-cur="v" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
  if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;if(!fx.classList.contains('vt'))fx.classList.add('op');document.documentElement.style.overflow='hidden';clearTimeout(closeF.t);closeF.t=setTimeout(()=>{if(!fx.hidden)document.documentElement.classList.add('fxo')},700)}
  fx.scrollTop=0;
@@ -1189,6 +1221,7 @@ function openF(p){
  /* deslizar con el dedo, como en la portada */
  let gx=null,gy=0;gal.addEventListener('touchstart',e=>{const q=e.changedTouches[0];gx=q.clientX;gy=q.clientY},{passive:true});
  gal.addEventListener('touchend',e=>{if(gx===null)return;const q=e.changedTouches[0],dx=q.clientX-gx,dy=q.clientY-gy;gx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)ggo(gi+(dx<0?1:-1))},{passive:true});
+ fSeen?.disconnect();const fc=$('#fcta');if(fc&&'IntersectionObserver' in window){fSeen=new IntersectionObserver(es=>{if(es[0].isIntersecting){track('fin_proyecto',{proyecto:p.id});fSeen.disconnect()}},{threshold:.5});fSeen.observe(fc)}gMan=0;
  grun();clearTimeout(gLoad.t);gLoad.t=setTimeout(()=>{if(cur===p)gLoad(1)},1300);
  $('#f-title').focus({preventScroll:true});
 }
@@ -1207,7 +1240,7 @@ function grun(){clearInterval(gT);const b=$('#gbar');if(!b||!cur||cur.gl.length<
  if(!b.dataset.on){b.dataset.on=1;b.addEventListener('animationend',()=>{if(cur&&!fx.hidden){gshow(gi+1);grun()}});
   const g=$('#gal');if(g&&'IntersectionObserver' in window){gio?.disconnect();gio=new IntersectionObserver(es=>b.classList.toggle('off',!es[0].isIntersecting));gio.observe(g)}}}
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
-function ggo(j){gshow(j,true);grun()}
+let gMan=0;function ggo(j){gshow(j,true);grun();if(!gMan&&cur){gMan=1;track('galeria',{proyecto:cur.id})}}
 function cmp(j){
  const [a,b,n]=cur.pr[j],[w,h]=wh(a);
  $('#cmpw').innerHTML=`<div class="cmp" style="--r:${(w/h).toFixed(4)}"><img src="${src(a)}" alt="${L(n)} · ${t('dia')}"><img class="nt" src="${src(b)}" alt="${L(n)} · ${t('noche')}"><span class="hd"></span><span class="lt" style="left:12px">${t('dia')}</span><span class="lt" style="right:12px">${t('noche')}</span><input type="range" min="0" max="100" value="50" aria-label="${t('dia')} / ${t('noche')}"></div>`;
@@ -1246,9 +1279,9 @@ fx.addEventListener('click',e=>{
  if(a){const v=a.dataset.a;if(v==='close')vtBack();if(v==='gp')ggo(gi-1);if(v==='gn')ggo(gi+1);return}
  const tb=e.target.closest('#ths button');if(tb){ggo(+tb.dataset.j);return}
  const ck=e.target.closest('#cmpc .chip');if(ck){cmp(+ck.dataset.k);return}
- const mfg=e.target.closest('.mf');if(mfg){lbOpen(lbG(),+mfg.dataset.mi,mfg.querySelector('img').currentSrc);return}
- const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');lbOpen(lbG(),+f.dataset.i,gim.currentSrc);return}
- const pb=e.target.closest('[data-pl]');if(pb){lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),ss:`${th(k,'planos')} 720w, ${src(k,'planos')} 2400w`,ph:th(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl,pb.querySelector('img').currentSrc);return}
+ const mfg=e.target.closest('.mf');if(mfg){track('ver_foto',{proyecto:cur.id,foto:+mfg.dataset.mi+1,desde:'monografia'});lbOpen(lbG(),+mfg.dataset.mi,mfg.querySelector('img').currentSrc);return}
+ const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');track('ver_foto',{proyecto:cur.id,foto:+f.dataset.i+1,desde:'galeria'});lbOpen(lbG(),+f.dataset.i,gim.currentSrc);return}
+ const pb=e.target.closest('[data-pl]');if(pb){track('ver_foto',{proyecto:cur.id,foto:+pb.dataset.pl+1,desde:'plano'});lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),ss:`${th(k,'planos')} 720w, ${src(k,'planos')} 2400w`,ph:th(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl,pb.querySelector('img').currentSrc);return}
 });
 fx.addEventListener('input',e=>{if(e.target.matches('.cmp input'))e.target.closest('.cmp').style.setProperty('--x',e.target.value+'%')});
 
@@ -1320,7 +1353,7 @@ function applyLang(){
  filters();cards();mapDraw();steps();heroCap();drawDots();seqLang();
  if(cur){const s=gi;openF(cur);if(s)ggo(s)}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;try{localStorage.setItem('h-lang',lang)}catch(x){}applyLang()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){lang=b.dataset.l;try{localStorage.setItem('h-lang',lang)}catch(x){}applyLang();track('idioma')}});
 
 /* routing */
 let fromPage=false;
