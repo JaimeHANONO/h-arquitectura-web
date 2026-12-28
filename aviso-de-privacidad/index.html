@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding:32px var(--g);text-align:center;
 <footer>© 2026 H-Arquitectura</footer>
 <script>
 (function(){
- var lang='es';try{lang=localStorage.getItem('h-lang')||'es'}catch(e){}
+ var lang='es';const navLang=()=>{const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'es']).map(x=>String(x).toLowerCase());let i=ls.findIndex(x=>x.startsWith('es')),j=ls.findIndex(x=>x.startsWith('en'));if(i<0)i=1e3;if(j<0)j=1e3;return i<=j&&i<1e3?'es':'en'};try{lang=localStorage.getItem('h-lang')||navLang()}catch(e){lang=navLang()}
  function apply(){
   document.documentElement.lang=lang;
   document.querySelectorAll('article[data-lang]').forEach(function(a){a.hidden=a.dataset.lang!==lang});
