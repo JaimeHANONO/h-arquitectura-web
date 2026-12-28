@@ -71,6 +71,58 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05;margin:0}
  #gc.sw{animation:cfd .5s ease both}
  @keyframes cfd{from{opacity:0}to{opacity:1}}
 }
+/* ===== más dinámica, sin perder la calma (27 dic 2026) ===== */
+/* fotos que se descubren como cortina, de abajo hacia arriba; sin zoom para que Safari no pixelee */
+@media (prefers-reduced-motion:no-preference){
+ .card.rv{opacity:1;transform:none}
+ .card.rv .ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.15s cubic-bezier(.6,0,.2,1) calc(var(--d,0) * 100ms)}
+ .card.rv .cap{opacity:0;transform:translateY(12px);transition:opacity .9s ease calc(var(--d,0) * 100ms + .4s),transform .9s cubic-bezier(.2,.6,.2,1) calc(var(--d,0) * 100ms + .4s)}
+ .card.rv.in .ph{clip-path:inset(0 0 0 0)}
+ .card.rv.in .cap{opacity:1;transform:none}
+ .rvp.rv{opacity:1;transform:none}
+ .rvp.rv>img{clip-path:inset(100% 0 0 0);transition:clip-path 1.15s cubic-bezier(.6,0,.2,1) calc(var(--d,0) * 100ms)}
+ .rvp.rv.in>img{clip-path:inset(0 0 0 0)}
+}
+/* abrir proyecto: la foto de la tarjeta crece hasta la portada de la ficha */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:ease}
+::view-transition-group(hx){animation-duration:.85s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-image-pair(hx){overflow:hidden}
+::view-transition-old(hx),::view-transition-new(hx){height:100%;object-fit:cover;animation-duration:.85s}
+.ficha.op.vt{animation:none}
+/* vista Índice (solo compu) */
+.vw{display:none;gap:24px;justify-content:flex-end;margin:-14px 0 26px}
+@media (hover:hover) and (pointer:fine) and (min-width:1025px){.vw{display:flex}}
+.vw button{background:none;border:0;padding:6px 0;font:300 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.vw button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.vw button:hover{color:var(--ink)}
+.grid.ix{display:block;border-top:1px solid var(--line)}
+.ir{display:grid;grid-template-columns:52px minmax(0,1.7fr) minmax(0,1.1fr) minmax(0,1fr) 96px;gap:24px;align-items:baseline;padding:20px 0 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .6s cubic-bezier(.2,.6,.2,1)}
+.ir .in,.ir .iy{font:300 13px var(--sans);letter-spacing:.08em;color:var(--mute)}
+.ir .iy{text-align:right;white-space:nowrap}
+.ir .inm{font:300 clamp(28px,2.5vw,40px)/1.1 var(--serif);transition:opacity .4s}
+.ir .iz,.ir .it{font:300 14px var(--sans);color:var(--mute);transition:opacity .4s}
+.grid.ix:hover .ir .inm,.grid.ix:hover .ir .iz,.grid.ix:hover .ir .it{opacity:.32}
+.grid.ix .ir:hover .inm,.grid.ix .ir:hover .iz,.grid.ix .ir:hover .it{opacity:1}
+.grid.ix .ir:hover{padding-left:16px}
+.ipv{position:fixed;left:0;top:0;width:min(28vw,400px);aspect-ratio:4/3;z-index:30;pointer-events:none;background:var(--stone);opacity:0;clip-path:inset(100% 0 0 0);transition:opacity .3s ease,clip-path .65s cubic-bezier(.7,0,.2,1);will-change:transform}
+.ipv.on{opacity:1;clip-path:inset(0 0 0 0)}
+.ipv img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:cover}
+/* cursor «Ver» (solo compu) */
+#cur{position:fixed;left:0;top:0;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:rgba(243,239,232,.92);color:var(--ink);display:grid;place-items:center;font:400 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;pointer-events:none;z-index:70;opacity:0;scale:.35;transition:opacity .3s ease,scale .45s cubic-bezier(.2,.6,.2,1);will-change:transform}
+#cur.on{opacity:1;scale:1}
+#cur span{padding-left:.18em}
+@media (hover:hover) and (pointer:fine){[data-cur],[data-cur] img{cursor:none}}
+/* mapa: puntos que laten y la ciudad que se enciende */
+.pt{transition:opacity .5s ease}
+.pt .pl{fill:none;stroke:var(--ink);stroke-width:.5;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.pt .pl{animation:pul 3.4s cubic-bezier(.2,.6,.2,1) var(--dl,0s) infinite}}
+@keyframes pul{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(4.2);opacity:0}}
+.pt circle.d{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.6,.2,1)}
+.pt.sel circle.d,.pt.hv circle.d{transform:scale(1.45)}
+.pt.hv circle.r{opacity:.6}
+#pts.has .pt:not(.sel):not(.hv){opacity:.38}
+.city .ch .cn{transition:padding .5s cubic-bezier(.2,.6,.2,1)}
+.city.hv .ch .cn{padding-left:10px}
 </style>
 <script>
 document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')return;const n=+(i.dataset.rt||0);if(n>=3)return;i.dataset.rt=n+1;setTimeout(()=>{const q='r='+(n+1),f=u=>u.replace(/\.(jpg|webp|png|svg)(\?r=\d+)?(?=\s|$)/g,'.$1?'+q),ss=i.getAttribute('srcset'),sr=i.getAttribute('src');if(ss)i.setAttribute('srcset',f(ss));if(sr)i.setAttribute('src',f(sr))},900*(n+1))},true);
@@ -278,6 +330,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 <div class="chips" id="fty" role="group" aria-label="Tipología"></div>
 </div>
 </div>
+<div class="vw" id="vw" role="group" aria-label="Vista"><button type="button" data-v="g" data-t="vw.g" aria-pressed="true">Cuadrícula</button><button type="button" data-v="i" data-t="vw.i" aria-pressed="false">Índice</button></div>
 <div class="grid" id="grid"></div>
 <div class="gmore" id="gmore" hidden><button type="button" id="gmb"></button></div>
 </div>
@@ -532,7 +585,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"gal-sal":[2496,1664],"gal-com":[2474,1664],"gal-est":[2474,1664],"gal-rec2":[2474,1664],"gal-rec1":[2474,1664],"til-pas":[2576,1932],"til-pri":[2576,1932],"til-sal":[2576,1932],"til-cir":[2576,1932],"til-ofi":[2576,1932],"til-acc":[2576,1932],"mid-f1":[2576,1932],"mid-f2":[2576,1932],"mid-f3":[2576,1932],"mid-f4":[1520,652],"mid-f5":[1600,848],"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612221316';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272015';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -542,8 +595,8 @@ const I={
  pl:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 };
 const T={
-es:{'g.mas':'Ver todos los proyectos','nav.proyectos':'Proyectos','nav.mapa':'Mapa','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar llamada','con.call':'Llamada de 20 min','con.callv':'Agendar en línea','hero.tag':'Bespoke Architecture','hero.ver':'Ver proyecto','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · Del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial. Cada una, a la medida de su lugar y de quien la habita.','f.all':'Todos','f.allt':'Todas','st.dis':'Proyecto ejecutivo','st.obra':'En obra','st.ter':'Entregado','map.title':'Dónde construimos','map.intro':'Obra en seis estados de la República.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'New HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, junto a una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos entregados','con.title':'Hablemos de tu proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Cuéntanos de tu proyecto','f.send':'Enviar mensaje','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Gracias. Ya recibimos tu mensaje y muy pronto nos pondremos en contacto contigo.','f.okmail':'Tu correo se abrió con el mensaje listo. Solo falta enviarlo.','f.sending':'Enviando…','ft.legal':'Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Ubicación','fx.tipo':'Programa','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha técnica','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos en esta categoría.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música','idx.pr':'Obra','idx.map':'Presencia','idx.est':'Estudio','idx.con':'Contacto','mus.credit':'Música: Bach, Preludio en do mayor y Aria de las Variaciones Goldberg, por Kimiko Ishizaka (CC0); Chopin, Nocturno op. 9 n.º 2, por Martha Goldstein, y Schumann, Träumerei (Musopen), dominio público.','mus.credit2':'Debussy, Arabesque n.º 1, por Patrizia Prati, vía Wikimedia Commons, licencia','snd.on':'Pausar música','snd.off':'Escuchar música','fig.m2':'m² diseñados','fx.anio':'Año','est.dh':'Desarrollo','est.dp':'Diseñamos, desarrollamos y construimos, del terreno a la entrega. Desde 2015 coinvertimos con nuestros socios en los desarrollos, con capital o en metros cuadrados.','con.lead':'Escríbenos o agenda una llamada de 20 minutos.','ft.priv':'Aviso de privacidad'},
-en:{'g.mas':'View all projects','nav.proyectos':'Projects','nav.mapa':'Map','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a call','con.call':'20-minute call','con.callv':'Book online','hero.tag':'Bespoke Architecture','hero.ver':'View project','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · From the roof to the street','seq.a':'View project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work. Each one made to measure for its site and for those who live it.','f.all':'All','f.allt':'All types','st.dis':'Construction documents','st.obra':'Under construction','st.ter':'Delivered','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'View project','proc.title':'How we work','proc.fig':'New HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'An architecture, development and construction studio in Mexico City. Every project begins with its site, its program and its client, and we see it through to handover.','est.p2':'A core team leads design, procurement and construction, alongside a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Delivered projects','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Tell us about your project','f.send':'Send message','f.err':'Please add your name and a valid email.','f.ok':'Thank you. We have received your message and will reply shortly.','f.okmail':'Your email opened with the message ready. Just press send.','f.sending':'Sending…','ft.legal':'Illustrative images. Each project may vary in execution.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Location','fx.tipo':'Program','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Project data','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects in this category.','pause':'Pause','play':'Play','slide':'Image','snd':'Music','idx.pr':'Work','idx.map':'Presence','idx.est':'Studio','idx.con':'Contact','mus.credit':'Music: Bach, Prelude in C major and Aria from the Goldberg Variations, performed by Kimiko Ishizaka (CC0); Chopin, Nocturne Op. 9 No. 2, performed by Martha Goldstein, and Schumann, Träumerei (Musopen), public domain.','mus.credit2':'Debussy, Arabesque No. 1, performed by Patrizia Prati, via Wikimedia Commons, licensed','snd.on':'Pause music','snd.off':'Play music','fig.m2':'m² designed','ft.priv':'Privacy notice','con.lead':'Write to us or book a 20-minute call.','fx.anio':'Year','est.dh':'Development','est.dp':'We design, develop and build, from the site to handover. Since 2015 we have co-invested with our partners in our developments, with capital or in square metres.'}
+es:{'g.mas':'Ver todos los proyectos','vw':'Vista','vw.g':'Cuadrícula','vw.i':'Índice','cur.v':'Ver','cur.a':'Ampliar','nav.proyectos':'Proyectos','nav.mapa':'Mapa','nav.proceso':'Proceso','nav.estudio':'Estudio','nav.contacto':'Contacto','cta.cita':'Agendar llamada','con.call':'Llamada de 20 min','con.callv':'Agendar en línea','hero.tag':'Bespoke Architecture','hero.ver':'Ver proyecto','tag.render':'Render ilustrativo','tag.foto':'Foto de obra','tag.plano':'Plano','tag.mues':'Muestras de material','pr.title':'Proyectos','seq.k':'Chateau Reforma · Del roof a la calle','seq.a':'Ver proyecto','pr.intro':'Obra residencial, comercial, corporativa e industrial. Cada una, a la medida de su lugar y de quien la habita.','f.all':'Todos','f.allt':'Todas','st.dis':'Proyecto ejecutivo','st.obra':'En obra','st.ter':'Entregado','map.title':'Dónde construimos','map.intro':'Obra en seis estados de la República.','map.otras':'Otras obras','map.ver':'Ver proyecto','proc.title':'Cómo trabajamos','proc.fig':'New HQ · detalle de carpintería','est.title':'El estudio','est.lead':'Arquitectura a la medida, del primer trazo a la entrega.','est.p1':'Estudio de arquitectura, desarrollo y construcción en la Ciudad de México. Cada proyecto nace de su lugar, su programa y su cliente, y lo acompañamos hasta la entrega.','est.p2':'Un equipo base dirige el diseño, las compras y la obra, junto a una red de más de cincuenta colaboradores especializados.','fig.estados':'Estados','fig.tipos':'Tipologías','fig.colab':'Colaboradores','fig.proy':'Proyectos entregados','con.title':'Hablemos de tu proyecto','con.mail':'Correo','con.tel':'Teléfono','con.ofi':'Oficina','f.nombre':'Nombre','f.correo':'Correo','f.tel':'Teléfono','f.tipo':'Tipo de proyecto','f.o1':'Obra nueva','f.o2':'Remodelación e interiores','f.o3':'Desarrollo inmobiliario','f.o4':'Otro','f.msg':'Cuéntanos de tu proyecto','f.send':'Enviar mensaje','f.err':'Escribe tu nombre y un correo válido.','f.ok':'Gracias. Ya recibimos tu mensaje y muy pronto nos pondremos en contacto contigo.','f.okmail':'Tu correo se abrió con el mensaje listo. Solo falta enviarlo.','f.sending':'Enviando…','ft.legal':'Imágenes ilustrativas. Cada proyecto puede variar en su ejecución.','ft.draft':'Borrador para revisión','fx.back':'Proyectos','fx.zona':'Ubicación','fx.tipo':'Programa','fx.st':'Estatus','fx.alc':'Alcance','fx.dist':'Claves del proyecto','fx.ficha':'Ficha técnica','fx.cmp':'De día y de noche','fx.planos':'Planos','fx.mat':'Materiales','fx.next':'Siguiente proyecto','fx.prev':'Proyecto anterior','fx.nextp':'Proyecto siguiente','fx.ant':'Imagen anterior','fx.sig':'Imagen siguiente','dia':'Día','noche':'Noche','lb.zoom':'Ampliar','lb.close':'Cerrar','empty':'No hay proyectos en esta categoría.','pause':'Pausar','play':'Reproducir','slide':'Imagen','snd':'Música','idx.pr':'Obra','idx.map':'Presencia','idx.est':'Estudio','idx.con':'Contacto','mus.credit':'Música: Bach, Preludio en do mayor y Aria de las Variaciones Goldberg, por Kimiko Ishizaka (CC0); Chopin, Nocturno op. 9 n.º 2, por Martha Goldstein, y Schumann, Träumerei (Musopen), dominio público.','mus.credit2':'Debussy, Arabesque n.º 1, por Patrizia Prati, vía Wikimedia Commons, licencia','snd.on':'Pausar música','snd.off':'Escuchar música','fig.m2':'m² diseñados','fx.anio':'Año','est.dh':'Desarrollo','est.dp':'Diseñamos, desarrollamos y construimos, del terreno a la entrega. Desde 2015 coinvertimos con nuestros socios en los desarrollos, con capital o en metros cuadrados.','con.lead':'Escríbenos o agenda una llamada de 20 minutos.','ft.priv':'Aviso de privacidad'},
+en:{'g.mas':'View all projects','vw':'View','vw.g':'Grid','vw.i':'Index','cur.v':'View','cur.a':'Enlarge','nav.proyectos':'Projects','nav.mapa':'Map','nav.proceso':'Process','nav.estudio':'Studio','nav.contacto':'Contact','cta.cita':'Book a call','con.call':'20-minute call','con.callv':'Book online','hero.tag':'Bespoke Architecture','hero.ver':'View project','tag.render':'Illustrative render','tag.foto':'Site photo','tag.plano':'Drawing','tag.mues':'Material samples','seq.k':'Chateau Reforma · From the roof to the street','seq.a':'View project','pr.title':'Projects','pr.intro':'Residential, commercial, corporate and industrial work. Each one made to measure for its site and for those who live it.','f.all':'All','f.allt':'All types','st.dis':'Construction documents','st.obra':'Under construction','st.ter':'Delivered','map.title':'Where we build','map.intro':'Work across six Mexican states.','map.otras':'Other work','map.ver':'View project','proc.title':'How we work','proc.fig':'New HQ · joinery detail','est.title':'The studio','est.lead':'Bespoke architecture, from the first sketch to handover.','est.p1':'An architecture, development and construction studio in Mexico City. Every project begins with its site, its program and its client, and we see it through to handover.','est.p2':'A core team leads design, procurement and construction, alongside a network of more than fifty specialist collaborators.','fig.estados':'States','fig.tipos':'Building types','fig.colab':'Collaborators','fig.proy':'Delivered projects','con.title':'Tell us about your project','con.mail':'Email','con.tel':'Phone','con.ofi':'Office','f.nombre':'Name','f.correo':'Email','f.tel':'Phone','f.tipo':'Project type','f.o1':'New build','f.o2':'Renovation and interiors','f.o3':'Real estate development','f.o4':'Other','f.msg':'Tell us about your project','f.send':'Send message','f.err':'Please add your name and a valid email.','f.ok':'Thank you. We have received your message and will reply shortly.','f.okmail':'Your email opened with the message ready. Just press send.','f.sending':'Sending…','ft.legal':'Illustrative images. Each project may vary in execution.','ft.draft':'Draft for review','fx.back':'Projects','fx.zona':'Location','fx.tipo':'Program','fx.st':'Status','fx.alc':'Scope','fx.dist':'Key elements','fx.ficha':'Project data','fx.cmp':'Day and night','fx.planos':'Drawings','fx.mat':'Materials','fx.next':'Next project','fx.prev':'Previous project','fx.nextp':'Next project','fx.ant':'Previous image','fx.sig':'Next image','dia':'Day','noche':'Night','lb.zoom':'Zoom','lb.close':'Close','empty':'No projects in this category.','pause':'Pause','play':'Play','slide':'Image','snd':'Music','idx.pr':'Work','idx.map':'Presence','idx.est':'Studio','idx.con':'Contact','mus.credit':'Music: Bach, Prelude in C major and Aria from the Goldberg Variations, performed by Kimiko Ishizaka (CC0); Chopin, Nocturne Op. 9 No. 2, performed by Martha Goldstein, and Schumann, Träumerei (Musopen), public domain.','mus.credit2':'Debussy, Arabesque No. 1, performed by Patrizia Prati, via Wikimedia Commons, licensed','snd.on':'Pause music','snd.off':'Play music','fig.m2':'m² designed','ft.priv':'Privacy notice','con.lead':'Write to us or book a 20-minute call.','fx.anio':'Year','est.dh':'Development','est.dp':'We design, develop and build, from the site to handover. Since 2015 we have co-invested with our partners in our developments, with capital or in square metres.'}
 };
 const STEPS=[
  [{es:'Imagen',en:'Image'},{es:'Maqueta 3D y renders desde el primer día, para decidir viendo.',en:'A 3D model and renders from day one, so every decision is made by seeing.'}],
@@ -914,7 +967,7 @@ if(sndPref!=='off'){sndSet(true);const EV=['pointerdown','mousedown','touchend',
 
 /* aparición suave de secciones y tarjetas */
 const RVIO=('IntersectionObserver' in window)&&!RM.matches?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');RVIO.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
-function rv(els){if(!RVIO)return;const vh=innerHeight;els.forEach((el,i)=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){el.classList.add('in');return}el.classList.add('rv');if(el.classList.contains('card'))el.style.setProperty('--d',i%3);RVIO.observe(el)})}
+function rv(els){if(!RVIO)return;const vh=innerHeight;els.forEach((el,i)=>{if(el.classList.contains('in'))return;const r=el.getBoundingClientRect();if(r.top<vh*.92&&r.bottom>0){el.classList.add('in');return}el.classList.add('rv');if(el.classList.contains('card')||el.classList.contains('rvp'))el.style.setProperty('--d',i%4);RVIO.observe(el)})}
 addEventListener('load',()=>rv($$('.phd, .est .wrap > *, .mapb .wrap > *:not(.phd), #contacto .wrap > *, .seq .wrap > *, .ft .wrap > *:not(:last-child)')));
 /* header */
 const hdr=$('#hdr');
@@ -932,12 +985,20 @@ function filters(){
  $('#fty').innerHTML=[['all',t('f.allt')],...Object.keys(TY).map(k=>[k,L(TY[k])])].map(([v,l])=>`<button type="button" class="chip" data-y="${v}" aria-pressed="${ft===v}">${l}</button>`).join('');
 }
 let showAll=false;
+/* vista: cuadrícula o índice (el índice solo en compu, con la foto que sigue al mouse) */
+let VW='g';try{VW=sessionStorage.getItem('h-vw')||'g'}catch(e){}
+const FINE=matchMedia('(hover:hover) and (pointer:fine)'),IXMQ=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1025px)');
+function vwDraw(){$$('#vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(IXMQ.matches?VW:'g')))}
+function ixPre(){if(ixPre.d)return;ixPre.d=1;P.forEach(p=>{const i=new Image();i.src=th(p.cv)})}
 function cards(){
  const all=P.filter(p=>(fs==='all'||p.st===fs)&&(ft==='all'||[].concat(p.ty).includes(ft)));
+ vwDraw();
+ if(VW==='i'&&IXMQ.matches){ixPre();grid.classList.add('ix');grid.innerHTML=all.map((p,i)=>`<a class="ir" href="#${p.id}" data-k="${p.cv}"><span class="in">${String(i+1).padStart(2,'0')}</span><span class="inm">${p.n}</span><span class="iz">${p.z}</span><span class="it">${L(p.tl)}</span><span class="iy">${YR[p.id]||''}</span></a>`).join('')||`<p class="empty">${t('empty')}</p>`;$('#gmore').hidden=true;requestAnimationFrame(()=>window.rv&&rv($$('#grid .ir')));return}
+ grid.classList.remove('ix');
  const lim=!showAll&&fs==='all'&&ft==='all',full=all.length,ls=lim?all.slice(0,12):all;
  const rr=k=>{const [w,h]=wh(k);return Math.min(1.6,Math.max(.66,w/h)).toFixed(3)};
  const tg=p=>(p.gl.find(x=>x.k===p.cv)||p.gl[0]).tg;
- grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.sh||p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
+ grid.innerHTML=ls.map(p=>`<a class="card" href="#${p.id}"><div class="ph" data-cur="v"${p.fp?` style="--fp:${p.fp}"`:''}><img src="${th(p.cv)}" srcset="${th(p.cv)} 720w, ${src(p.cv)} ${wh(p.cv)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="${p.n}" loading="lazy">${p.alt!==p.cv?`<img class="alt" src="${th(p.alt)}" srcset="${th(p.alt)} 720w, ${src(p.alt)} ${wh(p.alt)[0]}w" sizes="(max-width:760px) 50vw, (max-width:1180px) 33vw, 25vw" alt="" loading="lazy">`:''}<span class="tg">${tagT(tg(p))}</span></div><div class="cap"><h3>${p.n}</h3><span class="z">${p.z}</span><p class="d">${L(p.sh||p.ln)}</p></div></a>`).join('')||`<p class="empty">${t('empty')}</p>`;
  requestAnimationFrame(()=>window.rv&&rv($$('#grid .card')));
  const gm=$('#gmore');gm.hidden=!(lim&&full>ls.length);$('#gmb').textContent=t('g.mas');
  span();
@@ -949,15 +1010,27 @@ $('#fst').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b
 $('#fty').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){ft=b.dataset.y;filters();cards()}});
 grid.addEventListener('click',e=>{if(e.target.closest('.card'))last='proyectos'});
 $('#gmb').addEventListener('click',()=>{showAll=true;cards()});
+$('#vw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;VW=b.dataset.v;try{sessionStorage.setItem('h-vw',VW)}catch(x){}cards()});
+IXMQ.addEventListener&&IXMQ.addEventListener('change',()=>cards());
+/* foto flotante del índice: sigue al mouse con un retraso suave */
+const ipv=document.createElement('div');ipv.className='ipv';ipv.setAttribute('aria-hidden','true');ipv.innerHTML='<img alt="">';document.body.appendChild(ipv);
+const ipi=ipv.firstChild;let ipx=0,ipy=0,ipX=0,ipY=0,ipRaf=0,ipK='';
+function ipLoop(){const k=RM.matches?1:.18;ipX+=(ipx-ipX)*k;ipY+=(ipy-ipY)*k;const w=ipv.offsetWidth,h=ipv.offsetHeight;let x=ipX+32,y=ipY-h/2;if(x+w>innerWidth-16)x=ipX-32-w;y=Math.max(12,Math.min(innerHeight-h-12,y));ipv.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;ipRaf=(Math.abs(ipx-ipX)>.3||Math.abs(ipy-ipY)>.3)?requestAnimationFrame(ipLoop):0}
+grid.addEventListener('pointermove',e=>{if(!grid.classList.contains('ix')||e.pointerType!=='mouse')return;ipx=e.clientX;ipy=e.clientY;const r=e.target.closest('.ir');if(r){if(r.dataset.k!==ipK){ipK=r.dataset.k;ipi.src=th(ipK)}if(!ipv.classList.contains('on')){ipX=ipx;ipY=ipy;ipv.classList.add('on')}}else ipv.classList.remove('on');if(!ipRaf)ipRaf=requestAnimationFrame(ipLoop)});
+grid.addEventListener('pointerleave',()=>ipv.classList.remove('on'));
+addEventListener('scroll',()=>{if(ipv.classList.contains('on')){const el=document.elementFromPoint(ipx,ipy);if(!el||!el.closest('.ir'))ipv.classList.remove('on')}},{passive:true});
+
 
 /* map */
 let sel=null;
 function mapDraw(){
  $('#pts').innerHTML=OTH.map(([n,x,y])=>`<g class="po"><circle cx="${x}" cy="${y}" r="1.6"/></g>`).join('')+
- Object.entries(CITY).map(([k,c])=>`<g class="pt${k===sel?' sel':''}" data-c="${k}" tabindex="0" role="button" aria-label="${L(c.n)}"><circle class="r" cx="${c.x}" cy="${c.y}" r="6"/><circle class="d" cx="${c.x}" cy="${c.y}" r="3"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.a}">${L(c.n)}</text></g>`).join('');
+ Object.entries(CITY).map(([k,c],i)=>`<g class="pt${k===sel?' sel':''}" data-c="${k}" tabindex="0" role="button" aria-label="${L(c.n)}"><circle class="pl" cx="${c.x}" cy="${c.y}" r="3" style="--dl:${(i*.55).toFixed(2)}s"/><circle class="r" cx="${c.x}" cy="${c.y}" r="6"/><circle class="d" cx="${c.x}" cy="${c.y}" r="3"/><text x="${c.x+c.lx}" y="${c.y+c.ly}" text-anchor="${c.a}">${L(c.n)}</text></g>`).join('');
  $('#clist').innerHTML=Object.entries(CITY).map(([k,c])=>{const ps=P.filter(x=>x.city===k),o=k===sel;return `<div class="city${o?' open':''}"><button type="button" class="ch" data-c="${k}" aria-expanded="${o}"><span class="cn">${L(c.n)}</span><span class="cc">${ps.length}</span><i aria-hidden="true"></i></button>${o?`<div class="ps">${ps.map(x=>`<a href="#${x.id}">${x.n}</a>`).join('')}</div>`:''}</div>`}).join('');
 }
-function pick(c,tog){sel=tog&&sel===c?null:c;mapDraw()}
+function pick(c,tog){sel=tog&&sel===c?null:c;mapDraw();$('#pts').classList.toggle('has',!!sel)}
+function mHv(k){$$('#pts .pt').forEach(g=>g.classList.toggle('hv',g.dataset.c===k));$$('#clist .city').forEach(c=>c.classList.toggle('hv',c.querySelector('.ch').dataset.c===k))}
+if(FINE.matches){$('#pts').addEventListener('pointerover',e=>{const g=e.target.closest('.pt');mHv(g?g.dataset.c:null)});$('#pts').addEventListener('pointerleave',()=>mHv(null));$('#clist').addEventListener('pointerover',e=>{const c=e.target.closest('.city');mHv(c?c.querySelector('.ch').dataset.c:null)});$('#clist').addEventListener('pointerleave',()=>mHv(null))}
 $('#pts').addEventListener('click',e=>{const g2=e.target.closest('.pt');if(g2)pick(g2.dataset.c)});
 $('#pts').addEventListener('keydown',e=>{const g2=e.target.closest('.pt');if(g2&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g2.dataset.c)}});
 $('#clist').addEventListener('click',e=>{const cb=e.target.closest('.ch');if(cb){pick(cb.dataset.c,1);return}if(e.target.closest('.ps a'))last='mapa'});
@@ -971,18 +1044,20 @@ function openF(p){
  cur=p;lastP=p.n;pgv('/'+p.id+'/',p.n+' · H-Arquitectura');const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
  const gl=p.gl;
  fx.innerHTML=`<div class="fbar"><button type="button" class="bk" data-a="close">${I.l}<span>${t('fx.back')}</span></button><span class="nm">${p.n}</span><span class="pn"><a class="ib" href="#${pv.id}" aria-label="${t('fx.prev')}: ${pv.n}">${I.l}</a><a class="ib" href="#${nx.id}" aria-label="${t('fx.nextp')}: ${nx.n}">${I.r}</a></span></div>
- <div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}${j?'':' on'}" data-i="${j}"><img ${j>1?'data-':''}src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${j>1?'data-':''}${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}"></figure>`).join('')}</div>
+ <div class="galw"><div class="gal" id="gal" data-cur="a" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}${j?'':' on'}" data-i="${j}"><img ${j>1?'data-':''}src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${j>1?'data-':''}${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}"></figure>`).join('')}</div>
  ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
  <div class="fb"><div><p class="lbl">${p.z}</p><h1 id="f-title" tabindex="-1">${p.n}</h1><p class="ln">${L(p.ln)}</p>${p.ds?`<h2>${t('fx.dist')}</h2><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
  <div><h2>${t('fx.ficha')}</h2><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z.replace(' · ',' ·\u00a0')}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${L(p.tl)}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}${YR[p.id]?`<div><dt>${t('fx.anio')}</dt><dd>${YR[p.id]}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
  ${p.pr.length?`<section class="fs"><h2>${t('fx.cmp')}</h2>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
-  ${p.pl.length?`<section class="fs"><h2>${t('fx.planos')}</h2><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
+  ${p.pl.length?`<section class="fs"><h2>${t('fx.planos')}</h2><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}" data-cur="a"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
   ${p.mt&&p.mt.length?`<section class="fs"><h2>${t('fx.mat')}</h2><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.${EXT}" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
-  <section class="fs"><a class="nx" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
+  <section class="fs"><a class="nx" data-cur="v" href="#${nx.id}"><img src="${th(nx.cv)}" alt="" loading="lazy"><div><span class="lbl">${t('fx.next')}</span><b>${nx.n}</b><span style="color:var(--mute)">${nx.z}</span></div></a></section>`;
  if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
  fx.scrollTop=0;
+ if(vtSrc){const im=$('#gal figure img');if(im){im.dataset.hs=im.getAttribute('srcset')||'';im.dataset.hsrc=im.getAttribute('src');im.removeAttribute('srcset');im.src=vtSrc;im.style.viewTransitionName='hx'}}
+ requestAnimationFrame(()=>window.rv&&rv($$('#ficha .plg button, #ficha .mat figure, #ficha .nx').map(el=>(el.classList.add('rvp'),el))));
  if(p.pr.length)cmp(0);
  const gal=$('#gal');gi=0;
  /* deslizar con el dedo, como en la portada */
@@ -1003,14 +1078,25 @@ function cmp(j){
  $('#cmpw').innerHTML=`<div class="cmp" style="--r:${(w/h).toFixed(4)}"><img src="${src(a)}" alt="${L(n)} · ${t('dia')}"><img class="nt" src="${src(b)}" alt="${L(n)} · ${t('noche')}"><span class="hd"></span><span class="lt" style="left:12px">${t('dia')}</span><span class="lt" style="right:12px">${t('noche')}</span><input type="range" min="0" max="100" value="50" aria-label="${t('dia')} / ${t('noche')}"></div>`;
  $$('#cmpc .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===j));
 }
+/* transición al abrir o cerrar un proyecto (View Transitions); sin soporte, igual que antes */
+const VT=!!document.startViewTransition&&!RM.matches;let vtSrc='';
+function vtRun(fn,img){
+ if(!VT){fn();return}
+ if(img&&img.complete&&img.naturalWidth){img.style.viewTransitionName='hx';vtSrc=img.currentSrc||img.src||''}else img=null;
+ fx.classList.add('vt');
+ const done=()=>{fx.classList.remove('vt');const im=$('#gal figure img');if(im){im.style.viewTransitionName='';if('hsrc' in im.dataset){if(im.dataset.hs)im.srcset=im.dataset.hs;im.src=im.dataset.hsrc;delete im.dataset.hs;delete im.dataset.hsrc}}vtSrc='';if(img)img.style.viewTransitionName='';ipv.classList.remove('on')};
+ let tr;try{tr=document.startViewTransition(async()=>{if(img)img.style.viewTransitionName='';fn();const im=vtSrc&&$('#gal figure img');if(im){try{await Promise.race([im.decode(),new Promise(r=>setTimeout(r,350))])}catch(x){}}})}catch(x){done();fn();return}
+ tr.finished.then(done,done);
+}
+function goP(id,img){vtRun(()=>{location.hash=id;route({})},img)}
 function closeF(go=true){
  if(fx.hidden)return;gio?.disconnect();clearInterval(gT);fx.hidden=true;fx.innerHTML='';cur=null;pgv('/','H-Arquitectura');document.documentElement.style.overflow='';
  if(go){if(fromPage){fromPage=false;history.back()}else{history.replaceState(null,'',(PID?'/':location.pathname)+location.search+(last?'#'+last:''));const el=last&&document.getElementById(last);if(el)el.scrollIntoView({behavior:'auto'})}}
 }
 fx.addEventListener('click',e=>{
- const pa=e.target.closest('a[href^="#"]');if(pa){const id=pa.getAttribute('href').slice(1);if(P.some(x=>x.id===id)){e.preventDefault();history.replaceState(null,'','#'+id);route();return}}
+ const pa=e.target.closest('a[href^="#"]');if(pa){const id=pa.getAttribute('href').slice(1);if(P.some(x=>x.id===id)){e.preventDefault();vtRun(()=>{history.replaceState(null,'','#'+id);route()},pa.classList.contains('nx')?pa.querySelector('img'):null);return}}
  const a=e.target.closest('[data-a]');
- if(a){const v=a.dataset.a;if(v==='close')closeF();if(v==='gp')ggo(gi-1);if(v==='gn')ggo(gi+1);return}
+ if(a){const v=a.dataset.a;if(v==='close')vtRun(()=>closeF());if(v==='gp')ggo(gi-1);if(v==='gn')ggo(gi+1);return}
  const tb=e.target.closest('#ths button');if(tb){ggo(+tb.dataset.j);return}
  const ck=e.target.closest('#cmpc .chip');if(ck){cmp(+ck.dataset.k);return}
  const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');lbOpen(cur.gl.map(x=>({s:src(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'})),+f.dataset.i);return}
@@ -1027,7 +1113,7 @@ lb.addEventListener('click',e=>{const b=e.target.closest('[data-b]');const v=b?.
 addEventListener('keydown',e=>{
  if(!lb.hidden){if(e.key==='Escape')lbClose();if(e.key==='ArrowRight'&&LL.length>1){li=(li+1)%LL.length;lbDraw()}if(e.key==='ArrowLeft'&&LL.length>1){li=(li-1+LL.length)%LL.length;lbDraw()}return}
  if(fx.hidden)return;
- if(e.key==='Escape'){closeF();return}
+ if(e.key==='Escape'){vtRun(()=>closeF());return}
  if(e.altKey||e.metaKey||e.ctrlKey)return;
  const tg=e.target;if(tg&&tg.closest&&tg.closest('input,textarea,select,[contenteditable]'))return;
  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&cur&&cur.gl.length>1){e.preventDefault();ggo(gi+(e.key==='ArrowRight'?1:-1));return}
@@ -1089,8 +1175,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)
 let fromPage=false;
 /* cada proyecto tiene su dirección propia (/chateau-reforma/) para Google y WhatsApp */
 const PID=(()=>{const m=location.pathname.match(/^\/([a-z0-9-]+)\/?$/);return m&&P.some(x=>x.id===m[1])?m[1]:''})();
-function route(e){const id=location.hash.slice(1)||(PID&&new RegExp('^/'+PID+'/?$').test(location.pathname)?PID:'');const p=P.find(x=>x.id===id);if(p){if(e&&fx.hidden)fromPage=true;openF(p)}else{fromPage=false;closeF(false)}}
+function route(e){const id=location.hash.slice(1)||(PID&&new RegExp('^/'+PID+'/?$').test(location.pathname)?PID:'');const p=P.find(x=>x.id===id);if(p){if(p===cur&&!fx.hidden)return;if(e&&fx.hidden)fromPage=true;openF(p)}else{fromPage=false;closeF(false)}}
 addEventListener('hashchange',route);
+/* ligas a proyectos en la página: abren con la transición; la foto de la tarjeta, del índice o de la portada crece hasta la ficha */
+document.addEventListener('click',e=>{if(!VT||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a||fx.contains(a))return;const id=a.getAttribute('href').slice(1);if(!P.some(x=>x.id===id))return;e.preventDefault();let img=null;const cd=a.closest('.card');if(cd){const al=cd.querySelector('.ph img.alt');img=al&&cd.matches(':hover')&&+getComputedStyle(al).opacity>.5?al:cd.querySelector('.ph img')}else if(a.classList.contains('ir'))img=ipv.classList.contains('on')?ipi:null;else if(a.id==='hlink'||a.id==='hgo')img=$('.slide.on img');goP(id,img)});
+/* portada: en compu, picar la imagen abre su proyecto */
+hfr.dataset.cur='v';hfr.addEventListener('click',e=>{if(e.target.closest('.hnav')||!FINE.matches)return;const p=P.find(x=>x.id===HS[hi][1]);if(p){last='';goP(p.id,$('.slide.on img'))}});
+/* cursor «Ver» / «Ampliar» sobre las fotos (solo compu) */
+if(FINE.matches){
+ const cu=document.createElement('div');cu.id='cur';cu.setAttribute('aria-hidden','true');cu.innerHTML='<span></span>';document.body.appendChild(cu);
+ let cx=-200,cy=-200,cX=-200,cY=-200,cRaf=0;
+ const cLoop=()=>{const k=RM.matches?1:.26;cX+=(cx-cX)*k;cY+=(cy-cY)*k;cu.style.transform=`translate3d(${cX.toFixed(1)}px,${cY.toFixed(1)}px,0)`;cRaf=(Math.abs(cx-cX)>.2||Math.abs(cy-cY)>.2)?requestAnimationFrame(cLoop):0};
+ const cUpd=el=>{const tg=el&&el.closest&&el.closest('[data-cur]');const on=!!tg&&!el.closest('.hnav,.gnav')&&lb.hidden;if(on){const l=t(tg.dataset.cur==='a'?'cur.a':'cur.v');if(cu.firstChild.textContent!==l)cu.firstChild.textContent=l;if(!cu.classList.contains('on')){cX=cx;cY=cy}}cu.classList.toggle('on',on);if(!cRaf)cRaf=requestAnimationFrame(cLoop)};
+ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cx=e.clientX;cy=e.clientY;cUpd(e.target)},{passive:true});
+ document.documentElement.addEventListener('mouseleave',()=>cu.classList.remove('on'));
+ addEventListener('blur',()=>cu.classList.remove('on'));
+ document.addEventListener('click',()=>cu.classList.remove('on'),true);
+ let cS=0;addEventListener('scroll',()=>{if(cS)return;cS=requestAnimationFrame(()=>{cS=0;cUpd(document.elementFromPoint(cx,cy))})},{capture:true,passive:true});
+}
 /* ligas a secciones: se desplaza sin agregar pasos al historial */
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return;const a=e.target.closest('a[href^="#"]');if(!a||fx.contains(a))return;const id=a.getAttribute('href').slice(1);if(P.some(x=>x.id===id))return;const el=id==='top'?null:document.getElementById(id);if(id!=='top'&&!el)return;e.preventDefault();const bh=RM.matches?'auto':'smooth';if(el)el.scrollIntoView({behavior:bh,block:'start'});else scrollTo({top:0,behavior:bh});history.replaceState(null,'',location.pathname+location.search+(el?'#'+id:''))});
 /* al recargar, siempre a la página principal, arriba */
