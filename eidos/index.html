@@ -330,7 +330,7 @@ document.addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG')
 .card .ph{--mat:clamp(8px,.9vw,14px)}
 .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
 .ph img{position:absolute;inset:var(--mat,0);width:calc(100% - 2 * var(--mat,0px));height:calc(100% - 2 * var(--mat,0px));object-fit:cover;object-position:var(--fp,50% 50%);transition:opacity .7s ease,transform 1.4s ease}
-.ph .alt{opacity:0}
+.ph .alt{opacity:0;transition:opacity 1.3s cubic-bezier(.4,0,.2,1),transform 1.4s ease}
 .card:hover .alt,.card:focus-visible .alt{opacity:1}
 .card:hover img{transform:scale(1.025)}
 .ph .tg{position:absolute;left:12px;bottom:12px;z-index:1;font-size:13px;padding:3px 8px;background:rgba(45,38,32,.55);color:#F3EFE8}
@@ -612,6 +612,21 @@ form .btn[disabled]{opacity:.55;cursor:default}
 .lb.z .lbv img{max-width:none;max-height:none;cursor:zoom-out}
 .lbb{display:flex;justify-content:center;gap:10px;padding:12px}
 .lbb .ib{border-color:rgba(243,239,232,.3);color:#F3EFE8}
+
+/* monografía */
+.mono{padding-bottom:clamp(16px,3vw,40px)}
+.mf{margin:0 auto;width:min(100%,calc((100svh - 64px) * var(--r)),var(--w));background:var(--stone)}
+.mf img{display:block;width:100%;height:auto}
+.mk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;max-width:calc(1240px + 2*var(--g));margin-inline:auto;padding:clamp(56px,8vw,120px) var(--g)}
+.mk h2{grid-column:1/-1;margin:0 0 -8px;font:400 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.mk>div{grid-column:1;border-top:1px solid var(--line);padding-top:18px}
+.mk.two>div:nth-of-type(2){grid-column:2}
+.mk.rt>div{grid-column:2}
+.mk p{margin:12px 0 0;font:300 clamp(26px,2.6vw,38px)/1.18 var(--serif);color:var(--ink);max-width:22ch;text-wrap:balance}
+@media(max-width:760px){.mk{grid-template-columns:1fr;gap:28px}.mk>div,.mk.two>div:nth-of-type(2),.mk.rt>div{grid-column:1}}
+/* textura de papel: grano finísimo sobre los fondos hueso, nunca sobre las fotos */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .3 0 0 0 0 .26 0 0 0 2.2 -.9'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url%28%23n%29' opacity='.18'/%3E%3C/svg%3E")}
+body,.hdr.solid,.sheet,.ficha,.fbar,.est,.mapb,.nx,.hero{background-image:var(--grain)}
 </style>
 <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-title" hidden></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden></div>
@@ -620,7 +635,7 @@ form .btn[disabled]{opacity:.55;cursor:default}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const SZ={"gal-sal":[2496,1664],"gal-com":[2474,1664],"gal-est":[2474,1664],"gal-rec2":[2474,1664],"gal-rec1":[2474,1664],"til-pas":[2576,1932],"til-pri":[2576,1932],"til-sal":[2576,1932],"til-cir":[2576,1932],"til-ofi":[2576,1932],"til-acc":[2576,1932],"mid-f1":[2576,1932],"mid-f2":[2576,1932],"mid-f3":[2576,1932],"mid-f4":[1520,652],"mid-f5":[1600,848],"kin-pat5":[2688,1512],"kin-aul3":[2688,1512],"rev-f2":[1790,2240],"rev-l":[2560,1536],"jol-sa":[2562,1536],"jol-sb":[2562,1536],"pet-f2":[2430,1664],"vst-jar":[2620,1472],"vst-sal":[2620,1472],"igu-f5":[1920,2064],"vic-fr":[2304,1728],"igu-pa":[2304,1772],"vic-lar":[2304,1728],"vic-dom":[2304,1728],"ap-portada":[2300,1728],"ap-int":[2304,1728],"ag2-vol":[2720,1530],"ag2-alm":[2720,1530],"ag2-az":[2720,1530],"saw-esq":[2720,1530],"saw-and":[2720,1530],"saw-ofi":[2720,1530],"saw-lat":[2720,1530],"saw-int":[2720,1530],"arg-ofi":[2720,1530],"arg-pat":[1752,2336],"arm-f1":[1752,2336],"arm-f2":[1752,2336],"arm-lob":[2720,1530],"arm-roof":[2720,1530],"ap-acceso":[2720,1530],"ap-andenes":[2336,1752],"ap-ofi":[2336,1752],"ap-col":[2336,1752],"mid-s1":[2336,1752],"mid-s2":[2336,1752],"mid-v":[2336,1752],"fdr-l":[2000,2200],"fdr-s":[2000,2300],"fdr-cb":[2720,1530],"fue-s-hd":[3000,2142],"fue-c-hd":[3000,2142],"fue-rg-hd":[3000,2142],"fue-r-hd":[3000,2142],"gto-pa-hd":[3200,3200],"gto-lib":[2720,1530],"e202-t-hd":[3200,1600],"chr-g6":[2800,1050],"chr-g1":[2720,1530],"chr-g3":[2720,1530],"chr-g4":[2720,1530],"chr-d1":[2720,1530],"chr-f1":[1270,2720],"chr-l1":[2720,1530],"chr-l4":[2720,1020],"chr-r8":[2720,1020],"lcb-d1":[2720,1530],"lcb-d4":[2720,1530],"lcb-d6":[2720,1530],"n17-r1b":[2692,1503],"n17-r3c":[1632,2495],"n17-r4b":[1728,2391],"n17-r5c":[2678,1504],"n17-r6b":[2272,1823],"nhq-mat":[1800,1200],"gto-fb":[2048,2048],"atr-s":[2800,873],"fue-f":[2368,1690],"fdr-f":[2000,2300],"arg-fc":[2272,1814],"tul-ib":[2625,1536],"gto-p":[1920,1080],"prd-e1-hd":[3200,2151],"prd-e2-hd":[3200,1799],"prd-e3-hd":[3200,2151],"prd-e4-hd":[3200,2151],"prd-e5-hd":[3200,3200],"prd-e6-hd":[3200,1799],"prd-e7-hd":[3200,2151],"prd-e8-hd":[3200,2152],"nhq-r5":[2688,1512],"nhq-r6":[2688,1512],"nhq-r7":[2688,1512],"ag2-f":[3000,2250],"ag2-l":[3000,1400],"cb-b5":[2560,1440],"cb-b4":[2560,1440],"cb-b3":[2560,1440],"lcb-d10":[2720,1530],"lcb-d5":[2720,1530],"spa-s2":[2720,1530],"spa-s5":[2720,1530],"spa-s9":[2720,1530],"spa-s3":[2720,1530],"spa-s4":[2720,1530],"spa-s1":[2720,1530],"caf-c1":[2720,1530],"caf-c5":[2720,1530],"c25-a-hd":[3200,2154],"c25-b-hd":[3200,2154],"c25-c-hd":[3200,2151],"c25-d-hd":[3200,2151],"c25-e-hd":[3200,2154],"c25-f-hd":[3200,2154],"c25-g-hd":[3200,2154],"hmo-c4":[3200,1800],"fue-esc":[2368,1688],"saw-acc":[2688,1512],"saw-pas":[2240,1790],"arg-of-hd":[3000,1500],"arg-ffc":[2272,1814],"eid-a":[2800,1883],"eid-b":[2800,1882],"eid-c":[2800,1499],"hq-t02":[2688,1512],"hq-t03":[2688,1512],"hq-t04":[2688,1512],"lcb-d7":[2720,1530],"lcb-d8":[2720,1530],"chr-r2":[2720,1530],"chr-e2":[2720,1530],"chr-p3":[2720,1530],"e202-s-hd":[3200,1800],"e202-c-hd":[3200,1800],"e202-f-hd":[3200,1600],"cue-ac-hd":[3200,2151],"cue-gym-hd":[3200,2151],"cue-pal-hd":[3200,2151],"cue-fac-hd":[3149,2581],"cue-acc-hd":[3200,2152],"cue-com-hd":[3200,2151],"cue-rec-hd":[3200,2151],"n17-cc":[2496,1659],"n19-c":[2496,1664],"obm-c3":[2496,1662],"saw-c":[2496,1664],"cb-b1":[2720,1530],"cb-b2":[2720,1530],"cb-b6":[2800,1050],"caf-c2":[2720,1530],"hmo-calle5":[3200,1799],"hmo-llegada5":[3200,1800],"hmo-esquina4":[3200,1800],"hmo-andador5":[3200,1800],"hmo-plaza4":[3200,1800],"hmo-central4":[3200,1800]};
-const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272139';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');const VER='202612272153';
 const I={
  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
@@ -814,7 +829,7 @@ const P=[
  gl:[g('arm-f1','Fachada principal desde la calle','Main façade from the street'),g('arm-f2','Fachada en escorzo','Façade at an angle'),g('arm-lob','Lobby y recepción','Lobby and reception'),g('arm-roof','Roof garden hacia la ciudad','Roof garden towards the city')],pr:[],pl:[['arm-fpr','jpg',{es:'Fachada principal',en:'Main elevation'}],['arm-fl','jpg',{es:'Fachada lateral',en:'Side elevation'}],['arm-co','jpg',{es:'Corte',en:'Section'}]]},
 {id:'fuente-del-rey',n:'Fuente del Rey 69',z:'Tecamachalco · Edo. de México',city:'cdmx',ty:'res',st:'ter',
  tl:{es:'Casas unifamiliares',en:'Private houses'},al:{es:'Proyecto y desarrollo',en:'Design and development'},
- cv:'fdr-f',alt:'fdr-f',
+ cv:'fdr-f',alt:'fdr-l',
  ln:{es:'Casas en Tecamachalco donde un volumen oscuro vuela sobre el jardín y lo cubre con una azotea verde. Travertino y concreto aparente, con una terraza que vive entre la sombra y el pasto.',en:'Houses in Tecamachalco where a dark volume cantilevers over the garden, sheltering it with a green roof. Travertine and exposed concrete, with a terrace that lives between shade and lawn.'},
  sh:{es:'Travertino, concreto y un volumen que flota sobre el jardín.',en:'Travertine, concrete and a volume floating over the garden.'},
  fx:[[{es:'Casas',en:'Houses'},'2'],[{es:'Superficie',en:'Area'},'1,265 m²']],
@@ -1095,14 +1110,15 @@ function steps(){const el=$('#steps');if(!el)return;el.innerHTML=STEPS.map(([h,p
 const fx=$('#ficha');let cur=null,gio=null;
 function openF(p){
  cur=p;lastP=p.n;pgv('/'+p.id+'/',p.n+' · H-Arquitectura');const i=P.indexOf(p),pv=P[(i-1+P.length)%P.length],nx=P[(i+1)%P.length];
- const gl=p.gl;
+ const gl=p.gl,mc=gl.map((x,j)=>[x,j]).filter(([x,j])=>j&&x.src!=='planos'&&x.tg!=='plano'&&!MNX.has(x.k)).slice(0,3),mono=mc.length>=2&&p.ds&&L(p.ds).length?mc:null;
  fx.innerHTML=`<div class="fbar"><button type="button" class="bk" data-a="close">${I.l}<span>${t('fx.back')}</span></button><span class="nm">${p.n}</span><span class="pn"><a class="ib" href="#${pv.id}" aria-label="${t('fx.prev')}: ${pv.n}">${I.l}</a><a class="ib" href="#${nx.id}" aria-label="${t('fx.nextp')}: ${nx.n}">${I.r}</a></span></div>
  <div class="galw"><div class="gal" id="gal" data-cur="a" tabindex="0" aria-label="${p.n}">${gl.map((x,j)=>`<figure class="${x.src==='planos'||x.tg==='plano'?'pap':''}${j?'':' on'}" data-i="${j}"><img ${j>1?'data-':''}src="${x.src==='planos'?th(x.k,'planos'):src(x.k)}" ${j>1?'data-':''}${x.src==='planos'?`srcset="${th(x.k,'planos')} 720w, ${src(x.k,'planos')} 2400w" sizes="100vw"`:`srcset="${ss(x.k)}" sizes="(max-width:760px) 100vw, 86vw"`} width="${wh(x.k)[0]}" height="${wh(x.k)[1]}" alt="${L(x.c)}"></figure>`).join('')}</div>
  ${gl.length>1?`<button type="button" class="gnav l" data-a="gp" aria-label="${t('fx.ant')}">${I.l}</button><button type="button" class="gnav r" data-a="gn" aria-label="${t('fx.sig')}">${I.r}</button>`:''}</div>
  <p class="gcap"><span class="n" id="gn">01 / ${String(gl.length).padStart(2,'0')}</span><span id="gc">${L(gl[0].c)}</span><span class="tg" id="gt">${tagT(gl[0].tg)}</span></p>
  ${gl.length>1?`<div class="thumbs" id="ths">${gl.map((x,j)=>`<button type="button" data-j="${j}" aria-label="${L(x.c)}" aria-current="${j===0}"><img src="${th(x.k,x.src)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
- <div class="fb"><div><p class="lbl">${p.z}</p><h1 id="f-title" tabindex="-1">${p.n}</h1><p class="ln">${L(p.ln)}</p>${p.ds?`<h2>${t('fx.dist')}</h2><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+ <div class="fb"><div><p class="lbl">${p.z}</p><h1 id="f-title" tabindex="-1">${p.n}</h1><p class="ln">${L(p.ln)}</p>${p.ds&&!mono?`<h2>${t('fx.dist')}</h2><ul class="dist">${L(p.ds).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
  <div><h2>${t('fx.ficha')}</h2><dl class="fdl"><div><dt>${t('fx.zona')}</dt><dd>${p.z.replace(' · ',' ·\u00a0')}</dd></div><div><dt>${t('fx.tipo')}</dt><dd>${L(p.tl)}</dd></div>${p.st?`<div><dt>${t('fx.st')}</dt><dd>${stI(p.st)}${L(ST[p.st])}</dd></div>`:''}${YR[p.id]?`<div><dt>${t('fx.anio')}</dt><dd>${YR[p.id]}</dd></div>`:''}<div><dt>${t('fx.alc')}</dt><dd>${L(p.al)}</dd></div>${p.fx.map(([l,v])=>`<div class="big"><dt>${L(l)}</dt><dd>${L(v)}</dd></div>`).join('')}</dl></div></div>
+ ${mono?monoH(p,mono):''}
  ${p.pr.length?`<section class="fs"><h2>${t('fx.cmp')}</h2>${p.pr.length>1?`<div class="cmpc" id="cmpc">${p.pr.map((x,j)=>`<button type="button" class="chip" data-k="${j}" aria-pressed="${j===0}">${L(x[2])}</button>`).join('')}</div>`:''}<div id="cmpw"></div></section>`:''}
   ${p.pl.length?`<section class="fs"><h2>${t('fx.planos')}</h2><div class="plg${p.pl.length===3?' n3':''}">${p.pl.map(([k,ex,n],j)=>`<button type="button" data-pl="${j}" data-cur="a"><img src="${th(k,'planos')}" alt="" loading="lazy"><span>${L(n)}</span></button>`).join('')}</div></section>`:''}
   ${p.mt&&p.mt.length?`<section class="fs"><h2>${t('fx.mat')}</h2><div class="mat">${p.mt.map(([k,n])=>`<figure><img src="img/tex-${k}.${EXT}" alt="" loading="lazy"><figcaption>${L(n)}</figcaption></figure>`).join('')}</div></section>`:''}
@@ -1110,7 +1126,7 @@ function openF(p){
  if(fx.hidden){fx.hidden=false;fx.classList.remove('op');void fx.offsetWidth;fx.classList.add('op');document.documentElement.style.overflow='hidden'}
  fx.scrollTop=0;
  if(vtSrc){const im=$('#gal figure img');if(im){im.dataset.hs=im.getAttribute('srcset')||'';im.dataset.hsrc=im.getAttribute('src');im.removeAttribute('srcset');im.src=vtSrc;im.style.viewTransitionName='hx'}}
- requestAnimationFrame(()=>window.rv&&rv($$('#ficha .plg button, #ficha .mat figure, #ficha .nx').map(el=>(el.classList.add('rvp'),el))));
+ requestAnimationFrame(()=>{if(!window.rv)return;rv($$('#ficha .mf, #ficha .plg button, #ficha .mat figure, #ficha .nx').map(el=>(el.classList.add('rvp'),el)));rv($$('#ficha .mk>div'))});
  if(p.pr.length)cmp(0);
  const gal=$('#gal');gi=0;
  /* deslizar con el dedo, como en la portada */
@@ -1119,6 +1135,11 @@ function openF(p){
  grun();
  $('#f-title').focus({preventScroll:true});
 }
+/* fuera de la monografía: tomas con lamas finas que hacen moiré a todo lo ancho (siguen en la galería) */
+const MNX=new Set(['chr-p1','chr-p2','chr-p3']);
+/* monografía: bajo la ficha, 2 o 3 fotos grandes (a sangre cuando la foto da para ello, sin recortar ni ampliar de más) alternadas con las claves del proyecto, como un libro */
+function monoH(p,mc){const ds=L(p.ds),m=mc.length,c=ds.length,gs=[];let k=0;for(let i=0;i<m;i++){const n=Math.floor(c/m)+(i<c%m?1:0);gs.push(ds.slice(k,k+n).map((x,q)=>[k+q,x]));k+=n}
+ return `<section class="mono">${mc.map(([x,j],i)=>{const [w,h]=wh(x.k);return `<figure class="mf" data-mi="${j}" data-cur="a" style="--r:${(w/h).toFixed(4)};--w:${Math.round(w/1.8)}px"><img src="${src(x.k)}" srcset="${ss(x.k)}" sizes="100vw" width="${w}" height="${h}" alt="${L(x.c)}" loading="lazy"></figure>`+(gs[i].length?`<div class="mk${gs[i].length>1?' two':(i%2?' rt':'')}">${i?'':`<h2>${t('fx.dist')}</h2>`}${gs[i].map(([n,x])=>`<div><span class="lbl">${String(n+1).padStart(2,'0')}</span><p>${x}</p></div>`).join('')}</div>`:'')}).join('')}</section>`}
 let gi=0,gT=null;
 function gsel(j){const gl=cur.gl;gi=j;$('#gn').textContent=`${String(j+1).padStart(2,'0')} / ${String(gl.length).padStart(2,'0')}`;{const gc=$('#gc');if(gc.textContent!==L(gl[j].c)){gc.classList.remove('sw');void gc.offsetWidth;gc.textContent=L(gl[j].c);gc.classList.add('sw')}}$('#gt').textContent=tagT(gl[j].tg);$$('#ths button').forEach((b,k)=>b.setAttribute('aria-current',k===j))}
 /* la galería de cada proyecto corre igual que la portada: cambia sola cada 6.5 s con fundido de 1.6 s; a mano, fundido de 0.7 s y el conteo vuelve a empezar */
@@ -1152,6 +1173,7 @@ fx.addEventListener('click',e=>{
  if(a){const v=a.dataset.a;if(v==='close')vtRun(()=>closeF());if(v==='gp')ggo(gi-1);if(v==='gn')ggo(gi+1);return}
  const tb=e.target.closest('#ths button');if(tb){ggo(+tb.dataset.j);return}
  const ck=e.target.closest('#cmpc .chip');if(ck){cmp(+ck.dataset.k);return}
+ const mfg=e.target.closest('.mf');if(mfg){lbOpen(cur.gl.map(x=>({s:src(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'})),+mfg.dataset.mi);return}
  const gim=e.target.closest('.gal img');if(gim){const f=gim.closest('figure');lbOpen(cur.gl.map(x=>({s:src(x.k,x.src),c:L(x.c),pap:x.src==='planos'||x.tg==='plano'})),+f.dataset.i);return}
  const pb=e.target.closest('[data-pl]');if(pb){lbOpen(cur.pl.map(([k,ex,n])=>({s:src(k,'planos'),c:L(n),pap:true})),+pb.dataset.pl);return}
 });
